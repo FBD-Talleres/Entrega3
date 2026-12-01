@@ -1,0 +1,120 @@
+const express = require("express");
+const { MongoClient, Long, Int32, ObjectId } = require("mongodb");
+
+const { MONGODB_URI, API_KEY, PORT = 10000 } = process.env;
+if (!MONGODB_URI || !API_KEY) {
+  throw new Error("Configura MONGODB_URI y API_KEY en Render.");
+}
+
+const app = express();
+const mongo = new MongoClient(MONGODB_URI);
+const db = mongo.db("wheels_alpes");
+const resenas = db.collection("resenas");
+
+app.get("/health", async (_req, res) => {
+  await db.command({ ping: 1 });
+  res.json({ ok: true });
+});
+
+app.use((req, res, next) => {
+  if (req.get("x-api-key") !== API_KEY) return res.sendStatus(401);
+  next();
+});
+app.use(express.json({ limit: "8kb" }));
+
+function idValido(id) {
+  return Number.isSafeInteger(id) && id > 0;
+}
+
+// RF6 — Guardar una calificación
+app.post("/calificaciones", async (req, res) => {
+  const { id_viaje, id_conductor, id_pasajero, calificacion } = req.body ?? {};
+  if (![id_viaje, id_conductor, id_pasajero].every(idValido) ||
+      !Number.isInteger(calificacion) || calificacion < 1 || calificacion > 5) {
+    return res.status(400).json({ error: "IDs o estrellas inválidos." });
+  }
+
+  await db.collection("calificaciones_pasajero").insertOne({
+    id_viaje: Long.fromNumber(id_viaje),
+    id_conductor: Long.fromNumber(id_conductor),
+    id_pasajero: Long.fromNumber(id_pasajero),
+    calificacion: new Int32(calificacion),
+    fecha_creacion: new Date()
+  });
+  res.status(201).json({ ok: true });
+});
+
+// RF7 y RF8 — Responder, destacar o eliminar
+app.post("/resenas/accion", async (req, res) => {
+  const { id_resena, id_conductor, accion, respuesta } = req.body ?? {};
+  if (typeof id_resena !== "string" || !/^[a-f0-9]{24}$/i.test(id_resena) ||
+      !idValido(id_conductor)) {
+    return res.status(400).json({ error: "IDs inválidos." });
+  }
+
+  const filtro = {
+    _id: new ObjectId(id_resena),
+    id_conductor: Long.fromNumber(id_conductor),
+    estado: { $in: ["publicada", "destacada"] }
+  };
+
+  let cambio;
+  if (accion === "RESPONDER") {
+    const texto = typeof respuesta === "string" ? respuesta.trim() : "";
+    if (!texto || [...texto].length > 1000) {
+      return res.status(400).json({ error: "Escribe de 1 a 1000 caracteres." });
+    }
+    cambio = [{ $set: { respuesta: {
+      texto: { $literal: texto },
+      fecha: { $ifNull: ["$respuesta.fecha", "$$NOW"] },
+      fecha_edicion: {
+        $cond: [{ $ifNull: ["$respuesta.fecha", false] }, "$$NOW", null]
+      }
+    } } }];
+  } else if (accion === "DESTACAR") {
+    cambio = { $set: { estado: "destacada" } };
+  } else if (accion === "ELIMINAR") {
+    cambio = { $set: {
+      estado: "eliminada",
+      eliminacion: { por: "conductor", fecha: new Date() }
+    } };
+  } else {
+    return res.status(400).json({ error: "Acción inválida." });
+  }
+
+  const resultado = await resenas.updateOne(filtro, cambio);
+  if (!resultado.matchedCount) return res.sendStatus(404);
+  res.json({ ok: true });
+});
+
+// RF9 — Historial por fecha o estrellas
+app.get("/resenas", async (req, res) => {
+  const conductor = Number(req.query.id_conductor);
+  const orden = req.query.orden ?? "fecha";
+  if (!idValido(conductor) || !["fecha", "estrellas"].includes(orden)) {
+    return res.status(400).json({ error: "Conductor u orden inválido." });
+  }
+
+  const ordenar = orden === "estrellas"
+    ? { calificacion: -1, fecha_creacion: -1, _id: -1 }
+    : { fecha_creacion: -1, _id: -1 };
+
+  const filas = await resenas.find(
+    { id_conductor: Long.fromNumber(conductor) },
+    { projection: { fecha_creacion: 1, calificacion: 1, estado: 1, "respuesta.texto": 1 } }
+  ).sort(ordenar).toArray();
+
+  res.json({
+    items: filas.map(fila => ({ ...fila, respondida: Boolean(fila.respuesta?.texto) }))
+  });
+});
+
+app.use((error, _req, res, _next) => {
+  if (error.code === 11000) {
+    return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
+  }
+  console.error(error.code ?? error.name);
+  res.status(500).json({ error: "No se pudo completar la operación." });
+});
+
+app.listen(Number(PORT), "0.0.0.0");
