@@ -108,6 +108,23 @@ app.get("/resenas", async (req, res) => {
     items: filas.map(fila => ({ ...fila, respondida: Boolean(fila.respuesta?.texto) }))
   });
 });
+app.get("/calificaciones/pasajero", async (req, res) => {
+  const pasajero = Number(req.query.id_pasajero);
+
+  if (!idValido(pasajero)) {
+    return res.status(400).json({ error: "ID de pasajero inválido." });
+  }
+
+  const items = await db.collection("calificaciones_pasajero")
+    .find(
+      { id_pasajero: Long.fromNumber(pasajero) },
+      { projection: { _id: 0, calificacion: 1, fecha_creacion: 1 } }
+    )
+    .sort({ fecha_creacion: -1 })
+    .toArray();
+
+  res.json({ items });
+});
 
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
