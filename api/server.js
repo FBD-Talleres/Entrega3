@@ -482,6 +482,56 @@ app.get("/consultas/top-conductores", async (req, res) => {
   res.json({ items });
 });
 
+app.get("/consultas/evolucion-conductor", async (req, res) => {
+  const conductor = Number(req.query.id_conductor);
+  const anio = Number(req.query.anio);
+  const zona = req.query.zona ?? "";
+
+  if (!idValido(conductor) || !Number.isInteger(anio) ||
+      anio < 1900 || anio > 9998 || typeof zona !== "string") {
+    return res.status(400).json({ error: "Revisa el conductor y el año." });
+  }
+
+  const filtro = {
+    id_conductor: Long.fromNumber(conductor),
+    estado: { $in: ["publicada", "destacada"] },
+    fecha_creacion: {
+      $gte: new Date(Date.UTC(anio, 0, 1)),
+      $lt: new Date(Date.UTC(anio + 1, 0, 1))
+    }
+  };
+
+  if (zona.trim()) filtro.zona_origen = zona.trim();
+
+  const meses = await resenas.aggregate([
+    { $match: filtro },
+    {
+      $group: {
+        _id: { $month: "$fecha_creacion" },
+        promedio: { $avg: "$calificacion" },
+        total_resenas: { $sum: 1 }
+      }
+    },
+    {
+      $project: {
+        _id: 0,
+        mes: "$_id",
+        promedio: { $round: ["$promedio", 2] },
+        total_resenas: 1
+      }
+    },
+    { $sort: { mes: 1 } }
+  ], { collation: { locale: "es", strength: 2 } }).toArray();
+
+  const porMes = new Map(meses.map(fila => [fila.mes, fila]));
+  const items = Array.from({ length: 12 }, (_, indice) => {
+    const mes = indice + 1;
+    return porMes.get(mes) ?? { mes, promedio: null, total_resenas: 0 };
+  });
+
+  res.json({ items });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
