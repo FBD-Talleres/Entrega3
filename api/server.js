@@ -126,6 +126,32 @@ app.get("/calificaciones/pasajero", async (req, res) => {
   res.json({ items });
 });
 
+app.get("/resenas/publicas", async (req, res) => {
+  const conductor = Number(req.query.id_conductor);
+
+  if (!idValido(conductor)) {
+    return res.status(400).json({ error: "ID de conductor inválido." });
+  }
+
+  const items = await resenas.find(
+    {
+      id_conductor: Long.fromNumber(conductor),
+      estado: { $in: ["publicada", "destacada"] }
+    },
+    {
+      projection: {
+        _id: 0,
+        comentario: 1,
+        calificacion: 1,
+        fecha_creacion: 1,
+        "respuesta.texto": 1
+      }
+    }
+  ).sort({ fecha_creacion: -1, _id: -1 }).toArray();
+
+  res.json({ items });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
