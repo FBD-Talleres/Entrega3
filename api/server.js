@@ -28,7 +28,8 @@ function idValido(id) {
 
 // RF6 — Guardar una calificación
 app.post("/calificaciones", async (req, res) => {
-  const { id_viaje, id_conductor, id_pasajero, calificacion } = req.body ?? {};
+  const { id_viaje, id_conductor, id_pasajero, calificacion, comentario } = req.body ?? {};
+  const texto = typeof comentario === "string" ? comentario.trim() : "";
   if (![id_viaje, id_conductor, id_pasajero].every(idValido) ||
       !Number.isInteger(calificacion) || calificacion < 1 || calificacion > 5) {
     return res.status(400).json({ error: "IDs o estrellas inválidos." });
@@ -39,7 +40,8 @@ app.post("/calificaciones", async (req, res) => {
     id_conductor: Long.fromNumber(id_conductor),
     id_pasajero: Long.fromNumber(id_pasajero),
     calificacion: new Int32(calificacion),
-    fecha_creacion: new Date()
+    fecha_creacion: new Date(),
+    ...(texto ? { comentario: texto } : {})
   });
   res.status(201).json({ ok: true });
 });
