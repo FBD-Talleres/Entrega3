@@ -213,6 +213,42 @@ app.get("/tablero/pasajero", async (req, res) => {
   });
 });
 
+app.get("/resenas/pasajero", async (req, res) => {
+  const pasajero = Number(req.query.id_pasajero);
+
+  if (!idValido(pasajero)) {
+    return res.status(400).json({ error: "ID de pasajero inválido." });
+  }
+
+  const filas = await resenas.find(
+    { id_pasajero: Long.fromNumber(pasajero) },
+    {
+      projection: {
+        id_viaje: 1,
+        nombre_conductor: 1,
+        fecha_creacion: 1,
+        calificacion: 1,
+        comentario: 1,
+        estado: 1,
+        "respuesta.texto": 1
+      }
+    }
+  ).sort({ fecha_creacion: -1, _id: -1 }).toArray();
+
+  const items = filas.map(fila => ({
+    id: fila._id.toHexString(),
+    fecha_creacion: fila.fecha_creacion,
+    id_viaje: Number(fila.id_viaje),
+    nombre_conductor: fila.nombre_conductor,
+    calificacion: fila.calificacion,
+    comentario: fila.comentario,
+    estado: fila.estado,
+    tiene_respuesta: fila.respuesta?.texto ? "S" : "N"
+  }));
+
+  res.json({ items });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
