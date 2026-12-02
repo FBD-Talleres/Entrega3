@@ -611,6 +611,112 @@ app.get("/consultas/comparativo-universidad", async (req, res) => {
   res.json({ items });
 });
 
+app.get("/consultas/tablero-conductor", async (req, res) => {
+  const conductor = Number(req.query.id_conductor);
+  const inicio = req.query.fecha_inicio ?? "";
+  const fin = req.query.fecha_fin ?? "";
+
+  const fechaValida = valor => {
+    if (typeof valor !== "string") return false;
+    if (valor === "") return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
+
+    const fecha = new Date(`${valor}T00:00:00Z`);
+    return Number.isFinite(fecha.getTime()) &&
+      fecha.toISOString().slice(0, 10) === valor;
+  };
+
+  if (!idValido(conductor) || !fechaValida(inicio) || !fechaValida(fin) ||
+      (inicio && fin && inicio > fin)) {
+    return res.status(400).json({ error: "Revisa el conductor y el rango de fechas." });
+  }
+
+  const filtro = { id_conductor: Long.fromNumber(conductor) };
+  if (inicio || fin) {
+    filtro.fecha_creacion = {};
+    if (inicio) filtro.fecha_creacion.$gte = new Date(`${inicio}T00:00:00Z`);
+    if (fin) {
+      const diaSiguiente = new Date(`${fin}T00:00:00Z`);
+      diaSiguiente.setUTCDate(diaSiguiente.getUTCDate() + 1);
+      filtro.fecha_creacion.$lt = diaSiguiente;
+    }
+  }
+
+  const activas = { estado: { $in: ["publicada", "destacada"] } };
+  const [resultado] = await resenas.aggregate([
+    { $match: filtro },
+    {
+      $facet: {
+        indicadores: [
+          { $match: activas },
+          {
+            $group: {
+              _id: null,
+              promedio: { $avg: "$calificacion" },
+              total_resenas: { $sum: 1 },
+              respondidas: {
+                $sum: {
+                  $cond: [
+                    { $ne: [{ $trim: { input: { $ifNull: ["$respuesta.texto", ""] } } }, ""] },
+                    1,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            $project: {
+              _id: 0,
+              promedio: { $round: ["$promedio", 2] },
+              total_resenas: 1,
+              porcentaje_respuesta: {
+                $round: [
+                  { $multiply: [100, { $divide: ["$respondidas", "$total_resenas"] }] },
+                  2
+                ]
+              }
+            }
+          }
+        ],
+        eliminadas: [
+          { $match: { estado: "eliminada" } },
+          { $count: "total" }
+        ],
+        meses: [
+          { $match: activas },
+          {
+            $group: {
+              _id: { $dateToString: { format: "%Y-%m", date: "$fecha_creacion" } },
+              promedio: { $avg: "$calificacion" },
+              total_resenas: { $sum: 1 }
+            }
+          },
+          { $sort: { _id: 1 } },
+          {
+            $project: {
+              _id: 0,
+              mes: "$_id",
+              promedio: { $round: ["$promedio", 2] },
+              total_resenas: 1
+            }
+          }
+        ]
+      }
+    }
+  ]).toArray();
+
+  res.json({
+    indicadores: resultado.indicadores[0] ?? {
+      promedio: null,
+      total_resenas: 0,
+      porcentaje_respuesta: 0
+    },
+    eliminadas: resultado.eliminadas[0]?.total ?? 0,
+    meses: resultado.meses
+  });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
