@@ -249,6 +249,121 @@ app.get("/resenas/pasajero", async (req, res) => {
   res.json({ items });
 });
 
+function comentarioValido(texto) {
+  return typeof texto === "string" &&
+    texto.trim().length > 0 &&
+    [...texto.trim()].length <= 1000;
+}
+
+function estrellasValidas(nota) {
+  return Number.isInteger(nota) && nota >= 1 && nota <= 5;
+}
+
+function filtroResenaPasajero(idResena, idPasajero) {
+  if (typeof idResena !== "string" || !/^[a-f0-9]{24}$/i.test(idResena) ||
+      !idValido(idPasajero)) {
+    return null;
+  }
+
+  return {
+    _id: new ObjectId(idResena),
+    id_pasajero: Long.fromNumber(idPasajero),
+    estado: { $in: ["publicada", "destacada"] }
+  };
+}
+
+// RF1 — Crear reseña
+app.post("/resenas", async (req, res) => {
+  const {
+    id_viaje, id_pasajero, nombre_pasajero, id_conductor,
+    nombre_conductor, zona_origen, calificacion, comentario
+  } = req.body ?? {};
+
+  if (![id_viaje, id_pasajero, id_conductor].every(idValido) ||
+      typeof nombre_pasajero !== "string" || !nombre_pasajero.trim() ||
+      typeof nombre_conductor !== "string" || !nombre_conductor.trim() ||
+      !estrellasValidas(calificacion) || !comentarioValido(comentario)) {
+    return res.status(400).json({ error: "Datos de reseña inválidos." });
+  }
+
+  const clave = {
+    id_viaje: Long.fromNumber(id_viaje),
+    id_pasajero: Long.fromNumber(id_pasajero)
+  };
+
+  const resultado = await resenas.updateOne(
+    clave,
+    {
+      $setOnInsert: {
+        ...clave,
+        nombre_pasajero,
+        id_conductor: Long.fromNumber(id_conductor),
+        nombre_conductor,
+        ...(typeof zona_origen === "string" ? { zona_origen } : {}),
+        calificacion: new Int32(calificacion),
+        comentario: comentario.trim(),
+        estado: "publicada",
+        fecha_creacion: new Date(),
+        votos_utiles: new Int32(0)
+      }
+    },
+    { upsert: true }
+  );
+
+  if (!resultado.upsertedCount) {
+    return res.status(409).json({ error: "Ya escribiste una reseña para este viaje." });
+  }
+
+  res.status(201).json({ ok: true, id: resultado.upsertedId.toHexString() });
+});
+
+// RF2 — Editar mi reseña
+app.post("/resenas/editar", async (req, res) => {
+  const { id_resena, id_pasajero, calificacion, comentario } = req.body ?? {};
+  const filtro = filtroResenaPasajero(id_resena, id_pasajero);
+
+  if (!filtro || !estrellasValidas(calificacion) || !comentarioValido(comentario)) {
+    return res.status(400).json({ error: "Datos de edición inválidos." });
+  }
+
+  const resultado = await resenas.updateOne(filtro, {
+    $set: {
+      calificacion: new Int32(calificacion),
+      comentario: comentario.trim(),
+      fecha_edicion: new Date()
+    }
+  });
+
+  if (!resultado.matchedCount) {
+    return res.status(404).json({ error: "No tienes una reseña activa con ese ID." });
+  }
+
+  res.json({ ok: true });
+});
+
+// RF3 — Eliminar mi reseña
+app.post("/resenas/eliminar", async (req, res) => {
+  const { id_resena, id_pasajero } = req.body ?? {};
+  const filtro = filtroResenaPasajero(id_resena, id_pasajero);
+
+  if (!filtro) {
+    return res.status(400).json({ error: "Datos de eliminación inválidos." });
+  }
+
+  const resultado = await resenas.updateOne(filtro, {
+    $set: {
+      estado: "eliminada",
+      eliminacion: { por: "pasajero", fecha: new Date() }
+    }
+  });
+
+  if (!resultado.matchedCount) {
+    return res.status(404).json({ error: "No tienes una reseña activa con ese ID." });
+  }
+
+  res.json({ ok: true });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
