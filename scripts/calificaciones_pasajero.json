@@ -1,0 +1,26 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "id_viaje",
+      "id_pasajero",
+      "id_conductor",
+      "calificacion",
+      "fecha_creacion"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": { "bsonType": "objectId" },
+      "id_viaje": { "bsonType": ["int", "long"], "minimum": 1 },
+      "id_pasajero": { "bsonType": ["int", "long"], "minimum": 1 },
+      "id_conductor": { "bsonType": ["int", "long"], "minimum": 1 },
+      "calificacion": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "comentario": { "bsonType": "string" },
+      "fecha_creacion": { "bsonType": "date" }
+    }
+  }
+}
