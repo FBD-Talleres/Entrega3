@@ -532,6 +532,85 @@ app.get("/consultas/evolucion-conductor", async (req, res) => {
   res.json({ items });
 });
 
+app.get("/consultas/comparativo-universidad", async (req, res) => {
+  const universidad = req.query.universidad ?? "";
+
+  if (typeof universidad !== "string") {
+    return res.status(400).json({ error: "Revisa la universidad." });
+  }
+
+  const filtro = universidad.trim();
+  const items = await resenas.aggregate([
+    {
+      $match: {
+        estado: { $in: ["publicada", "destacada"] },
+        calificacion: { $type: "number" },
+        zona_origen: { $type: "string", $ne: "" }
+      }
+    },
+    {
+      $setWindowFields: {
+        partitionBy: "$zona_origen",
+        output: {
+          promedio_zonal: { $avg: "$calificacion" }
+        }
+      }
+    },
+    ...(filtro ? [{ $match: { universidad_conductor: filtro } }] : []),
+    {
+      $group: {
+        _id: {
+          conductor: "$id_conductor",
+          universidad: "$universidad_conductor",
+          zona: "$zona_origen"
+        },
+        nombre_conductor: { $first: "$nombre_conductor" },
+        calificacion_promedio: { $avg: "$calificacion" },
+        promedio_zonal: { $first: "$promedio_zonal" },
+        total_resenas: { $sum: 1 },
+        total_respuestas: {
+          $sum: {
+            $cond: [
+              {
+                $ne: [
+                  { $trim: { input: { $ifNull: ["$respuesta.texto", ""] } } },
+                  ""
+                ]
+              },
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      $project: {
+        _id: 0,
+        id_conductor: { $toString: "$_id.conductor" },
+        nombre_conductor: 1,
+        universidad_conductor: "$_id.universidad",
+        zona_origen: "$_id.zona",
+        calificacion_promedio: { $round: ["$calificacion_promedio", 2] },
+        promedio_zonal: { $round: ["$promedio_zonal", 2] },
+        por_debajo_promedio_zonal: {
+          $cond: [{ $lt: ["$calificacion_promedio", "$promedio_zonal"] }, "Sí", "No"]
+        },
+        total_resenas: 1,
+        porcentaje_respuesta: {
+          $round: [
+            { $multiply: [100, { $divide: ["$total_respuestas", "$total_resenas"] }] },
+            2
+          ]
+        }
+      }
+    },
+    { $sort: { calificacion_promedio: -1, nombre_conductor: 1, zona_origen: 1 } }
+  ], { collation: { locale: "es", strength: 2 } }).toArray();
+
+  res.json({ items });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
