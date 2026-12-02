@@ -1,0 +1,19 @@
+[
+  {
+    "_id": { "$oid": "6b0f6963e5ad01a4b0988fb9" },
+    "id_viaje": { "$numberLong": "99" },
+    "id_conductor": { "$numberLong": "1000013" },
+    "id_pasajero": { "$numberLong": "1000148" },
+    "calificacion": { "$numberInt": "4" },
+    "fecha_creacion": { "$date": { "$numberLong": "1796172131079" } }
+  },
+  {
+    "_id": { "$oid": "6b0f7539a51811a6568b0f24" },
+    "id_viaje": { "$numberLong": "99" },
+    "id_conductor": { "$numberLong": "1000013" },
+    "id_pasajero": { "$numberLong": "1000155" },
+    "calificacion": { "$numberInt": "4" },
+    "fecha_creacion": { "$date": { "$numberLong": "1796175161255" } },
+    "comentario": "Comentario de prueba"
+  }
+]
