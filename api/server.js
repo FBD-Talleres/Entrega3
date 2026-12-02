@@ -420,6 +420,68 @@ app.get("/resenas/conductor", async (req, res) => {
   });
 });
 
+app.get("/consultas/top-conductores", async (req, res) => {
+  const { desde, hasta, zona } = req.query;
+
+  function leerFecha(valor) {
+    if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+      return null;
+    }
+    const fecha = new Date(`${valor}T00:00:00Z`);
+    if (Number.isNaN(fecha.getTime()) ||
+        fecha.toISOString().slice(0, 10) !== valor) {
+      return null;
+    }
+    return fecha;
+  }
+
+  const inicio = leerFecha(desde);
+  const fin = leerFecha(hasta);
+
+  if (!inicio || !fin || inicio > fin ||
+      (zona !== undefined && typeof zona !== "string")) {
+    return res.status(400).json({ error: "Revisa las fechas y la zona." });
+  }
+
+  // Incluye todo el día de la fecha Hasta.
+  fin.setUTCDate(fin.getUTCDate() + 1);
+
+  const filtro = {
+    estado: { $in: ["publicada", "destacada"] },
+    fecha_creacion: { $gte: inicio, $lt: fin }
+  };
+
+  if (zona?.trim()) filtro.zona_origen = zona.trim();
+
+  const items = await resenas.aggregate([
+    { $match: filtro },
+    { $sort: { fecha_creacion: -1, _id: -1 } },
+    {
+      $group: {
+        _id: "$id_conductor",
+        nombre_conductor: { $first: "$nombre_conductor" },
+        zona_origen: { $first: "$zona_origen" },
+        calificacion_promedio: { $avg: "$calificacion" },
+        total_resenas: { $sum: 1 }
+      }
+    },
+    { $sort: { calificacion_promedio: -1, total_resenas: -1, _id: 1 } },
+    { $limit: 10 },
+    {
+      $project: {
+        _id: 0,
+        id_conductor: "$_id",
+        nombre_conductor: 1,
+        zona_origen: 1,
+        calificacion_promedio: { $round: ["$calificacion_promedio", 2] },
+        total_resenas: 1
+      }
+    }
+  ]).toArray();
+
+  res.json({ items });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
