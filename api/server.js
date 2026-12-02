@@ -451,6 +451,30 @@ app.get("/consultas/top-conductores", async (req, res) => {
     fecha_creacion: { $gte: inicio, $lt: fin }
   };
 
+    if (req.query.por_viaje === "1") {
+    const items = await resenas.aggregate([
+      { $match: filtro },
+      {
+        $group: {
+          _id: { viaje: "$id_viaje", conductor: "$id_conductor" },
+          puntos: { $sum: "$calificacion" },
+          total: { $sum: 1 }
+        }
+      },
+      {
+        $project: {
+          _id: 0,
+          id_viaje: { $toString: "$_id.viaje" },
+          id_conductor: { $toString: "$_id.conductor" },
+          puntos: 1,
+          total: 1
+        }
+      }
+    ]).toArray();
+
+    return res.json({ items });
+  }
+
   if (zona?.trim()) filtro.zona_origen = zona.trim();
 
   const items = await resenas.aggregate([
