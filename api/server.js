@@ -364,6 +364,62 @@ app.post("/resenas/eliminar", async (req, res) => {
   res.json({ ok: true });
 });
 
+app.get("/resenas/conductor", async (req, res) => {
+  const conductor = Number(req.query.id_conductor);
+  const pagina = Number(req.query.pagina ?? 1);
+  const orden = req.query.orden ?? "fecha";
+  const porPagina = 10;
+
+  if (!idValido(conductor) || !idValido(pagina) ||
+      !["fecha", "utilidad"].includes(orden)) {
+    return res.status(400).json({ error: "Conductor, página u orden inválido." });
+  }
+
+  const filtro = {
+    id_conductor: Long.fromNumber(conductor),
+    estado: { $in: ["publicada", "destacada"] }
+  };
+
+  const ordenar = orden === "utilidad"
+    ? { votos_utiles: -1, fecha_creacion: -1, _id: -1 }
+    : { fecha_creacion: -1, _id: -1 };
+
+  const total = await resenas.countDocuments(filtro);
+  const paginas = Math.max(1, Math.ceil(total / porPagina));
+
+  if (pagina > paginas) {
+    return res.json({ total, paginas, items: [] });
+  }
+
+  const filas = await resenas.find(filtro, {
+    projection: {
+      fecha_creacion: 1,
+      calificacion: 1,
+      comentario: 1,
+      nombre_pasajero: 1,
+      votos_utiles: 1,
+      "respuesta.texto": 1
+    }
+  })
+    .sort(ordenar)
+    .skip((pagina - 1) * porPagina)
+    .limit(porPagina)
+    .toArray();
+
+  res.json({
+    total,
+    paginas,
+    items: filas.map(fila => ({
+      fecha_creacion: fila.fecha_creacion,
+      calificacion: fila.calificacion,
+      comentario: fila.comentario,
+      nombre_pasajero: fila.nombre_pasajero,
+      votos_utiles: fila.votos_utiles ?? 0,
+      respuesta_texto: fila.respuesta?.texto ?? null
+    }))
+  });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
