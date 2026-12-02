@@ -19,7 +19,7 @@ whenever sqlerror exit sql.sqlcode rollback
 begin
 wwv_flow_imp.import_begin (
  p_version_yyyy_mm_dd=>'2026.04.07'
-,p_release=>'26.2.1'
+,p_release=>'26.2.2'
 ,p_default_workspace_id=>9972127768257338940
 ,p_default_application_id=>53439
 ,p_default_id_offset=>0
@@ -33,23 +33,23 @@ prompt APPLICATION 53439 - Wheels Alpes
 -- Application Export:
 --   Application:     53439
 --   Name:            Wheels Alpes
---   Date and Time:   04:55 Tuesday November 3, 2026
---   Exported By:     S.MORAN@UNIANDES.EDU.CO
+--   Date and Time:   04:56 Wednesday December 2, 2026
+--   Exported By:     SARA
 --   Flashback:       0
 --   Export Type:     Application Export
---     Pages:                     22
---       Items:                   64
---       Validations:              4
+--     Pages:                     32
+--       Items:                  103
+--       Validations:              2
 --       Processes:               24
---       Regions:                 43
---       Buttons:                 25
+--       Regions:                 75
+--       Buttons:                 39
 --     Shared Components:
 --       Logic:
 --         Build Options:          1
 --       Navigation:
 --         Lists:                  2
 --         Breadcrumbs:            1
---           Entries:             19
+--           Entries:             28
 --       Security:
 --         Authentication:         2
 --         Authorization:          3
@@ -62,7 +62,7 @@ prompt APPLICATION 53439 - Wheels Alpes
 --       Reports:
 --       E-Mail:
 --     Supporting Objects:  Included
---   Version:         26.2.1
+--   Version:         26.2.2
 --   Instance ID:     63113759365424
 --
 
@@ -91,7 +91,7 @@ wwv_imp_workspace.create_flow(
 ,p_timestamp_tz_format=>'DS'
 ,p_flow_image_prefix=>nvl(wwv_flow_application_install.get_image_prefix,'')
 ,p_authentication_id=>wwv_flow_imp.id(10449359879671227735)
-,p_application_tab_set=>1
+,p_application_tab_set=>0
 ,p_logo_type=>'T'
 ,p_logo_text=>'Wheels Alpes'
 ,p_proxy_server=>nvl(wwv_flow_application_install.get_proxy,'')
@@ -106,12 +106,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'Wheels Alpes'
 ,p_created_on=>wwv_flow_imp.dz('20261102061241Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103045439Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202045324Z')
 ,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_last_updated_by=>'SARA'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461347061241
-,p_version_scn=>'15852769976597'
+,p_version_scn=>'15864841453683'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
@@ -375,317 +375,384 @@ wwv_flow_imp_shared.create_list(
  p_id=>wwv_flow_imp.id(10096211308190611925)
 ,p_name=>'Navigation Menu'
 ,p_static_id=>'navigation-menu'
-,p_version_scn=>'SH256:aIxmAkZpyRJl7HiNp4Wq8N8FN9Th1CW_qu3yvZ4w2v0'
-,p_created_on=>wwv_flow_imp.dz('20261102061241Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045305Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_version_scn=>'SH256:5btJJyXh_aNTzZc5dGExMqFRTwmqQPreV8swmLOYEG0'
+,p_updated_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10484701144783351465)
-,p_list_item_display_sequence=>200
-,p_list_item_link_text=>'Actualizar estado viaje'
-,p_static_id=>'actualizar-estado-viaje'
-,p_list_item_link_target=>'f?p=&APP_ID.:29:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table-pointer'
-,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'29'
-,p_created_on=>wwv_flow_imp.dz('20261103044630Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044630Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10472933327742445207)
-,p_list_item_display_sequence=>130
+ p_id=>wwv_flow_imp.id(18273207712824446751)
+,p_list_item_display_sequence=>20
 ,p_list_item_link_text=>'Buscar viajes'
 ,p_static_id=>'buscar-viajes'
-,p_list_item_link_target=>'f?p=&APP_ID.:50:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table'
+,p_list_item_link_target=>'f?p=&APP_ID.:50:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-search'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'50'
-,p_created_on=>wwv_flow_imp.dz('20261103035814Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035814Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10484250376348714703)
-,p_list_item_display_sequence=>160
-,p_list_item_link_text=>'Cancelar solicitud'
-,p_static_id=>'cancelar-solicitud'
-,p_list_item_link_target=>'f?p=&APP_ID.:52:&APP_SESSION.::&DEBUG.:::'
+ p_id=>wwv_flow_imp.id(19526739036076168753)
+,p_list_item_display_sequence=>73
+,p_list_item_link_text=>'Calificar pasajero'
+,p_static_id=>'calificar-pasajero'
+,p_list_item_link_target=>'f?p=&APP_ID.:2:&APP_SESSION.::&DEBUG.:::'
 ,p_list_item_icon=>'fa-file-o'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'52'
-,p_created_on=>wwv_flow_imp.dz('20261103044309Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044309Z')
+,p_list_item_current_for_pages=>'2'
+,p_created_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221334Z')
 ,p_created_by=>'SARA'
 ,p_updated_by=>'SARA'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10487190564445374157)
-,p_list_item_display_sequence=>220
-,p_list_item_link_text=>'Cancelar solicitud'
-,p_static_id=>'cancelar-solicitud-2'
-,p_list_item_link_target=>'f?p=&APP_ID.:34:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table-pointer'
+ p_id=>wwv_flow_imp.id(18273207997188446751)
+,p_list_item_display_sequence=>31
+,p_list_item_link_text=>'Como conductor'
+,p_static_id=>'como-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:10:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-car'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273207802571446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'34'
-,p_created_on=>wwv_flow_imp.dz('20261103045017Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045017Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_list_item_current_for_pages=>'10'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10097955114119653931)
-,p_list_item_display_sequence=>20
+ p_id=>wwv_flow_imp.id(18273208076993446751)
+,p_list_item_display_sequence=>32
+,p_list_item_link_text=>'Como pasajero'
+,p_static_id=>'como-pasajero'
+,p_list_item_link_target=>'f?p=&APP_ID.:40:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-user'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273207802571446751)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'40'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273208184885446751)
+,p_list_item_display_sequence=>40
 ,p_list_item_link_text=>'Conductor'
 ,p_static_id=>'conductor'
-,p_list_item_link_target=>'f?p=&APP_ID.:21:&SESSION.::&DEBUG.::::'
 ,p_list_item_icon=>'fa-car'
 ,p_security_scheme=>wwv_flow_imp.id(10470092785493360891)
 ,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20261102061941Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045305Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10487046280787369034)
-,p_list_item_display_sequence=>210
-,p_list_item_link_text=>'Editar cuenta pasajero'
-,p_static_id=>'editar-cuenta-pasajero'
-,p_list_item_link_target=>'f?p=&APP_ID.:33:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-forms'
+ p_id=>wwv_flow_imp.id(18273209360638446754)
+,p_list_item_display_sequence=>60
+,p_list_item_link_text=>'Consultas'
+,p_static_id=>'consultas'
+,p_list_item_icon=>'fa-bar-chart'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19565063098756165425)
+,p_list_item_display_sequence=>55
+,p_list_item_link_text=>unistr('Escribir rese\00F1a')
+,p_static_id=>unistr('escribir-rese\00F1a')
+,p_list_item_link_target=>'f?p=&APP_ID.:60:&SESSION.::&DEBUG.:::'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273208545382446753)
+,p_list_item_display_sequence=>44
+,p_list_item_link_text=>'Estado de mis viajes'
+,p_static_id=>'estado-de-mis-viajes'
+,p_list_item_link_target=>'f?p=&APP_ID.:29:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-exchange'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'33'
-,p_created_on=>wwv_flow_imp.dz('20261103044925Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044925Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_list_item_current_for_pages=>'29'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10482657470730304699)
-,p_list_item_display_sequence=>140
-,p_list_item_link_text=>'Gestion pasajeo'
-,p_static_id=>'gestion-pasajeo'
-,p_list_item_link_target=>'f?p=&APP_ID.:41:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-forms'
-,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'41'
-,p_created_on=>wwv_flow_imp.dz('20261103043842Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043842Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10484482697792730718)
-,p_list_item_display_sequence=>190
+ p_id=>wwv_flow_imp.id(18273208445572446752)
+,p_list_item_display_sequence=>43
 ,p_list_item_link_text=>'Gestionar solicitudes'
 ,p_static_id=>'gestionar-solicitudes'
-,p_list_item_link_target=>'f?p=&APP_ID.:27:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table-pointer'
+,p_list_item_link_target=>'f?p=&APP_ID.:27:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-check-square-o'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'27'
-,p_created_on=>wwv_flow_imp.dz('20261103044549Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044549Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10484602753018342518)
-,p_list_item_display_sequence=>180
+ p_id=>wwv_flow_imp.id(18273208678566446753)
+,p_list_item_display_sequence=>45
 ,p_list_item_link_text=>'Historial de viajes'
 ,p_static_id=>'historial-de-viajes'
-,p_list_item_link_target=>'f?p=&APP_ID.:25:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table'
+,p_list_item_link_target=>'f?p=&APP_ID.:25:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-history'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'25'
-,p_created_on=>wwv_flow_imp.dz('20261103044500Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044500Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10483225414006318517)
-,p_list_item_display_sequence=>150
-,p_list_item_link_text=>'Historial viaje'
-,p_static_id=>'historial-viaje'
-,p_list_item_link_target=>'f?p=&APP_ID.:80:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-table'
+ p_id=>wwv_flow_imp.id(18273207666971446751)
+,p_list_item_display_sequence=>10
+,p_list_item_link_text=>'Inicio'
+,p_static_id=>'inicio'
+,p_list_item_link_target=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-home'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'80'
-,p_created_on=>wwv_flow_imp.dz('20261103044100Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044100Z')
+,p_list_item_current_for_pages=>'1'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273209106678446754)
+,p_list_item_display_sequence=>53
+,p_list_item_link_text=>'Mi cuenta'
+,p_static_id=>'mi-cuenta'
+,p_list_item_link_target=>'f?p=&APP_ID.:33:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-user'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'33'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273208753905446753)
+,p_list_item_display_sequence=>46
+,p_list_item_link_text=>'Mi tablero (RFA1)'
+,p_static_id=>'mi-tablero-rfa'
+,p_list_item_link_target=>'f?p=&APP_ID.:130:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-dashboard'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'130'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273209217905446754)
+,p_list_item_display_sequence=>54
+,p_list_item_link_text=>'Mi tablero (RFA2)'
+,p_static_id=>'mi-tablero-rfa-2'
+,p_list_item_link_target=>'f?p=&APP_ID.:140:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-dashboard'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'140'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19565063154648165425)
+,p_list_item_display_sequence=>56
+,p_list_item_link_text=>unistr('Mis rese\00F1as')
+,p_static_id=>unistr('mis-rese\00F1as')
+,p_list_item_link_target=>'f?p=&APP_ID.:61:&SESSION.::&DEBUG.:::'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273209019093446754)
+,p_list_item_display_sequence=>52
+,p_list_item_link_text=>'Mis solicitudes'
+,p_static_id=>'mis-solicitudes'
+,p_list_item_link_target=>'f?p=&APP_ID.:34:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-list'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'34'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_display_sequence=>50
+,p_list_item_link_text=>'Pasajero'
+,p_static_id=>'pasajero'
+,p_list_item_icon=>'fa-user'
+,p_security_scheme=>wwv_flow_imp.id(10470537806069365370)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19556610295318910895)
+,p_list_item_display_sequence=>113
+,p_list_item_link_text=>'Perfil del pasajero'
+,p_static_id=>'perfil-del-pasajero'
+,p_list_item_link_target=>'f?p=&APP_ID.:6:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'6'
+,p_created_on=>wwv_flow_imp.dz('20261202010811Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010811Z')
 ,p_created_by=>'SARA'
 ,p_updated_by=>'SARA'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10096222888513611976)
-,p_list_item_display_sequence=>10
-,p_list_item_link_text=>'Home'
-,p_static_id=>'home'
-,p_list_item_link_target=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-home'
-,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20261102061242Z')
-,p_updated_on=>wwv_flow_imp.dz('20261102061242Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10098199336302280195)
-,p_list_item_display_sequence=>30
-,p_list_item_link_text=>'Pasajero'
-,p_static_id=>'pasajero'
-,p_list_item_link_target=>'f?p=&APP_ID.:50:&SESSION.::&DEBUG.::::'
-,p_list_item_icon=>'fa-user'
-,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20261102062117Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103041846Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10472544450074045354)
-,p_list_item_display_sequence=>120
+ p_id=>wwv_flow_imp.id(18273208322548446752)
+,p_list_item_display_sequence=>42
 ,p_list_item_link_text=>'Publicar viaje'
 ,p_static_id=>'publicar-viaje'
-,p_list_item_link_target=>'f?p=&APP_ID.:21:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_link_target=>'f?p=&APP_ID.:21:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-plus'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'21'
-,p_created_on=>wwv_flow_imp.dz('20261103035529Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035529Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10447311583243662793)
-,p_list_item_display_sequence=>60
-,p_list_item_link_text=>'Registrar conductor'
-,p_static_id=>'registrar-conductor'
-,p_list_item_link_target=>'f?p=&APP_ID.:10:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-forms'
-,p_parent_list_item_id=>wwv_flow_imp.id(10097955114119653931)
-,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'10'
-,p_created_on=>wwv_flow_imp.dz('20261103014750Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014750Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10470819515683992268)
-,p_list_item_display_sequence=>110
+ p_id=>wwv_flow_imp.id(18273208290303446752)
+,p_list_item_display_sequence=>41
 ,p_list_item_link_text=>'Registrar vehiculo'
 ,p_static_id=>'registrar-vehiculo'
-,p_list_item_link_target=>'f?p=&APP_ID.:20:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-forms'
-,p_parent_list_item_id=>wwv_flow_imp.id(10097955114119653931)
+,p_list_item_link_target=>'f?p=&APP_ID.:20:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-car'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208184885446751)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'20'
-,p_created_on=>wwv_flow_imp.dz('20261103034638Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034638Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10454518614400429769)
-,p_list_item_display_sequence=>90
-,p_list_item_link_text=>'rfa1-dashboard-conductor'
-,p_static_id=>'rfa1-dashboard-conductor'
-,p_list_item_link_target=>'f?p=&APP_ID.:130:&APP_SESSION.::&DEBUG.:::'
+ p_id=>wwv_flow_imp.id(18273207802571446751)
+,p_list_item_display_sequence=>30
+,p_list_item_link_text=>'Registrarme'
+,p_static_id=>'registrarme'
+,p_list_item_icon=>'fa-user-plus'
+,p_list_item_disp_cond_type=>'USER_IS_PUBLIC_USER'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19565062943931165424)
+,p_list_item_display_sequence=>25
+,p_list_item_link_text=>unistr('Rese\00F1as de conductores')
+,p_static_id=>unistr('rese\00F1as-de-conductores')
+,p_list_item_link_target=>'f?p=&APP_ID.:63:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-star'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19559816123744267611)
+,p_list_item_display_sequence=>143
+,p_list_item_link_text=>unistr('Rese\00F1as del conductor')
+,p_static_id=>unistr('rese\00F1as-del-conductor')
+,p_list_item_link_target=>'f?p=&APP_ID.:9:&APP_SESSION.::&DEBUG.:::'
 ,p_list_item_icon=>'fa-file-o'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'130'
-,p_created_on=>wwv_flow_imp.dz('20261103021253Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103021253Z')
+,p_list_item_current_for_pages=>'9'
+,p_created_on=>wwv_flow_imp.dz('20261202011642Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011642Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19532426545277075801)
+,p_list_item_display_sequence=>83
+,p_list_item_link_text=>unistr('Rese\00F1as recibidas')
+,p_static_id=>unistr('rese\00F1as-recibidas')
+,p_list_item_link_target=>'f?p=&APP_ID.:3:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'3'
+,p_created_on=>wwv_flow_imp.dz('20261201224900Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201224900Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19559604974621241924)
+,p_list_item_display_sequence=>133
+,p_list_item_link_text=>'rfa1-tablero-conductor'
+,p_static_id=>'rfa1-tablero-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:153:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'153'
+,p_created_on=>wwv_flow_imp.dz('20261202011226Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011226Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10459402107020529539)
-,p_list_item_display_sequence=>100
-,p_list_item_link_text=>'rfa2-dashboard-usuario'
-,p_static_id=>'rfa2-dashboard-usuario'
-,p_list_item_link_target=>'f?p=&APP_ID.:140:&APP_SESSION.::&DEBUG.:::'
+ p_id=>wwv_flow_imp.id(19585265298032910066)
+,p_list_item_display_sequence=>153
+,p_list_item_link_text=>'rfa2-tablero-pasajero'
+,p_static_id=>'rfa2-tablero-pasajero'
+,p_list_item_link_target=>'f?p=&APP_ID.:154:&APP_SESSION.::&DEBUG.:::'
 ,p_list_item_icon=>'fa-file-o'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'140'
-,p_created_on=>wwv_flow_imp.dz('20261103022930Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103022930Z')
+,p_list_item_current_for_pages=>'154'
+,p_created_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202030347Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10425872253952785614)
-,p_list_item_display_sequence=>50
-,p_list_item_link_text=>unistr('RFC1 \2013 Demanda por localidad')
+ p_id=>wwv_flow_imp.id(18273209404739446754)
+,p_list_item_display_sequence=>61
+,p_list_item_link_text=>'RFC1 Demanda por localidad'
 ,p_static_id=>'rfc1-demanda-por-localidad'
-,p_list_item_link_target=>'f?p=&APP_ID.:100:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-file-o'
+,p_list_item_link_target=>'f?p=&APP_ID.:100:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-bar-chart'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273209360638446754)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'100'
-,p_created_on=>wwv_flow_imp.dz('20261102232138Z')
-,p_updated_on=>wwv_flow_imp.dz('20261102232138Z')
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(19547258232185852469)
+,p_list_item_display_sequence=>93
+,p_list_item_link_text=>'rfc1-top-conductores'
+,p_static_id=>'rfc1-top-conductores'
+,p_list_item_link_target=>'f?p=&APP_ID.:150:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'150'
+,p_created_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202000731Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10447646000740694254)
-,p_list_item_display_sequence=>70
-,p_list_item_link_text=>'rfc2-ingresos-por-localidad'
-,p_static_id=>'rfc2-ingresos-por-localidad'
-,p_list_item_link_target=>'f?p=&APP_ID.:110:&APP_SESSION.::&DEBUG.:::'
+ p_id=>wwv_flow_imp.id(19555368993571179688)
+,p_list_item_display_sequence=>103
+,p_list_item_link_text=>'rfc2-evolucion-conductor'
+,p_static_id=>'rfc2-evolucion-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:151:&APP_SESSION.::&DEBUG.:::'
 ,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'151'
+,p_created_on=>wwv_flow_imp.dz('20261202010203Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010203Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(18273209585237446754)
+,p_list_item_display_sequence=>62
+,p_list_item_link_text=>'RFC2 Ingresos por localidad'
+,p_static_id=>'rfc2-ingresos-por-localidad'
+,p_list_item_link_target=>'f?p=&APP_ID.:110:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-money'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273209360638446754)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
 ,p_list_item_current_for_pages=>'110'
-,p_created_on=>wwv_flow_imp.dz('20261103015304Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015304Z')
-,p_created_by=>'IVAN'
-,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10453151669719359308)
-,p_list_item_display_sequence=>80
-,p_list_item_link_text=>'rfc3-viajes-por-conductor'
-,p_static_id=>'rfc3-viajes-por-conductor'
-,p_list_item_link_target=>'f?p=&APP_ID.:120:&APP_SESSION.::&DEBUG.:::'
+ p_id=>wwv_flow_imp.id(19556635167745914826)
+,p_list_item_display_sequence=>123
+,p_list_item_link_text=>'rfc3-comparativo-universidad'
+,p_static_id=>'rfc3-comparativo-universidad'
+,p_list_item_link_target=>'f?p=&APP_ID.:152:&APP_SESSION.::&DEBUG.:::'
 ,p_list_item_icon=>'fa-file-o'
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'120'
-,p_created_on=>wwv_flow_imp.dz('20261103020108Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103020108Z')
+,p_list_item_current_for_pages=>'152'
+,p_created_on=>wwv_flow_imp.dz('20261202010851Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010851Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10484534793246338013)
-,p_list_item_display_sequence=>170
-,p_list_item_link_text=>'Solicitar cupo'
-,p_static_id=>'solicitar-cupo'
-,p_list_item_link_target=>'f?p=&APP_ID.:51:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-forms'
+ p_id=>wwv_flow_imp.id(18273209619442446754)
+,p_list_item_display_sequence=>63
+,p_list_item_link_text=>'RFC3 Viajes por conductor'
+,p_static_id=>'rfc3-viajes-por-conductor'
+,p_list_item_link_target=>'f?p=&APP_ID.:120:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-line-chart'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273209360638446754)
 ,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
-,p_list_item_current_for_pages=>'51'
-,p_created_on=>wwv_flow_imp.dz('20261103044415Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044415Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_list_item_current_for_pages=>'120'
 );
 wwv_flow_imp_shared.create_list_item(
- p_id=>wwv_flow_imp.id(10098227523966282779)
-,p_list_item_display_sequence=>40
-,p_list_item_link_text=>'Tableros'
-,p_static_id=>'tableros'
-,p_list_item_link_target=>'f?p=&APP_ID.:100:&SESSION.::&DEBUG.::::'
-,p_list_item_icon=>'fa-bar-chart'
-,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20261102062143Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103041902Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+ p_id=>wwv_flow_imp.id(18273208997856446754)
+,p_list_item_display_sequence=>51
+,p_list_item_link_text=>'Solicitar cupo'
+,p_static_id=>'solicitar-cupo'
+,p_list_item_link_target=>'f?p=&APP_ID.:51:&SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-ticket'
+,p_parent_list_item_id=>wwv_flow_imp.id(18273208845700446754)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'51'
 );
 end;
 /
@@ -1219,18 +1286,9 @@ wwv_flow_imp_shared.create_security_scheme(
 ,p_static_id=>'es-conductor'
 ,p_scheme_type=>'NATIVE_EXISTS'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
-    '     SELECT 1',
-    '     FROM Carros c',
-    '     INNER JOIN Usuario u ON u.Documento_ID = c.Usuario_Documento_ID',
-    '     WHERE UPPER(u.Correo) = UPPER(:APP_USER)')))).to_clob
-,p_error_message=>unistr('Esta p\00E1gina es solo para conductores.')
-,p_version_scn=>'SH256:yh89c0gk1ZLvbn08-OEJm8dhapRCjXV0WP0tZmpHp1w'
+  'sql_query', 'SELECT 1 FROM Credenciales WHERE UPPER(Username) = UPPER(:APP_USER) AND Rol = ''Conductor''')).to_clob
+,p_error_message=>'Esta pagina es solo para conductores.'
 ,p_caching=>'BY_USER_BY_SESSION'
-,p_created_on=>wwv_flow_imp.dz('20261103034411Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034425Z')
-,p_created_by=>'IVAN'
-,p_updated_by=>'IVAN'
 );
 end;
 /
@@ -1242,18 +1300,9 @@ wwv_flow_imp_shared.create_security_scheme(
 ,p_static_id=>'es-pasajero'
 ,p_scheme_type=>'NATIVE_EXISTS'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
-    '  SELECT 1',
-    '  FROM Usuario u',
-    '  WHERE UPPER(u.Correo) = UPPER(:APP_USER)',
-    '    AND u.Documento_ID NOT IN (SELECT Usuario_Documento_ID FROM Carros)')))).to_clob
-,p_error_message=>unistr('Esta p\00E1gina es solo para pasajeros.')
-,p_version_scn=>'SH256:EVRrIt1EVpRqladLDm7sTOExN6ryUzbCE2xnzMeVKdc'
+  'sql_query', 'SELECT 1 FROM Credenciales WHERE UPPER(Username) = UPPER(:APP_USER) AND Rol = ''Pasajero''')).to_clob
+,p_error_message=>'Esta pagina es solo para pasajeros.'
 ,p_caching=>'BY_USER_BY_SESSION'
-,p_created_on=>wwv_flow_imp.dz('20261103034455Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034455Z')
-,p_created_by=>'IVAN'
-,p_updated_by=>'IVAN'
 );
 end;
 /
@@ -1426,9 +1475,9 @@ wwv_flow_imp_shared.create_menu(
 ,p_name=>'Breadcrumb'
 ,p_static_id=>'breadcrumb'
 ,p_created_on=>wwv_flow_imp.dz('20261102061241Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045017Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202030347Z')
 ,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10484702122130351505)
@@ -1451,6 +1500,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_on=>wwv_flow_imp.dz('20261103035814Z')
 ,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
 ,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19526740068759168789)
+,p_short_name=>'Calificar pasajero'
+,p_static_id=>'calificar-pasajero'
+,p_link=>'f?p=&APP_ID.:2:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>2
+,p_created_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
 );
 wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10484251366339714713)
@@ -1541,6 +1601,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19556611355945910908)
+,p_short_name=>'Perfil del pasajero'
+,p_static_id=>'perfil-del-pasajero'
+,p_link=>'f?p=&APP_ID.:6:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>6
+,p_created_on=>wwv_flow_imp.dz('20261202010812Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010812Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10472545347297045387)
 ,p_short_name=>'Publicar viaje'
 ,p_static_id=>'publicar-viaje'
@@ -1574,6 +1645,28 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19559817841493267654)
+,p_short_name=>unistr('Rese\00F1as del conductor')
+,p_static_id=>unistr('rese\00F1as-del-conductor')
+,p_link=>'f?p=&APP_ID.:9:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>9
+,p_created_on=>wwv_flow_imp.dz('20261202011643Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011643Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19532427497829075815)
+,p_short_name=>unistr('Rese\00F1as recibidas')
+,p_static_id=>unistr('rese\00F1as-recibidas')
+,p_link=>'f?p=&APP_ID.:3:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>3
+,p_created_on=>wwv_flow_imp.dz('20261201224901Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201224901Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10454519650783429809)
 ,p_short_name=>'rfa1-dashboard-conductor'
 ,p_static_id=>'rfa1-dashboard-conductor'
@@ -1581,6 +1674,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_page_id=>130
 ,p_created_on=>wwv_flow_imp.dz('20261103021253Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261103021253Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19559606296655241968)
+,p_short_name=>'rfa1-tablero-conductor'
+,p_static_id=>'rfa1-tablero-conductor'
+,p_link=>'f?p=&APP_ID.:153:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>153
+,p_created_on=>wwv_flow_imp.dz('20261202011226Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011226Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
@@ -1596,6 +1700,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19585267425215910103)
+,p_short_name=>'rfa2-tablero-pasajero'
+,p_static_id=>'rfa2-tablero-pasajero'
+,p_link=>'f?p=&APP_ID.:154:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>154
+,p_created_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10425873229912785653)
 ,p_short_name=>unistr('RFC1 \2013 Demanda por localidad')
 ,p_static_id=>'rfc1-demanda-por-localidad'
@@ -1607,6 +1722,28 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_updated_by=>'IVAN'
 );
 wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19547259451068852503)
+,p_short_name=>'rfc1-top-conductores'
+,p_static_id=>'rfc1-top-conductores'
+,p_link=>'f?p=&APP_ID.:150:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>150
+,p_created_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19555369824292179729)
+,p_short_name=>'rfc2-evolucion-conductor'
+,p_static_id=>'rfc2-evolucion-conductor'
+,p_link=>'f?p=&APP_ID.:151:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>151
+,p_created_on=>wwv_flow_imp.dz('20261202010204Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010204Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_menu_option(
  p_id=>wwv_flow_imp.id(10447647054108694290)
 ,p_short_name=>'rfc2-ingresos-por-localidad'
 ,p_static_id=>'rfc2-ingresos-por-localidad'
@@ -1614,6 +1751,17 @@ wwv_flow_imp_shared.create_menu_option(
 ,p_page_id=>110
 ,p_created_on=>wwv_flow_imp.dz('20261103015305Z')
 ,p_updated_on=>wwv_flow_imp.dz('20261103015305Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(19556636151862914835)
+,p_short_name=>'rfc3-comparativo-universidad'
+,p_static_id=>'rfc3-comparativo-universidad'
+,p_link=>'f?p=&APP_ID.:152:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>152
+,p_created_on=>wwv_flow_imp.dz('20261202010851Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010851Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
 );
@@ -1835,6 +1983,40 @@ wwv_flow_imp_page.create_page(
 ,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273206919305446688)
+,p_plug_name=>'Conductor'
+,p_static_id=>'conductor'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<ul><li><a href="f?p=&APP_ID.:20:&SESSION.">Registrar vehiculo (RF2)</a></li><li><a href="f?p=&APP_ID.:21:&SESSION.">Publicar viaje (RF3)</a></li><li><a href="f?p=&APP_ID.:27:&SESSION.">Gestionar solicitudes (RF4)</a></li><li><a href="f?p=&APP_ID.:29'
+||':&SESSION.">Actualizar estado de un viaje (RF5)</a></li><li><a href="f?p=&APP_ID.:25:&SESSION.">Historial de viajes (RF6)</a></li><li><a href="f?p=&APP_ID.:130:&SESSION.">Mi tablero de conductor (RFA1)</a></li></ul>'
+,p_plug_required_role=>wwv_flow_imp.id(10470092785493360891)
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273207324577446747)
+,p_plug_name=>'Consultas'
+,p_static_id=>'consultas'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>40
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<ul><li><a href="f?p=&APP_ID.:100:&SESSION.">RFC1 - Demanda por localidad</a></li><li><a href="f?p=&APP_ID.:110:&SESSION.">RFC2 - Ingresos por localidad</a></li><li><a href="f?p=&APP_ID.:120:&SESSION.">RFC3 - Viajes por conductor</a></li></ul>'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273207224201446746)
+,p_plug_name=>'Pasajero'
+,p_static_id=>'pasajero'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>30
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<ul><li><a href="f?p=&APP_ID.:50:&SESSION.">Buscar viajes (RF9)</a></li><li><a href="f?p=&APP_ID.:51:&SESSION.">Solicitar cupo (RF10)</a></li><li><a href="f?p=&APP_ID.:34:&SESSION.">Mis solicitudes / cancelar (RF11)</a></li><li><a href="f?p=&APP_ID.:'
+||'33:&SESSION.">Mi cuenta (RF8)</a></li><li><a href="f?p=&APP_ID.:140:&SESSION.">Mi tablero de pasajero (RFA2)</a></li></ul>'
+,p_plug_required_role=>wwv_flow_imp.id(10470537806069365370)
+);
+wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(10096223749069611979)
 ,p_plug_name=>'Wheels Alpes'
 ,p_static_id=>'wheels-alpes'
@@ -1856,6 +2038,944 @@ wwv_flow_imp_page.create_page_plug(
 );
 end;
 /
+prompt --application/pages/page_00002
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>2
+,p_name=>'Calificar pasajero'
+,p_alias=>'CALIFICAR-PASAJERO'
+,p_step_title=>'Calificar pasajero'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+,p_created_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202013413Z')
+,p_created_by=>'SARA'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19526739466415168755)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221334Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(2243636763812449831)
+,p_plug_name=>'CLASIFICACION'
+,p_static_id=>'new'
+,p_title=>unistr('Datos de clasifiaci\00F3n')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201221503Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221711Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(2243637170329449835)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(2243636763812449831)
+,p_button_name=>'GUARDAR'
+,p_static_id=>'guardar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Guardar'
+,p_grid_new_row=>'N'
+,p_grid_new_column=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261201222006Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202013413Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19559000164172228406)
+,p_name=>'P2_COMENTARIO'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(2243636763812449831)
+,p_prompt=>'Comentario (opcional)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>30
+,p_cHeight=>5
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'N',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202012425Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202012425Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243637055624449834)
+,p_name=>'P2_ESTRELLAS'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(2243636763812449831)
+,p_prompt=>'Estrellas'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'max_value', '5',
+  'min_value', '1',
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201221915Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221915Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243636906916449833)
+,p_name=>'P2_ID_PASAJERO'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(2243636763812449831)
+,p_prompt=>'ID pasajero'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201221816Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221816Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243636876085449832)
+,p_name=>'P2_ID_VIAJE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(2243636763812449831)
+,p_prompt=>'ID viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201221652Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201221652Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(2243637297337449836)
+,p_validation_name=>'Verificar viaje y pasajero'
+,p_static_id=>'verificar-viaje-y-pasajero'
+,p_validation_sequence=>10
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT 1',
+'FROM viajes v',
+'JOIN carros c ON c.placa = v.carros_placa',
+'JOIN credenciales u ON u.usuario_documento_id = c.usuario_documento_id',
+'JOIN estado_viaje ev ON ev.viajes_id_viaje = v.id_viaje',
+'JOIN solicitudes s ON s.paradas_viaje_viajes_id_viaje = v.id_viaje',
+'JOIN estados_de_solicitud ds ON ds.solicitudes_id_solicitud = s.id_solicitud',
+'JOIN estados_solicitud es',
+'  ON es.id_estado_solicitud = ds.estados_solicitud_id_estado_solicitud',
+'WHERE v.id_viaje = :P2_ID_VIAJE',
+'  AND s.usuario_documento_id = :P2_ID_PASAJERO',
+'  AND UPPER(u.username) = UPPER(:APP_USER)',
+'  AND UPPER(u.rol) = ''CONDUCTOR''',
+'  AND ev.estados_viaje_id_estado = 3',
+'  AND ev.fecha_estado = (',
+'    SELECT MAX(e.fecha_estado)',
+'    FROM estado_viaje e',
+'    WHERE e.viajes_id_viaje = v.id_viaje',
+'  )',
+'  AND es.nombre_solicitud = ''Aceptada''',
+'  AND ds.fecha_estado = (',
+'    SELECT MAX(d.fecha_estado)',
+'    FROM estados_de_solicitud d',
+'    WHERE d.solicitudes_id_solicitud = s.id_solicitud',
+'  )'))
+,p_validation_type=>'EXISTS'
+,p_error_message=>'Elige un viaje completado que hayas conducido y un pasajero con solicitud aceptada.'
+,p_when_button_pressed=>wwv_flow_imp.id(2243637170329449835)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20261201222341Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201222341Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(2243638021645449844)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Guardar calificaci\00F3n en MongoDB')
+,p_static_id=>unistr('guardar-calificaci\00F3n-en-mongodb')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_conductor NUMBER;',
+'  l_respuesta CLOB;',
+'BEGIN',
+'  SELECT usuario_documento_id',
+'  INTO l_conductor',
+'  FROM credenciales',
+'  WHERE UPPER(username) = UPPER(:APP_USER)',
+'    AND UPPER(rol) = ''CONDUCTOR'';',
+'',
+'  apex_web_service.set_request_headers(',
+'    p_name_01  => ''Content-Type'',',
+'    p_value_01 => ''application/json''',
+'  );',
+'',
+'  l_respuesta := apex_web_service.make_rest_request(',
+'    p_url                  => ''https://entrega3-49qj.onrender.com/calificaciones'',',
+'    p_http_method          => ''POST'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90,',
+'    p_body                 => JSON_OBJECT(',
+'      ''id_viaje''     VALUE TO_NUMBER(:P2_ID_VIAJE),',
+'      ''id_conductor'' VALUE l_conductor,',
+'      ''id_pasajero''  VALUE TO_NUMBER(:P2_ID_PASAJERO),',
+'      ''calificacion'' VALUE TO_NUMBER(:P2_ESTRELLAS),',
+'      ''comentario''   VALUE TRIM(:P2_COMENTARIO)',
+'    )',
+'  );',
+'',
+'  IF apex_web_service.g_status_code = 409 THEN',
+'    raise_application_error(-20001, ''Ya calificaste a este pasajero en este viaje.'');',
+'  ELSIF apex_web_service.g_status_code = 401 THEN',
+unistr('    raise_application_error(-20002, ''Revisa la clave WHEELS_API de la conexi\00F3n.'');'),
+'  ELSIF NVL(apex_web_service.g_status_code, 0) <> 201 THEN',
+unistr('    raise_application_error(-20003, ''No se pudo guardar la calificaci\00F3n.'');'),
+'  END IF;',
+'END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(2243637170329449835)
+,p_internal_uid=>2243638021645449844
+,p_created_on=>wwv_flow_imp.dz('20261202001245Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202013048Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00003
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>3
+,p_name=>unistr('Rese\00F1as recibidas')
+,p_alias=>unistr('RESE\00D1AS-RECIBIDAS')
+,p_step_title=>unistr('Rese\00F1as recibidas')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261201224900Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202010348Z')
+,p_created_by=>'SARA'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19532426960703075803)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261201224901Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201224901Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(2243638335523449847)
+,p_plug_name=>unistr('Historial de rese\00F1as')
+,p_static_id=>unistr('historial-de-rese\00F1as')
+,p_title=>unistr('Historial de rese\00F1as')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_conductor NUMBER;',
+'  l_orden     VARCHAR2(10);',
+'  l_json      CLOB;',
+'  l_html      CLOB;',
+'BEGIN',
+'  SELECT usuario_documento_id',
+'    INTO l_conductor',
+'    FROM credenciales',
+'   WHERE UPPER(username) = UPPER(:APP_USER)',
+'     AND UPPER(rol) = ''CONDUCTOR'';',
+'',
+'  l_orden := CASE WHEN :P3_ORDEN = ''estrellas'' THEN ''estrellas'' ELSE ''fecha'' END;',
+'',
+'  l_json := apex_web_service.make_rest_request(',
+'    p_url => ''https://entrega3-49qj.onrender.com/resenas?id_conductor=''',
+'             || TO_CHAR(l_conductor) || ''&orden='' || l_orden,',
+'    p_http_method          => ''GET'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90',
+'  );',
+'',
+'  IF NVL(apex_web_service.g_status_code, 0) <> 200 THEN',
+'    RETURN ''<p>No se pudo cargar el historial.</p>'';',
+'  END IF;',
+'',
+'  l_html := TO_CLOB(',
+'    ''<table class="t-Report-report"><thead><tr>'' ||',
+'    ''<th scope="col">Fecha (UTC)</th><th scope="col">Estrellas</th>'' ||',
+'    ''<th scope="col">Estado</th><th scope="col">Respondida</th>'' ||',
+unistr('    ''<th scope="col">ID de la rese\00F1a</th></tr></thead><tbody>'''),
+'  );',
+'',
+'  FOR r IN (',
+'    SELECT j.*',
+'    FROM JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'      posicion     FOR ORDINALITY,',
+'      fecha        VARCHAR2(40) PATH ''$.fecha_creacion'',',
+'      estrellas    NUMBER       PATH ''$.calificacion'',',
+'      estado       VARCHAR2(30) PATH ''$.estado'',',
+'      respondida   VARCHAR2(5)  PATH ''$.respondida'',',
+'      id_resena    VARCHAR2(24) PATH ''$._id''',
+'    )) j',
+'    ORDER BY j.posicion',
+'  ) LOOP',
+'    l_html := l_html || ''<tr><td>'' || apex_escape.html(SUBSTR(r.fecha, 1, 10))',
+'      || ''</td><td>'' || TO_CHAR(r.estrellas)',
+'      || ''</td><td>'' || apex_escape.html(r.estado)',
+unistr('      || ''</td><td>'' || CASE WHEN r.respondida = ''true'' THEN ''S\00ED'' ELSE ''No'' END'),
+'      || ''</td><td>'' || apex_escape.html(r.id_resena) || ''</td></tr>'';',
+'  END LOOP;',
+'',
+'  RETURN l_html || ''</tbody></table>'';',
+'EXCEPTION',
+'  WHEN NO_DATA_FOUND THEN',
+unistr('    RETURN ''<p>Inicia sesi\00F3n como conductor para ver el historial.</p>'';'),
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_created_on=>wwv_flow_imp.dz('20261202010348Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010348Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(2243637347631449837)
+,p_plug_name=>unistr('Rese\00F1as recibidas')
+,p_static_id=>unistr('rese\00F1as-recibidas')
+,p_title=>unistr('Rese\00F1as recibidas')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201225013Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225013Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(2243637766609449841)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_button_name=>'DESTACAR'
+,p_static_id=>'destacar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Destacar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261201225309Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225309Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(2243637831416449842)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_button_name=>'ELIMINAR'
+,p_static_id=>'eliminar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Eliminar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261201225326Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225326Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(2243637647563449840)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_button_name=>'RESPONDER'
+,p_static_id=>'responder'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Responder o editar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261201225249Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225249Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243637484635449838)
+,p_name=>'P3_ID_RESENA'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_prompt=>unistr('ID rese\00F1a')
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201225148Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202005415Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243638280469449846)
+,p_name=>'P3_ORDEN'
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_prompt=>'Ordenar historial por...'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'STATIC:Fecha;fecha,Estrellas;estrellas'
+,p_lov_display_null=>'YES'
+,p_cHeight=>1
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'execute_validations', 'Y',
+  'page_action_on_selection', 'SUBMIT')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010214Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010301Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243637569380449839)
+,p_name=>'P3_RESPUESTA'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(2243637347631449837)
+,p_prompt=>'Respuesta'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>30
+,p_cHeight=>5
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'N',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261201225220Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225220Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(2243637978628449843)
+,p_validation_name=>'Verificar texto de respuesta'
+,p_static_id=>'verificar-texto-de-respuesta'
+,p_validation_sequence=>10
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT 1',
+'FROM dual',
+'WHERE LENGTH(TRIM(:P3_RESPUESTA)) BETWEEN 1 AND 1000'))
+,p_validation_type=>'EXISTS'
+,p_error_message=>'Escribe una respuesta de 1 a 1000 caracteres.'
+,p_when_button_pressed=>wwv_flow_imp.id(2243637647563449840)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20261201225803Z')
+,p_updated_on=>wwv_flow_imp.dz('20261201225803Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(2243638108960449845)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Actualizar rese\00F1a en MongoDB')
+,p_static_id=>unistr('actualizar-rese\00F1a-en-mongodb')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_accion    VARCHAR2(255) := UPPER(TRIM(apex_application.g_request));',
+'  l_id_resena VARCHAR2(32767) := TRIM(:P3_ID_RESENA);',
+'  l_texto     VARCHAR2(32767) := TRIM(:P3_RESPUESTA);',
+'  l_conductor NUMBER;',
+'  l_cuerpo    CLOB;',
+'  l_respuesta CLOB;',
+'  l_error     VARCHAR2(400);',
+'  l_estado    NUMBER;',
+'BEGIN',
+'  IF l_accion IS NULL',
+'     OR l_accion NOT IN (''RESPONDER'', ''DESTACAR'', ''ELIMINAR'') THEN',
+'    RETURN;',
+'  END IF;',
+'',
+'  IF l_id_resena IS NULL',
+'     OR NOT REGEXP_LIKE(l_id_resena, ''^[0-9a-fA-F]{24}$'') THEN',
+unistr('    raise_application_error(-20001, ''El ID de la rese\00F1a debe tener 24 caracteres hexadecimales.'');'),
+'  END IF;',
+'',
+'  IF l_accion = ''RESPONDER''',
+'     AND (l_texto IS NULL OR LENGTH(l_texto) > 1000) THEN',
+'    raise_application_error(-20002, ''Escribe una respuesta de 1 a 1000 caracteres.'');',
+'  END IF;',
+'',
+'  SELECT usuario_documento_id',
+'    INTO l_conductor',
+'    FROM credenciales',
+'   WHERE UPPER(username) = UPPER(:APP_USER)',
+'     AND UPPER(rol) = ''CONDUCTOR'';',
+'',
+'  SELECT JSON_OBJECT(',
+'           ''id_resena''    VALUE l_id_resena,',
+'           ''id_conductor'' VALUE l_conductor,',
+'           ''accion''       VALUE l_accion,',
+'           ''respuesta''    VALUE l_texto',
+'           RETURNING CLOB',
+'         )',
+'    INTO l_cuerpo',
+'    FROM dual;',
+'',
+'  apex_web_service.set_request_headers(',
+'    p_name_01  => ''Content-Type'',',
+'    p_value_01 => ''application/json''',
+'  );',
+'',
+'  l_respuesta := apex_web_service.make_rest_request(',
+'    p_url                  => ''https://entrega3-49qj.onrender.com/resenas/accion'',',
+'    p_http_method          => ''POST'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90,',
+'    p_body                 => l_cuerpo',
+'  );',
+'',
+'  l_estado := apex_web_service.g_status_code;',
+'',
+'  IF l_estado = 400 THEN',
+'    SELECT JSON_VALUE(l_respuesta, ''$.error'' RETURNING VARCHAR2(400) NULL ON ERROR)',
+'      INTO l_error',
+'      FROM dual;',
+'',
+'    raise_application_error(',
+'      -20005,',
+unistr('      ''Render rechaz\00F3 los datos: '' || NVL(l_error, ''HTTP 400 sin detalle.'')'),
+'    );',
+'  ELSIF l_estado = 401 THEN',
+'    raise_application_error(-20003, ''Revisa que WHEELS_API tenga la clave actual de Render.'');',
+'  ELSIF l_estado = 404 THEN',
+unistr('    raise_application_error(-20004, ''La rese\00F1a activa no existe o no pertenece a este conductor.'');'),
+'  ELSIF NVL(l_estado, 0) <> 200 THEN',
+'    raise_application_error(',
+'      -20005,',
+unistr('      ''No se pudo actualizar la rese\00F1a. HTTP '' || NVL(TO_CHAR(l_estado), ''sin c\00F3digo'')'),
+'    );',
+'  END IF;',
+'EXCEPTION',
+'  WHEN NO_DATA_FOUND THEN',
+unistr('    raise_application_error(-20006, ''Esta acci\00F3n requiere una cuenta de conductor.'');'),
+'END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>2243638108960449845
+,p_created_on=>wwv_flow_imp.dz('20261202004600Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202005159Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00006
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>6
+,p_name=>'Perfil del pasajero'
+,p_alias=>'PERFIL-DEL-PASAJERO'
+,p_step_title=>'Perfil del pasajero'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202010811Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202011207Z')
+,p_created_by=>'SARA'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19556610703844910897)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202010812Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010812Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19558999642799228401)
+,p_plug_name=>'Calificaciones recibidas'
+,p_static_id=>'calificaciones-recibidas'
+,p_title=>'Calificaciones recibidas'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_id   VARCHAR2(100) := TRIM(:P6_ID_PASAJERO);',
+'  l_json CLOB;',
+'  l_html CLOB;',
+'  l_hay  BOOLEAN := FALSE;',
+'BEGIN',
+'  IF l_id IS NULL THEN',
+'    RETURN ''<p>Escribe el ID del pasajero y pulsa Consultar.</p>'';',
+'  END IF;',
+'',
+'  IF NOT REGEXP_LIKE(l_id, ''^[1-9][0-9]{0,15}$'') THEN',
+unistr('    RETURN ''<p>Escribe un ID de pasajero v\00E1lido.</p>'';'),
+'  END IF;',
+'',
+'  l_json := apex_web_service.make_rest_request(',
+'    p_url => ''https://entrega3-49qj.onrender.com/calificaciones/pasajero?id_pasajero='' || l_id,',
+'    p_http_method          => ''GET'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90',
+'  );',
+'',
+'  IF NVL(apex_web_service.g_status_code, 0) <> 200 THEN',
+'    RETURN ''<p>No se pudieron cargar las calificaciones.</p>'';',
+'  END IF;',
+'',
+'  l_html := TO_CLOB(',
+'    ''<table class="t-Report-report"><thead><tr>'' ||',
+'    ''<th scope="col">Fecha (UTC)</th><th scope="col">Estrellas</th>'' ||',
+'    ''</tr></thead><tbody>''',
+'  );',
+'',
+'  FOR r IN (',
+'    SELECT j.fecha, j.estrellas',
+'    FROM JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'      posicion FOR ORDINALITY,',
+'      fecha VARCHAR2(40) PATH ''$.fecha_creacion'',',
+'      estrellas NUMBER PATH ''$.calificacion''',
+'    )) j',
+'    ORDER BY j.posicion',
+'  ) LOOP',
+'    l_hay := TRUE;',
+'    l_html := l_html || ''<tr><td>'' || apex_escape.html(SUBSTR(r.fecha, 1, 10))',
+'              || ''</td><td>'' || TO_CHAR(r.estrellas) || '' de 5</td></tr>'';',
+'  END LOOP;',
+'',
+'  IF NOT l_hay THEN',
+unistr('    RETURN ''<p>Este pasajero a\00FAn no tiene calificaciones.</p>'';'),
+'  END IF;',
+'',
+'  RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_created_on=>wwv_flow_imp.dz('20261202011040Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011040Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(2243638401505449848)
+,p_plug_name=>'Consultar pasajero'
+,p_static_id=>'consultar-pasajero'
+,p_title=>'Consultar pasajero'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010903Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010903Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(2243638666226449850)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(2243638401505449848)
+,p_button_name=>'CONSULTAR'
+,p_static_id=>'consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202011004Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011004Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(2243638559165449849)
+,p_name=>'P6_ID_PASAJERO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(2243638401505449848)
+,p_prompt=>'ID pasajero'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010935Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010935Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00009
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>9
+,p_name=>unistr('Rese\00F1as del conductor')
+,p_alias=>unistr('RESE\00D1AS-DEL-CONDUCTOR')
+,p_step_title=>unistr('Rese\00F1as del conductor')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202011642Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202011941Z')
+,p_created_by=>'SARA'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19559816509048267613)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202011643Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011643Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19558999721125228402)
+,p_plug_name=>'Consultar conductor'
+,p_static_id=>'consultar-conductor'
+,p_title=>'Consultar conductor'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011728Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011728Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19559000096327228405)
+,p_plug_name=>unistr('Rese\00F1as p\00FAblicas')
+,p_static_id=>unistr('rese\00F1as-p\00FAblicas')
+,p_title=>unistr('Rese\00F1as p\00FAblicas')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_id   VARCHAR2(100) := TRIM(:P9_ID_CONDUCTOR);',
+'  l_json CLOB;',
+'  l_html CLOB;',
+'  l_hay  BOOLEAN := FALSE;',
+'BEGIN',
+'  IF l_id IS NULL THEN',
+'    RETURN ''<p>Escribe el ID del conductor y pulsa Consultar.</p>'';',
+'  END IF;',
+'',
+'  IF NOT REGEXP_LIKE(l_id, ''^[1-9][0-9]{0,15}$'') THEN',
+unistr('    RETURN ''<p>Escribe un ID de conductor v\00E1lido.</p>'';'),
+'  END IF;',
+'',
+'  l_json := apex_web_service.make_rest_request(',
+'    p_url => ''https://entrega3-49qj.onrender.com/resenas/publicas?id_conductor='' || l_id,',
+'    p_http_method          => ''GET'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90',
+'  );',
+'',
+'  IF NVL(apex_web_service.g_status_code, 0) <> 200 THEN',
+unistr('    RETURN ''<p>No se pudieron cargar las rese\00F1as.</p>'';'),
+'  END IF;',
+'',
+'  l_html := TO_CLOB(',
+'    ''<table class="t-Report-report"><thead><tr>'' ||',
+'    ''<th scope="col">Fecha (UTC)</th><th scope="col">Estrellas</th>'' ||',
+'    ''<th scope="col">Comentario</th><th scope="col">Respuesta del conductor</th>'' ||',
+'    ''</tr></thead><tbody>''',
+'  );',
+'',
+'  FOR r IN (',
+'    SELECT j.fecha, j.estrellas, j.comentario, j.respuesta',
+'    FROM JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'      posicion   FOR ORDINALITY,',
+'      fecha      VARCHAR2(40)   PATH ''$.fecha_creacion'',',
+'      estrellas  NUMBER         PATH ''$.calificacion'',',
+'      comentario VARCHAR2(4000) PATH ''$.comentario'',',
+'      respuesta  VARCHAR2(4000) PATH ''$.respuesta.texto''',
+'    )) j',
+'    ORDER BY j.posicion',
+'  ) LOOP',
+'    l_hay := TRUE;',
+'    l_html := l_html || ''<tr><td>'' || apex_escape.html(SUBSTR(r.fecha, 1, 10))',
+'      || ''</td><td>'' || TO_CHAR(r.estrellas) || '' de 5''',
+'      || ''</td><td>'' || apex_escape.html(r.comentario)',
+'      || ''</td><td>'' || apex_escape.html(NVL(r.respuesta, ''Sin respuesta''))',
+'      || ''</td></tr>'';',
+'  END LOOP;',
+'',
+'  IF NOT l_hay THEN',
+unistr('    RETURN ''<p>Este conductor a\00FAn no tiene rese\00F1as p\00FAblicas.</p>'';'),
+'  END IF;',
+'',
+'  RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_created_on=>wwv_flow_imp.dz('20261202011855Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011855Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19558999958611228404)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(19558999721125228402)
+,p_button_name=>'CONSULTAR'
+,p_static_id=>'consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202011825Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011825Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19558999811055228403)
+,p_name=>'P9_ID_CONDUCTOR'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19558999721125228402)
+,p_prompt=>'ID conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011800Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011800Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+end;
+/
 prompt --application/pages/page_00010
 begin
 wwv_flow_imp_page.create_page(
@@ -1868,210 +2988,92 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103014750Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103015918Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'16'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10447311985807662795)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103014750Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014750Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10447312946871662984)
-,p_plug_name=>'Registrar conductor'
-,p_static_id=>'registrar-conductor'
+ p_id=>wwv_flow_imp.id(18273380321578451197)
+,p_plug_name=>'Datos del conductor'
+,p_static_id=>'datos-del-conductor'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'USUARIO'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Para registrarte como conductor debes inscribir tu veh&iacute;culo. Tu usuario ser&aacute; tu correo institucional.</p>'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273381637584451256)
+,p_plug_name=>'Vehiculo'
+,p_static_id=>'vehiculo'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'BELOW'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10447318137801662990)
+ p_id=>wwv_flow_imp.id(18273382406563451257)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
+,p_button_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_button_name=>'CANCELAR'
+,p_static_id=>'cancelar'
+,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Volver al inicio de sesion'
+,p_button_position=>'BELOW_BOX'
+,p_button_redirect_url=>'f?p=&APP_ID.:LOGIN:&SESSION.'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10447319496113662992)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
+ p_id=>wwv_flow_imp.id(18273382366950451257)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_button_name=>'REGISTRAR'
+,p_static_id=>'registrar'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Registrar'
-,p_button_position=>'CREATE'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015354Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Registrarme'
+,p_button_position=>'BELOW_BOX'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10447319835643662992)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18273382675603451258)
+,p_branch_action=>'f?p=&APP_ID.:LOGIN:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18273382366950451257)
+,p_branch_sequence=>10
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447314086424662986)
-,p_name=>'P10_APELLIDO'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273382066267451257)
+,p_name=>'P10_ANO'
 ,p_is_required=>true
-,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Apellido'
-,p_source=>'APELLIDO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10451806093796306501)
-,p_name=>'P10_CLAVE'
-,p_is_required=>true
-,p_item_sequence=>80
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Clave'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Ano'
 ,p_source_type=>'ALWAYS_NULL'
-,p_display_as=>'NATIVE_PASSWORD'
-,p_cSize=>30
-,p_field_template=>1612549609962752680
-,p_item_template_options=>'#DEFAULT#'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'submit_when_enter_pressed', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103015354Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015354Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447315248704662988)
-,p_name=>'P10_CORREO'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Correo'
-,p_source=>'CORREO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447313227640662985)
-,p_name=>'P10_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Documento'
-,p_source=>'DOCUMENTO_ID'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>30
-,p_field_template=>1612549609962752680
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
-,p_protection_level=>'S'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'left',
   'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015354Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447313667527662986)
-,p_name=>'P10_NOMBRE'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273380900020451255)
+,p_name=>'P10_APELLIDO'
 ,p_is_required=>true
-,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Nombre'
-,p_source=>'NOMBRE'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Apellidos'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2080,25 +3082,20 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447315692450662988)
-,p_name=>'P10_NUMERO_CELULAR'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273381323413451256)
+,p_name=>'P10_CELULAR'
 ,p_is_required=>true
 ,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Numero Celular'
-,p_source=>'NUMERO_CELULAR'
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Celular'
+,p_placeholder=>'3001234567'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2107,25 +3104,54 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447314826525662987)
-,p_name=>'P10_PROGRAMA'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273381453552451256)
+,p_name=>'P10_CLAVE'
+,p_is_required=>true
+,p_item_sequence=>80
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Contrasena'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_PASSWORD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_inline_help_text=>'Minimo 6 caracteres'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'submit_when_enter_pressed', 'N')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381525627451256)
+,p_name=>'P10_CLAVE2'
+,p_is_required=>true
+,p_item_sequence=>90
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Confirmar contrasena'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_PASSWORD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'submit_when_enter_pressed', 'N')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273382169441451257)
+,p_name=>'P10_COLOR'
 ,p_is_required=>true
 ,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Programa'
-,p_source=>'PROGRAMA'
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Color'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2134,25 +3160,19 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10447314430358662987)
-,p_name=>'P10_UNIVERSIDAD'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273381201741451255)
+,p_name=>'P10_CORREO'
 ,p_is_required=>true
-,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_item_source_plug_id=>wwv_flow_imp.id(10447312946871662984)
-,p_prompt=>'Universidad'
-,p_source=>'UNIVERSIDAD'
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Correo institucional'
+,p_placeholder=>'nombre@uniandes.edu.co'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2161,80 +3181,192 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
-wwv_flow_imp_page.create_page_validation(
- p_id=>wwv_flow_imp.id(10451806223039306503)
-,p_validation_name=>'Validar datos'
-,p_static_id=>'validar-datos'
-,p_validation_sequence=>10
-,p_validation=>':P10_DOCUMENTO_ID > 0 AND REGEXP_LIKE(:P10_NUMERO_CELULAR, ''^3[0-9]{9}$'') AND REGEXP_LIKE(LOWER(:P10_CORREO), ''^[^@]+@[^@]+\.edu\.co$'')'
-,p_validation2=>'PLSQL'
-,p_validation_type=>'EXPRESSION'
-,p_error_message=>'Revisa los datos: el documento debe ser mayor que 0, el correo debe terminar en .edu.co y el celular debe tener 10 digitos y empezar por 3.'
-,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20261103015918Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015918Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273382295177451257)
+,p_name=>'P10_CUPOS'
+,p_is_required=>true
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Cupos del vehiculo'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'SELECT LEVEL d, LEVEL r FROM dual CONNECT BY LEVEL <= 6'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273380774237451254)
+,p_name=>'P10_DOCUMENTO'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Documento de identidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381824456451256)
+,p_name=>'P10_MARCA'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Marca'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381980412451257)
+,p_name=>'P10_MODELO'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Modelo'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273380852931451255)
+,p_name=>'P10_NOMBRE'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Nombre'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381737273451256)
+,p_name=>'P10_PLACA'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18273381637584451256)
+,p_prompt=>'Placa'
+,p_placeholder=>'ABC123'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381196261451255)
+,p_name=>'P10_PROGRAMA'
+,p_is_required=>true
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_prompt=>'Programa que cursa'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273381076823451255)
+,p_name=>'P10_UNIVERSIDAD'
+,p_is_required=>true
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(18273380321578451197)
+,p_item_default=>'Universidad de los Andes'
+,p_prompt=>'Universidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10451806146967306502)
-,p_process_sequence=>20
+ p_id=>wwv_flow_imp.id(18273382522690451257)
+,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
 ,p_process_type=>'NATIVE_PLSQL'
-,p_process_name=>'Crear credenciales'
-,p_static_id=>'crear-credenciales'
-,p_process_sql_clob=>'INSERT INTO Credenciales (Usuario_documento_ID, Username, Contrasena, Rol) VALUES (:P10_DOCUMENTO_ID, :P10_CORREO, RAWTOHEX(STANDARD_HASH(:P10_CLAVE, ''SHA256'')), ''Conductor'');'
+,p_process_name=>'Registrar conductor'
+,p_static_id=>'registrar-conductor'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    IF :P10_CLAVE <> :P10_CLAVE2 THEN',
+'        apex_error.add_error(p_message => ''Las contrasenas no coinciden.'', p_display_location => apex_error.c_inline_in_notification);',
+'        RETURN;',
+'    END IF;',
+'    pkg_wheels.registrar_conductor(:P10_DOCUMENTO, :P10_NOMBRE, :P10_APELLIDO, :P10_UNIVERSIDAD, :P10_PROGRAMA,',
+'        :P10_CORREO, :P10_CELULAR, :P10_CLAVE, :P10_PLACA, :P10_MARCA, :P10_MODELO, :P10_ANO, :P10_COLOR, :P10_CUPOS);',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
 ,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_process_when_button_id=>wwv_flow_imp.id(10447319496113662992)
-,p_internal_uid=>10451806146967306502
-,p_created_on=>wwv_flow_imp.dz('20261103015505Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103015505Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10447320288078662993)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10447312946871662984)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Registrar conductor'
-,p_static_id=>'initialize-form-registrar-conductor'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10447320288078662993
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10447320664340662994)
-,p_process_sequence=>10
-,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10447312946871662984)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Registrar conductor'
-,p_static_id=>'process-form-registrar-conductor'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
-,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10447320664340662994
-,p_created_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103014752Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18273382366950451257)
+,p_process_success_message=>'Registro exitoso. Ya puedes iniciar sesion con tu correo.'
+,p_internal_uid=>18273382522690451257
 );
 end;
 /
@@ -2248,319 +3380,279 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470092785493360891)
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103034638Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103034827Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18273385380343451274)
+,p_name=>'Mis vehiculos'
+,p_static_id=>'mis-vehiculos'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT c.Placa AS PLACA, c.Marca AS MARCA, c.Modelo AS MODELO, c.Ano AS "Ano", c.Color AS COLOR,',
+'       c.Cupos AS CUPOS, (SELECT COUNT(*) FROM Viajes v WHERE v.Carros_placa = c.Placa) AS VIAJES_PUBLICADOS',
+'  FROM Carros c',
+' WHERE c.Usuario_documento_ID = pkg_wheels.doc_de(:APP_USER)',
+' ORDER BY c.Placa'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'Aun no tienes vehiculos.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385777266451274)
+,p_query_column_id=>4
+,p_column_alias=>'Ano'
+,p_column_display_sequence=>40
+,p_column_heading=>'Ano'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385898931451274)
+,p_query_column_id=>5
+,p_column_alias=>'COLOR'
+,p_column_display_sequence=>50
+,p_column_heading=>'Color'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385973416451275)
+,p_query_column_id=>6
+,p_column_alias=>'CUPOS'
+,p_column_display_sequence=>60
+,p_column_heading=>'Cupos'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385519483451274)
+,p_query_column_id=>2
+,p_column_alias=>'MARCA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Marca'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385679084451274)
+,p_query_column_id=>3
+,p_column_alias=>'MODELO'
+,p_column_display_sequence=>30
+,p_column_heading=>'Modelo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273385418242451274)
+,p_query_column_id=>1
+,p_column_alias=>'PLACA'
+,p_column_display_sequence=>10
+,p_column_heading=>'Placa'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18273386060140451275)
+,p_query_column_id=>7
+,p_column_alias=>'VIAJES_PUBLICADOS'
+,p_column_display_sequence=>70
+,p_column_heading=>'Viajes Publicados'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10470819991214992271)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103034638Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034638Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10470821287663992439)
-,p_plug_name=>'Registrar vehiculo'
-,p_static_id=>'registrar-vehiculo'
+ p_id=>wwv_flow_imp.id(18273384326531451272)
+,p_plug_name=>'Nuevo vehiculo'
+,p_static_id=>'nuevo-vehiculo'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'CARROS'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>El veh&iacute;culo queda registrado a tu nombre.</p>'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10470826713139992447)
+ p_id=>wwv_flow_imp.id(18273385003939451273)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10470828010851992449)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
+,p_button_plug_id=>wwv_flow_imp.id(18273384326531451272)
+,p_button_name=>'REGISTRAR'
+,p_static_id=>'registrar'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Registrar'
-,p_button_position=>'CREATE'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034827Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Registrar vehiculo'
+,p_button_position=>'BELOW_BOX'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10470828434898992449)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18273385287936451274)
+,p_branch_action=>'f?p=&APP_ID.:20:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18273385003939451273)
+,p_branch_sequence=>10
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470822786352992442)
+ p_id=>wwv_flow_imp.id(18273384730054451273)
 ,p_name=>'P20_ANO'
-,p_source_data_type=>'NUMBER'
 ,p_is_required=>true
 ,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
 ,p_prompt=>'Ano'
-,p_source=>'ANO'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'left',
   'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470823103917992443)
+ p_id=>wwv_flow_imp.id(18273384884945451273)
 ,p_name=>'P20_COLOR'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
 ,p_prompt=>'Color'
-,p_source=>'COLOR'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470823525250992443)
-,p_name=>'P20_CUPOS'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_prompt=>'Cupos'
-,p_source=>'CUPOS'
-,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'number_alignment', 'left',
-  'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470821931865992441)
-,p_name=>'P20_MARCA'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_prompt=>'Marca'
-,p_source=>'MARCA'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470822307038992441)
-,p_name=>'P20_MODELO'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_prompt=>'Modelo'
-,p_source=>'MODELO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470821526912992440)
-,p_name=>'P20_PLACA'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_prompt=>'Placa'
-,p_source=>'PLACA'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
-,p_field_template=>1612549609962752680
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
-,p_protection_level=>'S'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'disabled', 'N',
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034827Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10470823962702992444)
-,p_name=>'P20_USUARIO_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
+ p_id=>wwv_flow_imp.id(18273384927575451273)
+,p_name=>'P20_CUPOS'
 ,p_is_required=>true
-,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_item_source_plug_id=>wwv_flow_imp.id(10470821287663992439)
-,p_prompt=>'Usuario Documento Id'
-,p_source=>'USUARIO_DOCUMENTO_ID'
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
+,p_prompt=>'Cupos'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'USUARIO.NOMBRE'
+,p_lov=>'SELECT LEVEL d, LEVEL r FROM dual CONNECT BY LEVEL <= 6'
 ,p_lov_display_null=>'YES'
-,p_label_alignment=>'RIGHT'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
+,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10470828864358992450)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10470821287663992439)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Registrar vehiculo'
-,p_static_id=>'initialize-form-registrar-vehiculo'
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273384549180451273)
+,p_name=>'P20_MARCA'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
+,p_prompt=>'Marca'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10470828864358992450
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273384644993451273)
+,p_name=>'P20_MODELO'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
+,p_prompt=>'Modelo'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273384483557451272)
+,p_name=>'P20_PLACA'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18273384326531451272)
+,p_prompt=>'Placa'
+,p_placeholder=>'ABC123'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10470829330466992451)
+ p_id=>wwv_flow_imp.id(18273385102338451274)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10470821287663992439)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Registrar vehiculo'
-,p_static_id=>'process-form-registrar-vehiculo'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Registrar vehiculo'
+,p_static_id=>'registrar-vehiculo'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_wheels.registrar_vehiculo(:APP_USER, :P20_PLACA, :P20_MARCA, :P20_MODELO, :P20_ANO, :P20_COLOR, :P20_CUPOS);',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10470829330466992451
-,p_created_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034639Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18273385003939451273)
+,p_process_success_message=>'Vehiculo registrado.'
+,p_internal_uid=>18273385102338451274
 );
 end;
 /
@@ -2576,188 +3668,199 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(10470092785493360891)
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103035528Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103045439Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'16'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10472544706005045356)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103035529Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035529Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10472547436150045526)
-,p_plug_name=>'Publicar viaje'
-,p_static_id=>'publicar-viaje'
+ p_id=>wwv_flow_imp.id(18273386290437451277)
+,p_plug_name=>'Datos del viaje'
+,p_static_id=>'datos-del-viaje'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'VIAJES'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>El viaje debe publicarse con al menos 2 horas de anticipaci&oacute;n (hora de Colombia). Todos los pasajeros pagan la misma tarifa.</p>'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273387273333451279)
+,p_plug_name=>'Paradas iniciales'
+,p_static_id=>'paradas-iniciales'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Marca las paradas donde puedes recoger pasajeros (se muestran las de la localidad elegida). Opcionalmente agrega una parada nueva.</p>'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10472555793781045536)
+ p_id=>wwv_flow_imp.id(18273387632911451280)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10472557065657045537)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
+,p_button_plug_id=>wwv_flow_imp.id(18273387273333451279)
+,p_button_name=>'PUBLICAR'
+,p_static_id=>'publicar'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Publicar'
-,p_button_position=>'CREATE'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035713Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Publicar viaje'
+,p_button_position=>'BELOW_BOX'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10472557460614045537)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18273387887851451280)
+,p_branch_action=>'f?p=&APP_ID.:25:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18273387632911451280)
+,p_branch_sequence=>10
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472551361152045531)
-,p_name=>'P21_CARROS_PLACA'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273386817699451278)
+,p_name=>'P21_COSTO'
+,p_is_required=>true
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Tarifa por pasajero (COP)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273386957559451279)
+,p_name=>'P21_CUPOS'
+,p_item_sequence=>70
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Cupos ofrecidos'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_inline_help_text=>'Vacio = capacidad del vehiculo'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273387007582451279)
+,p_name=>'P21_DISTANCIA'
+,p_is_required=>true
+,p_item_sequence=>80
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Distancia estimada (km)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273387104750451279)
+,p_name=>'P21_DURACION'
 ,p_is_required=>true
 ,p_item_sequence=>90
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Carros Placa'
-,p_source=>'CARROS_PLACA'
-,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'CARROS.MARCA'
-,p_lov_display_null=>'YES'
-,p_cHeight=>1
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472549772359045530)
-,p_name=>'P21_COSTO'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Costo'
-,p_source=>'COSTO'
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Duracion estimada (min)'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'left',
   'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472549335373045530)
-,p_name=>'P21_CUPOS_DISPONIBLES'
-,p_source_data_type=>'NUMBER'
+ p_id=>wwv_flow_imp.id(18273386610125451278)
+,p_name=>'P21_LOCALIDAD'
 ,p_is_required=>true
 ,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Cupos Disponibles'
-,p_source=>'CUPOS_DISPONIBLES'
-,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Localidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'SELECT Nombre_localidad d, ID_localidad r FROM Localidades ORDER BY 1'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'number_alignment', 'left',
-  'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+  'page_action_on_selection', 'NONE')).to_clob
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472548917757045529)
-,p_name=>'P21_DIRECCION_ORIGEN'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18273387412401451279)
+,p_name=>'P21_NUEVA_DIRECCION'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18273387273333451279)
+,p_prompt=>'Nueva parada (direccion)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273387531636451279)
+,p_name=>'P21_NUEVA_ZONA'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(18273387273333451279)
+,p_prompt=>'Zona de la nueva parada'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'SELECT Nombre_zona d, ID_zona_parada r FROM Zonas_parada WHERE Localidades_ID_localidad = :P21_LOCALIDAD ORDER BY 1'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_lov_cascade_parent_items=>'P21_LOCALIDAD'
+,p_ajax_optimize_refresh=>'Y'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273386515614451278)
+,p_name=>'P21_ORIGEN'
 ,p_is_required=>true
 ,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Direccion Origen'
-,p_source=>'DIRECCION_ORIGEN'
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Punto de origen'
+,p_placeholder=>'Direccion o punto de referencia'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2766,75 +3869,90 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472550155263045530)
-,p_name=>'P21_DISTANCIA_ESTIMADA'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Distancia Estimada'
-,p_source=>'DISTANCIA_ESTIMADA'
-,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
+ p_id=>wwv_flow_imp.id(18273387310849451279)
+,p_name=>'P21_PARADAS'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18273387273333451279)
+,p_prompt=>'Paradas existentes'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_CHECKBOX'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT p.Direccion || '' ('' || z.Nombre_zona || '')'' d, p.ID_parada r',
+'  FROM Paradas p JOIN Zonas_parada z ON z.ID_zona_parada = p.Zonas_parada_ID_zona_parada',
+' WHERE z.Localidades_ID_localidad = :P21_LOCALIDAD',
+' ORDER BY z.Nombre_zona, p.ID_parada'))
+,p_lov_cascade_parent_items=>'P21_LOCALIDAD'
+,p_ajax_optimize_refresh=>'Y'
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_of_columns', '2')).to_clob
+,p_multi_value_type=>'SEPARATED'
+,p_multi_value_separator=>':'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273386374437451278)
+,p_name=>'P21_PLACA'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Vehiculo'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT Placa || '' - '' || Marca || '' '' || Modelo || '' ('' || Cupos || '' cupos)'' d, Placa r',
+'  FROM Carros WHERE Usuario_documento_ID = pkg_wheels.doc_de(:APP_USER) ORDER BY 1'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273386731540451278)
+,p_name=>'P21_RUTA'
+,p_is_required=>true
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Ruta general'
+,p_placeholder=>'Ej: Usaquen -> Uniandes por la Septima'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'number_alignment', 'left',
-  'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472550506907045531)
-,p_name=>'P21_DURACION_ESTIMADA'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Duracion Estimada'
-,p_source=>'DURACION_ESTIMADA'
-,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'number_alignment', 'left',
-  'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472548107340045527)
-,p_name=>'P21_FECHA_HORA_SALIDA'
-,p_source_data_type=>'TIMESTAMP'
+ p_id=>wwv_flow_imp.id(18273386490815451278)
+,p_name=>'P21_SALIDA'
 ,p_is_required=>true
 ,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Fecha Hora Salida'
-,p_source=>'FECHA_HORA_SALIDA'
+,p_item_plug_id=>wwv_flow_imp.id(18273386290437451277)
+,p_prompt=>'Fecha y hora de salida'
+,p_format_mask=>'YYYY-MM-DD HH24:MI'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DATE_PICKER_APEX'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -2843,142 +3961,29 @@ wwv_flow_imp_page.create_page_item(
   'max_date', 'NONE',
   'min_date', 'NONE',
   'multiple_months', 'N',
-  'show_time', 'N',
+  'show_time', 'Y',
   'use_defaults', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472547710185045527)
-,p_name=>'P21_ID_VIAJE'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'ID del viaje'
-,p_source=>'ID_VIAJE'
-,p_display_as=>'NATIVE_NUMBER_FIELD'
-,p_cSize=>30
-,p_field_template=>1612549609962752680
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_protection_level=>'S'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'number_alignment', 'left',
-  'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035713Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472552038426045533)
-,p_name=>'P21_LOCALIDADES_ID_LOCALIDAD'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>100
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Localidades Id Localidad'
-,p_source=>'LOCALIDADES_ID_LOCALIDAD'
-,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'LOCALIDADES.NOMBRE_LOCALIDAD'
-,p_lov_display_null=>'YES'
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10472550980330045531)
-,p_name=>'P21_RUTA_GENERAL'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>80
-,p_item_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_item_source_plug_id=>wwv_flow_imp.id(10472547436150045526)
-,p_prompt=>'Ruta General'
-,p_source=>'RUTA_GENERAL'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_validation(
- p_id=>wwv_flow_imp.id(10472548514513045528)
-,p_validation_name=>'P21_FECHA_HORA_SALIDA must be timestamp'
-,p_static_id=>'p21-fecha-hora-salida-must-be-timestamp'
-,p_validation_sequence=>10
-,p_validation=>'P21_FECHA_HORA_SALIDA'
-,p_validation_type=>'ITEM_IS_TIMESTAMP'
-,p_error_message=>'#LABEL# must be a valid timestamp.'
-,p_associated_item=>wwv_flow_imp.id(10472548107340045527)
-,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10472557860251045537)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10472547436150045526)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Publicar viaje'
-,p_static_id=>'initialize-form-publicar-viaje'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10472557860251045537
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10472558221226045538)
+ p_id=>wwv_flow_imp.id(18273387715589451280)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10472547436150045526)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Publicar viaje'
-,p_static_id=>'process-form-publicar-viaje'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Publicar viaje'
+,p_static_id=>'publicar-viaje'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_id NUMBER;',
+'BEGIN',
+'    v_id := pkg_wheels.publicar_viaje(:APP_USER, :P21_PLACA, TO_TIMESTAMP(:P21_SALIDA, ''YYYY-MM-DD HH24:MI''),',
+'        :P21_ORIGEN, :P21_RUTA, :P21_COSTO, :P21_CUPOS, :P21_DISTANCIA, :P21_DURACION, :P21_LOCALIDAD,',
+'        :P21_PARADAS, :P21_NUEVA_DIRECCION, :P21_NUEVA_ZONA);',
+'    apex_application.g_print_success_message := ''Viaje '' || v_id || '' publicado en estado Programado.'';',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10472558221226045538
-,p_created_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035530Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18273387632911451280)
+,p_internal_uid=>18273387715589451280
 );
 end;
 /
@@ -2992,188 +3997,162 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470092785493360891)
 ,p_protection_level=>'C'
-,p_page_component_map=>'18'
-,p_created_on=>wwv_flow_imp.dz('20261103044500Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
 );
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484603140482342520)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044501Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044501Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484604958142342884)
-,p_plug_name=>'Historial de viajes'
-,p_static_id=>'historial-de-viajes'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18271676512825145981)
+,p_name=>'Mis viajes publicados (pasados y futuros)'
+,p_static_id=>'mis-viajes-publicados-pasados-y-futuros'
+,p_template=>4075786578761660127
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>'SELECT V.ID_viaje, V.Fecha_hora_salida, V.Direccion_origen, V.Costo, V.Cupos_disponibles, V.Carros_placa FROM Viajes V JOIN Carros C ON C.Placa = V.Carros_placa JOIN Credenciales CR ON CR.Usuario_documento_ID = C.Usuario_documento_ID WHERE UPPER(CR.U'
-||'sername) = UPPER(:APP_USER) ORDER BY V.Fecha_hora_salida DESC'
-,p_plug_source_type=>'NATIVE_IR'
-,p_prn_content_disposition=>'ATTACHMENT'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_ai_enabled=>false
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet(
- p_id=>wwv_flow_imp.id(10484605059298342884)
-,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
-,p_no_data_found_message=>'No data found.'
-,p_pagination_type=>'ROWS_X_TO_Y'
-,p_pagination_display_pos=>'BOTTOM_RIGHT'
-,p_report_list_mode=>'TABS'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_viaje AS VIAJE,',
+'       TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA,',
+'       CASE WHEN fecha_hora_salida > fn_ahora THEN ''Futuro'' ELSE ''Pasado'' END AS CUANDO,',
+'       estado AS ESTADO, direccion_origen AS ORIGEN, ruta_general AS RUTA, localidad AS LOCALIDAD,',
+'       placa AS VEHICULO, costo AS TARIFA, cupos_disponibles AS CUPOS_LIBRES,',
+'       pasajeros_confirmados AS CONFIRMADOS, nombres_pasajeros AS PASAJEROS_CONFIRMADOS',
+'  FROM v_viajes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER)',
+' ORDER BY fecha_hora_salida DESC'))
+,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_show_detail_link=>'N'
-,p_show_notify=>'Y'
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>'Y'
-,p_internal_uid=>10484605059298342884
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>25
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'Aun no has publicado viajes.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484608298839342902)
-,p_db_column_name=>'CARROS_PLACA'
-,p_display_order=>6
-,p_column_identifier=>'F'
-,p_column_label=>'Carros Placa'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271678020096146038)
+,p_query_column_id=>11
+,p_column_alias=>'CONFIRMADOS'
+,p_column_display_sequence=>110
+,p_column_heading=>'Confirmados'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484607499798342899)
-,p_db_column_name=>'COSTO'
-,p_display_order=>4
-,p_column_identifier=>'D'
-,p_column_label=>'Costo'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484607829383342900)
-,p_db_column_name=>'CUPOS_DISPONIBLES'
-,p_display_order=>5
-,p_column_identifier=>'E'
-,p_column_label=>'Cupos Disponibles'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484607083938342897)
-,p_db_column_name=>'DIRECCION_ORIGEN'
-,p_display_order=>3
-,p_column_identifier=>'C'
-,p_column_label=>'Direccion Origen'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677271325146037)
+,p_query_column_id=>3
+,p_column_alias=>'CUANDO'
+,p_column_display_sequence=>30
+,p_column_heading=>'Cuando'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484606602437342895)
-,p_db_column_name=>'FECHA_HORA_SALIDA'
-,p_display_order=>2
-,p_column_identifier=>'B'
-,p_column_label=>'Fecha Hora Salida'
-,p_column_type=>'DATE'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677980065146038)
+,p_query_column_id=>10
+,p_column_alias=>'CUPOS_LIBRES'
+,p_column_display_sequence=>100
+,p_column_heading=>'Cupos Libres'
 ,p_heading_alignment=>'LEFT'
-,p_tz_dependent=>'N'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10484606201684342893)
-,p_db_column_name=>'ID_VIAJE'
-,p_display_order=>1
-,p_column_identifier=>'A'
-,p_column_label=>'Id Viaje'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044504Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677350356146037)
+,p_query_column_id=>4
+,p_column_alias=>'ESTADO'
+,p_column_display_sequence=>40
+,p_column_heading=>'Estado'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677635626146037)
+,p_query_column_id=>7
+,p_column_alias=>'LOCALIDAD'
+,p_column_display_sequence=>70
+,p_column_heading=>'Localidad'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677473701146037)
+,p_query_column_id=>5
+,p_column_alias=>'ORIGEN'
+,p_column_display_sequence=>50
+,p_column_heading=>'Origen'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271678190309146038)
+,p_query_column_id=>12
+,p_column_alias=>'PASAJEROS_CONFIRMADOS'
+,p_column_display_sequence=>120
+,p_column_heading=>'Pasajeros Confirmados'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677503949146037)
+,p_query_column_id=>6
+,p_column_alias=>'RUTA'
+,p_column_display_sequence=>60
+,p_column_heading=>'Ruta'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677174851146037)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677819118146038)
+,p_query_column_id=>9
+,p_column_alias=>'TARIFA'
+,p_column_display_sequence=>90
+,p_column_heading=>'Tarifa'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677708402146037)
+,p_query_column_id=>8
+,p_column_alias=>'VEHICULO'
+,p_column_display_sequence=>80
+,p_column_heading=>'Vehiculo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271677079882146037)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
 end;
 /
@@ -3187,265 +4166,322 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470092785493360891)
 ,p_protection_level=>'C'
-,p_page_component_map=>'21'
-,p_created_on=>wwv_flow_imp.dz('20261103044549Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
 );
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484483016382730720)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044549Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044549Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484483930641730842)
-,p_plug_name=>'Gestionar solicitudes'
-,p_static_id=>'gestionar-solicitudes'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>20
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'ESTADOS_DE_SOLICITUD'
-,p_include_rowid_column=>false
-,p_plug_source_type=>'NATIVE_IG'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_created_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484485765711730848)
-,p_name=>'APEX$ROW_ACTION'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_ACTION'
-,p_display_sequence=>20
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484485272822730846)
-,p_name=>'APEX$ROW_SELECTOR'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_SELECTOR'
-,p_display_sequence=>10
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'enable_multi_select', 'Y',
-  'hide_control', 'N',
-  'show_select_all', 'Y')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484487715260730852)
-,p_name=>'ESTADOS_SOLICITUD_ID_ESTADO_SOLICITUD'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'ESTADOS_SOLICITUD_ID_ESTADO_SOLICITUD'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
-,p_display_sequence=>40
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484488762323730854)
-,p_name=>'FECHA_ESTADO'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'FECHA_ESTADO'
-,p_data_type=>'TIMESTAMP'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_DATE_PICKER_APEX'
-,p_heading=>'Fecha Estado'
-,p_heading_alignment=>'LEFT'
-,p_display_sequence=>50
-,p_value_alignment=>'LEFT'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'display_as', 'POPUP',
-  'max_date', 'NONE',
-  'min_date', 'NONE',
-  'multiple_months', 'N',
-  'show_time', 'N',
-  'use_defaults', 'Y')).to_clob
-,p_is_required=>true
-,p_enable_filter=>true
-,p_filter_date_ranges=>'ALL'
-,p_filter_lov_type=>'DISTINCT'
-,p_use_as_row_header=>false
-,p_enable_sort_group=>true
-,p_enable_control_break=>true
-,p_enable_hide=>true
-,p_is_primary_key=>false
-,p_duplicate_value=>true
-,p_include_in_export=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484486713868730850)
-,p_name=>'SOLICITUDES_ID_SOLICITUD'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'SOLICITUDES_ID_SOLICITUD'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18271679991317146043)
+,p_name=>'Historial de solicitudes de mis viajes'
+,p_static_id=>'historial-de-solicitudes-de-mis-viajes'
+,p_template=>4075786578761660127
 ,p_display_sequence=>30
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_interactive_grid(
- p_id=>wwv_flow_imp.id(10484484013777730842)
-,p_internal_uid=>10484484013777730842
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_add_row_if_empty=>true
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_solicitud AS SOLICITUD, id_viaje AS VIAJE,',
+'       TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA, pasajero AS PASAJERO,',
+'       punto_recogida AS RECOGIDA, estado AS ESTADO, TO_CHAR(fecha_estado, ''YYYY-MM-DD HH24:MI'') AS DESDE',
+'  FROM v_solicitudes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER)',
+' ORDER BY fecha_hora_salida DESC, id_solicitud'))
+,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_requires_filter=>false
-,p_select_first_row=>true
-,p_fixed_row_height=>true
-,p_pagination_type=>'SCROLL'
-,p_show_total_row_count=>true
-,p_show_toolbar=>true
-,p_enable_save_public_report=>false
-,p_enable_subscriptions=>true
-,p_enable_flashback=>true
-,p_define_chart_view=>true
-,p_enable_download=>true
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>true
-,p_fixed_header=>'PAGE'
-,p_show_icon_view=>false
-,p_show_detail_view=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'No hay datos.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
 );
-wwv_flow_imp_page.create_ig_report(
- p_id=>wwv_flow_imp.id(10484484749486730845)
-,p_interactive_grid_id=>wwv_flow_imp.id(10484484013777730842)
-,p_static_id=>'primary'
-,p_type=>'PRIMARY'
-,p_default_view=>'GRID'
-,p_show_row_number=>false
-,p_settings_area_expanded=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680662784146044)
+,p_query_column_id=>7
+,p_column_alias=>'DESDE'
+,p_column_display_sequence=>70
+,p_column_heading=>'Desde'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_view(
- p_id=>wwv_flow_imp.id(10484484877057730845)
-,p_report_id=>wwv_flow_imp.id(10484484749486730845)
-,p_view_type=>'GRID'
-,p_stretch_columns=>true
-,p_srv_exclude_null_values=>false
-,p_srv_only_display_columns=>true
-,p_edit_mode=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680553531146044)
+,p_query_column_id=>6
+,p_column_alias=>'ESTADO'
+,p_column_display_sequence=>60
+,p_column_heading=>'Estado'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484486220576730849)
-,p_view_id=>wwv_flow_imp.id(10484484877057730845)
-,p_display_seq=>0
-,p_column_id=>wwv_flow_imp.id(10484485765711730848)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680306370146044)
+,p_query_column_id=>4
+,p_column_alias=>'PASAJERO'
+,p_column_display_sequence=>40
+,p_column_heading=>'Pasajero'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484487275238730852)
-,p_view_id=>wwv_flow_imp.id(10484484877057730845)
-,p_display_seq=>1
-,p_column_id=>wwv_flow_imp.id(10484486713868730850)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680407334146044)
+,p_query_column_id=>5
+,p_column_alias=>'RECOGIDA'
+,p_column_display_sequence=>50
+,p_column_heading=>'Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484488209296730854)
-,p_view_id=>wwv_flow_imp.id(10484484877057730845)
-,p_display_seq=>2
-,p_column_id=>wwv_flow_imp.id(10484487715260730852)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680251281146044)
+,p_query_column_id=>3
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>30
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484489278987730856)
-,p_view_id=>wwv_flow_imp.id(10484484877057730845)
-,p_display_seq=>3
-,p_column_id=>wwv_flow_imp.id(10484488762323730854)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680000978146044)
+,p_query_column_id=>1
+,p_column_alias=>'SOLICITUD'
+,p_column_display_sequence=>10
+,p_column_heading=>'Solicitud'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271680162040146044)
+,p_query_column_id=>2
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18271678398502146040)
+,p_plug_name=>'Responder una solicitud'
+,p_static_id=>'responder-una-solicitud'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Acepta o rechaza las solicitudes pendientes de tus viajes programados. Al aceptar se descuenta un cupo del viaje.</p>'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18271679056843146042)
+,p_name=>'Solicitudes pendientes'
+,p_static_id=>'solicitudes-pendientes'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_solicitud AS SOLICITUD, id_viaje AS VIAJE,',
+'       TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA, pasajero AS PASAJERO,',
+'       pasajero_celular AS CELULAR, punto_recogida || '' ('' || zona || '')'' AS RECOGIDA,',
+'       cupos_disponibles AS CUPOS_LIBRES, TO_CHAR(fecha_solicitud, ''YYYY-MM-DD HH24:MI'') AS SOLICITADA',
+'  FROM v_solicitudes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER) AND id_estado = 1 AND id_estado_viaje = 1',
+' ORDER BY fecha_hora_salida, id_solicitud'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'No tienes solicitudes pendientes.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679563834146043)
+,p_query_column_id=>5
+,p_column_alias=>'CELULAR'
+,p_column_display_sequence=>50
+,p_column_heading=>'Celular'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679722102146043)
+,p_query_column_id=>7
+,p_column_alias=>'CUPOS_LIBRES'
+,p_column_display_sequence=>70
+,p_column_heading=>'Cupos Libres'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679464097146043)
+,p_query_column_id=>4
+,p_column_alias=>'PASAJERO'
+,p_column_display_sequence=>40
+,p_column_heading=>'Pasajero'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679696586146043)
+,p_query_column_id=>6
+,p_column_alias=>'RECOGIDA'
+,p_column_display_sequence=>60
+,p_column_heading=>'Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679358704146042)
+,p_query_column_id=>3
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>30
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679817143146043)
+,p_query_column_id=>8
+,p_column_alias=>'SOLICITADA'
+,p_column_display_sequence=>80
+,p_column_heading=>'Solicitada'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679150851146042)
+,p_query_column_id=>1
+,p_column_alias=>'SOLICITUD'
+,p_column_display_sequence=>10
+,p_column_heading=>'Solicitud'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271679252580146042)
+,p_query_column_id=>2
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18271678507765146041)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(18271678398502146040)
+,p_button_name=>'ACEPTAR'
+,p_static_id=>'aceptar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Aceptar'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18271678621962146041)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(18271678398502146040)
+,p_button_name=>'RECHAZAR'
+,p_static_id=>'rechazar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Rechazar'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(18271678932250146042)
+,p_branch_action=>'f?p=&APP_ID.:27:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18271678403421146041)
+,p_name=>'P27_SOLICITUD'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18271678398502146040)
+,p_prompt=>'Solicitud pendiente'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''#'' || id_solicitud || '' - '' || pasajero || '' - viaje '' || id_viaje || '' (''',
+'       || TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') || '') - recoger en '' || punto_recogida d, id_solicitud r',
+'  FROM v_solicitudes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER) AND id_estado = 1 AND id_estado_viaje = 1',
+' ORDER BY fecha_hora_salida, id_solicitud'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10484489772303730857)
+ p_id=>wwv_flow_imp.id(18271678759256146041)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10484483930641730842)
-,p_process_type=>'NATIVE_IG_DML'
-,p_process_name=>'Gestionar solicitudes - Save Interactive Grid Data'
-,p_static_id=>'gestionar-solicitudes-save-interactive-grid-data'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Aceptar solicitud'
+,p_static_id=>'aceptar-solicitud'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_wheels.gestionar_solicitud(:APP_USER, :P27_SOLICITUD, ''ACEPTAR'');',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10484489772303730857
-,p_created_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044550Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18271678507765146041)
+,p_process_success_message=>'Solicitud aceptada.'
+,p_internal_uid=>18271678759256146041
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(18271678874471146041)
+,p_process_sequence=>20
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Rechazar solicitud'
+,p_static_id=>'rechazar-solicitud'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_wheels.gestionar_solicitud(:APP_USER, :P27_SOLICITUD, ''RECHAZAR'');',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(18271678621962146041)
+,p_process_success_message=>'Solicitud rechazada.'
+,p_internal_uid=>18271678874471146041
 );
 end;
 /
@@ -3453,311 +4489,201 @@ prompt --application/pages/page_00029
 begin
 wwv_flow_imp_page.create_page(
  p_id=>29
-,p_name=>'Actualizar estado viaje'
+,p_name=>'Actualizar estado del viaje'
 ,p_alias=>'ACTUALIZAR-ESTADO-VIAJE'
-,p_step_title=>'Actualizar estado viaje'
+,p_step_title=>'Actualizar estado del viaje'
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470092785493360891)
 ,p_protection_level=>'C'
-,p_page_component_map=>'21'
-,p_created_on=>wwv_flow_imp.dz('20261103044630Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484704410091351807)
-,p_plug_name=>'Actualizar estado viaje'
-,p_static_id=>'actualizar-estado-viaje'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>20
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'ESTADO_VIAJE'
-,p_include_rowid_column=>false
-,p_plug_source_type=>'NATIVE_IG'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_created_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484706366031351814)
-,p_name=>'APEX$ROW_ACTION'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_ACTION'
-,p_display_sequence=>20
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484705838497351812)
-,p_name=>'APEX$ROW_SELECTOR'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_SELECTOR'
-,p_display_sequence=>10
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'enable_multi_select', 'Y',
-  'hide_control', 'N',
-  'show_select_all', 'Y')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484710406890351823)
-,p_name=>'DESCRIPCION'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'DESCRIPCION'
-,p_data_type=>'VARCHAR2'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_TEXT_FIELD'
-,p_heading=>'Descripcion'
-,p_heading_alignment=>'LEFT'
-,p_display_sequence=>60
-,p_value_alignment=>'LEFT'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'trim_spaces', 'BOTH')).to_clob
-,p_is_required=>false
-,p_max_length=>255
-,p_enable_filter=>true
-,p_filter_operators=>'C:S:CASE_INSENSITIVE:REGEXP'
-,p_filter_text_case=>'MIXED'
-,p_filter_exact_match=>true
-,p_filter_lov_type=>'DISTINCT'
-,p_use_as_row_header=>false
-,p_enable_sort_group=>true
-,p_enable_control_break=>true
-,p_enable_hide=>true
-,p_is_primary_key=>false
-,p_duplicate_value=>true
-,p_include_in_export=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484708425447351819)
-,p_name=>'ESTADOS_VIAJE_ID_ESTADO'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'ESTADOS_VIAJE_ID_ESTADO'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
-,p_display_sequence=>40
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484709465796351821)
-,p_name=>'FECHA_ESTADO'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'FECHA_ESTADO'
-,p_data_type=>'TIMESTAMP'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_DATE_PICKER_APEX'
-,p_heading=>'Fecha Estado'
-,p_heading_alignment=>'LEFT'
-,p_display_sequence=>50
-,p_value_alignment=>'LEFT'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'display_as', 'POPUP',
-  'max_date', 'NONE',
-  'min_date', 'NONE',
-  'multiple_months', 'N',
-  'show_time', 'N',
-  'use_defaults', 'Y')).to_clob
-,p_is_required=>true
-,p_enable_filter=>true
-,p_filter_date_ranges=>'ALL'
-,p_filter_lov_type=>'DISTINCT'
-,p_use_as_row_header=>false
-,p_enable_sort_group=>true
-,p_enable_control_break=>true
-,p_enable_hide=>true
-,p_is_primary_key=>false
-,p_duplicate_value=>true
-,p_include_in_export=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10484707396124351816)
-,p_name=>'VIAJES_ID_VIAJE'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'VIAJES_ID_VIAJE'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
-,p_display_sequence=>30
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_interactive_grid(
- p_id=>wwv_flow_imp.id(10484704509616351808)
-,p_internal_uid=>10484704509616351808
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_add_row_if_empty=>true
-,p_lazy_loading=>false
-,p_requires_filter=>false
-,p_select_first_row=>true
-,p_fixed_row_height=>true
-,p_pagination_type=>'SCROLL'
-,p_show_total_row_count=>true
-,p_show_toolbar=>true
-,p_enable_save_public_report=>false
-,p_enable_subscriptions=>true
-,p_enable_flashback=>true
-,p_define_chart_view=>true
-,p_enable_download=>true
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>true
-,p_fixed_header=>'PAGE'
-,p_show_icon_view=>false
-,p_show_detail_view=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_ig_report(
- p_id=>wwv_flow_imp.id(10484705367170351811)
-,p_interactive_grid_id=>wwv_flow_imp.id(10484704509616351808)
-,p_static_id=>'primary'
-,p_type=>'PRIMARY'
-,p_default_view=>'GRID'
-,p_show_row_number=>false
-,p_settings_area_expanded=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_ig_report_view(
- p_id=>wwv_flow_imp.id(10484705433377351811)
-,p_report_id=>wwv_flow_imp.id(10484705367170351811)
-,p_view_type=>'GRID'
-,p_stretch_columns=>true
-,p_srv_exclude_null_values=>false
-,p_srv_only_display_columns=>true
-,p_edit_mode=>false
-);
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484706873843351815)
-,p_view_id=>wwv_flow_imp.id(10484705433377351811)
-,p_display_seq=>0
-,p_column_id=>wwv_flow_imp.id(10484706366031351814)
-,p_is_visible=>true
-,p_is_frozen=>false
-);
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484707944504351818)
-,p_view_id=>wwv_flow_imp.id(10484705433377351811)
-,p_display_seq=>1
-,p_column_id=>wwv_flow_imp.id(10484707396124351816)
-,p_is_visible=>true
-,p_is_frozen=>false
-);
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484708925781351820)
-,p_view_id=>wwv_flow_imp.id(10484705433377351811)
-,p_display_seq=>2
-,p_column_id=>wwv_flow_imp.id(10484708425447351819)
-,p_is_visible=>true
-,p_is_frozen=>false
-);
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484709909182351823)
-,p_view_id=>wwv_flow_imp.id(10484705433377351811)
-,p_display_seq=>3
-,p_column_id=>wwv_flow_imp.id(10484709465796351821)
-,p_is_visible=>true
-,p_is_frozen=>false
-);
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10484710902546351825)
-,p_view_id=>wwv_flow_imp.id(10484705433377351811)
-,p_display_seq=>4
-,p_column_id=>wwv_flow_imp.id(10484710406890351823)
-,p_is_visible=>true
-,p_is_frozen=>false
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484701507747351469)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
+ p_id=>wwv_flow_imp.id(18271680819284146046)
+,p_plug_name=>'Cambiar estado'
+,p_static_id=>'cambiar-estado'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044630Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044630Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Secuencia v&aacute;lida: <b>Programado &rarr; En curso &rarr; Completado</b>. Un viaje se puede <b>cancelar</b> desde Programado o En curso con al menos 2 horas de anticipaci&oacute;n; sus reservas quedan canceladas. Un viaje completado o cancelad'
+||'o ya no se puede modificar.</p>'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18271681433492146047)
+,p_name=>'Mis viajes activos'
+,p_static_id=>'mis-viajes-activos'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_viaje AS VIAJE, TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA,',
+'       estado AS ESTADO, ruta_general AS RUTA, cupos_disponibles AS CUPOS_LIBRES, pasajeros_confirmados AS CONFIRMADOS',
+'  FROM v_viajes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER) AND id_estado IN (1, 2)',
+' ORDER BY fecha_hora_salida'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'No tienes viajes programados ni en curso.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271682024728146048)
+,p_query_column_id=>6
+,p_column_alias=>'CONFIRMADOS'
+,p_column_display_sequence=>60
+,p_column_heading=>'Confirmados'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271681913843146048)
+,p_query_column_id=>5
+,p_column_alias=>'CUPOS_LIBRES'
+,p_column_display_sequence=>50
+,p_column_heading=>'Cupos Libres'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271681714539146048)
+,p_query_column_id=>3
+,p_column_alias=>'ESTADO'
+,p_column_display_sequence=>30
+,p_column_heading=>'Estado'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271681879607146048)
+,p_query_column_id=>4
+,p_column_alias=>'RUTA'
+,p_column_display_sequence=>40
+,p_column_heading=>'Ruta'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271681641987146047)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18271681569456146047)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18271681121670146047)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(18271680819284146046)
+,p_button_name=>'ACTUALIZAR'
+,p_static_id=>'actualizar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Actualizar estado'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(18271681399951146047)
+,p_branch_action=>'f?p=&APP_ID.:29:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(18271681121670146047)
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18271681010812146047)
+,p_name=>'P29_ESTADO'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18271680819284146046)
+,p_prompt=>'Nuevo estado'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'SELECT Nombre_estado d, ID_estado r FROM Estados_viaje WHERE ID_estado IN (2, 3, 4) ORDER BY ID_estado'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18271680992258146046)
+,p_name=>'P29_VIAJE'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18271680819284146046)
+,p_prompt=>'Viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''Viaje '' || id_viaje || '' - '' || TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'')',
+'       || '' - '' || estado || '' - '' || ruta_general d, id_viaje r',
+'  FROM v_viajes_detalle',
+' WHERE conductor_documento = pkg_wheels.doc_de(:APP_USER) AND id_estado IN (1, 2)',
+' ORDER BY fecha_hora_salida'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10484711426583351826)
+ p_id=>wwv_flow_imp.id(18271681236545146047)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10484704410091351807)
-,p_process_type=>'NATIVE_IG_DML'
-,p_process_name=>'Actualizar estado viaje - Save Interactive Grid Data'
-,p_static_id=>'actualizar-estado-viaje-save-interactive-grid-data'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Cambiar estado del viaje'
+,p_static_id=>'cambiar-estado-del-viaje'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_wheels.cambiar_estado_viaje(:APP_USER, :P29_VIAJE, :P29_ESTADO);',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10484711426583351826
-,p_created_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044633Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18271681121670146047)
+,p_process_success_message=>'Estado del viaje actualizado.'
+,p_internal_uid=>18271681236545146047
 );
 end;
 /
@@ -3765,165 +4691,80 @@ prompt --application/pages/page_00033
 begin
 wwv_flow_imp_page.create_page(
  p_id=>33
-,p_name=>'Editar cuenta pasajero'
-,p_alias=>'EDITAR-CUENTA-PASAJERO'
-,p_step_title=>'Editar cuenta pasajero'
+,p_name=>'Mi cuenta'
+,p_alias=>'MI-CUENTA'
+,p_step_title=>'Mi cuenta'
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103044925Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'16'
+,p_last_updated_on=>wwv_flow_imp.dz('20261202041358Z')
+,p_last_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10487046645246369041)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044926Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044926Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10487050447165369238)
-,p_plug_name=>'Editar cuenta pasajero'
-,p_static_id=>'editar-cuenta-pasajero'
+ p_id=>wwv_flow_imp.id(18280781876786837125)
+,p_plug_name=>'Mis datos personales'
+,p_static_id=>'mis-datos-personales'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'USUARIO'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Tu correo es tu usuario: si lo cambias, se guardan los datos, se cierra la sesi&oacute;n y debes entrar con el correo nuevo.</p>'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10487057049768369246)
+ p_id=>wwv_flow_imp.id(18280782685561837126)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
+,p_button_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_button_name=>'GUARDAR'
+,p_static_id=>'guardar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Guardar cambios'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19559000780368228412)
+,p_button_sequence=>80
+,p_button_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_button_name=>'MI_TABLERO'
+,p_static_id=>'mi-tablero'
 ,p_show_as_disabled=>false
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10487058338120369248)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Create'
-,p_button_position=>'CREATE'
-,p_button_condition=>'P33_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NULL'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10487057588111369247)
-,p_button_sequence=>20
-,p_button_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_button_name=>'DELETE'
-,p_static_id=>'delete'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Delete'
-,p_button_position=>'DELETE'
-,p_button_execute_validations=>'N'
-,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
-,p_confirm_style=>'danger'
-,p_button_condition=>'P33_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'DELETE'
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10487057911395369248)
-,p_button_sequence=>30
-,p_button_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_button_name=>'SAVE'
-,p_static_id=>'save'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Apply Changes'
-,p_button_position=>'CHANGE'
-,p_button_condition=>'P33_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'UPDATE'
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Mi Tablero'
+,p_button_redirect_url=>'f?p=&APP_ID.:154:&SESSION.::&DEBUG.:::'
+,p_warn_on_unsaved_changes=>null
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202041358Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202041358Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10487058766967369248)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18280782919238837127)
+,p_branch_action=>'f?p=&APP_ID.:33:&SESSION.::&DEBUG.:RP,33::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18280782685561837126)
+,p_branch_sequence=>10
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487051504022369240)
+ p_id=>wwv_flow_imp.id(18280782158133837126)
 ,p_name=>'P33_APELLIDO'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_prompt=>'Apellido'
-,p_source=>'APELLIDO'
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Apellidos'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -3932,98 +4773,19 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487052700311369242)
-,p_name=>'P33_CORREO'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_prompt=>'Correo'
-,p_source=>'CORREO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487050770053369238)
-,p_name=>'P33_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_source=>'DOCUMENTO_ID'
-,p_display_as=>'NATIVE_HIDDEN'
-,p_is_persistent=>'N'
-,p_protection_level=>'S'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487051129469369239)
-,p_name=>'P33_NOMBRE'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_prompt=>'Nombre'
-,p_source=>'NOMBRE'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487053191119369243)
-,p_name=>'P33_NUMERO_CELULAR'
-,p_source_data_type=>'VARCHAR2'
+ p_id=>wwv_flow_imp.id(18280782546116837126)
+,p_name=>'P33_CELULAR'
 ,p_is_required=>true
 ,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_prompt=>'Numero Celular'
-,p_source=>'NUMERO_CELULAR'
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Celular'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4032,25 +4794,77 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487052365810369242)
+ p_id=>wwv_flow_imp.id(18280782439443837126)
+,p_name=>'P33_CORREO'
+,p_is_required=>true
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Correo institucional'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280781965237837125)
+,p_name=>'P33_DOCUMENTO'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Documento de identidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280782085369837125)
+,p_name=>'P33_NOMBRE'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Nombre'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280782359754837126)
 ,p_name=>'P33_PROGRAMA'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_prompt=>'Programa'
-,p_source=>'PROGRAMA'
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
+,p_prompt=>'Programa que cursa'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4059,25 +4873,18 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10487051981532369241)
+ p_id=>wwv_flow_imp.id(18280782285833837126)
 ,p_name=>'P33_UNIVERSIDAD'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10487050447165369238)
-,p_item_source_plug_id=>wwv_flow_imp.id(10487050447165369238)
+,p_item_plug_id=>wwv_flow_imp.id(18280781876786837125)
 ,p_prompt=>'Universidad'
-,p_source=>'UNIVERSIDAD'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4086,48 +4893,51 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10487059141504369250)
+ p_id=>wwv_flow_imp.id(18280782715486837126)
 ,p_process_sequence=>10
 ,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10487050447165369238)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Editar cuenta pasajero'
-,p_static_id=>'initialize-form-editar-cuenta-pasajero'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10487059141504369250
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Cargar datos'
+,p_static_id=>'cargar-datos'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT Documento_ID, Nombre, Apellido, Universidad, Programa, Correo, Numero_celular',
+'  INTO :P33_DOCUMENTO, :P33_NOMBRE, :P33_APELLIDO, :P33_UNIVERSIDAD, :P33_PROGRAMA, :P33_CORREO, :P33_CELULAR',
+'  FROM Usuario WHERE Documento_ID = pkg_wheels.doc_de(:APP_USER);'))
+,p_process_clob_language=>'PLSQL'
+,p_process_when=>'P33_DOCUMENTO'
+,p_process_when_type=>'ITEM_IS_NULL'
+,p_internal_uid=>18280782715486837126
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10487059791534369251)
+ p_id=>wwv_flow_imp.id(18280782824959837127)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10487050447165369238)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Editar cuenta pasajero'
-,p_static_id=>'process-form-editar-cuenta-pasajero'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Guardar datos'
+,p_static_id=>'guardar-datos'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_usuario VARCHAR2(255);',
+'BEGIN',
+'    v_usuario := pkg_wheels.actualizar_cuenta(:APP_USER, :P33_DOCUMENTO, :P33_NOMBRE, :P33_APELLIDO,',
+'        :P33_UNIVERSIDAD, :P33_PROGRAMA, :P33_CORREO, :P33_CELULAR);',
+'    IF UPPER(v_usuario) <> UPPER(:APP_USER) THEN',
+'        COMMIT;',
+'        apex_util.redirect_url(apex_util.host_url(''SCRIPT'') || ''apex_authentication.logout?p_app_id='' || :APP_ID || ''&p_session_id='' || :APP_SESSION);',
+'    END IF;',
+'EXCEPTION',
+'    WHEN apex_application.e_stop_apex_engine THEN RAISE;',
+'    WHEN OTHERS THEN',
+'        ROLLBACK;',
+'        apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification);',
+'END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10487059791534369251
-,p_created_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044927Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18280782685561837126)
+,p_process_success_message=>'Datos actualizados.'
+,p_internal_uid=>18280782824959837127
 );
 end;
 /
@@ -4135,270 +4945,235 @@ prompt --application/pages/page_00034
 begin
 wwv_flow_imp_page.create_page(
  p_id=>34
-,p_name=>'Cancelar solicitud'
-,p_alias=>'CANCELAR-SOLICITUD1'
-,p_step_title=>'Cancelar solicitud'
+,p_name=>'Mis solicitudes'
+,p_alias=>'MIS-SOLICITUDES'
+,p_step_title=>'Mis solicitudes'
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
 ,p_protection_level=>'C'
-,p_created_on=>wwv_flow_imp.dz('20261103045017Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103045024Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10487190956468374161)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
+ p_id=>wwv_flow_imp.id(18280779939533837120)
+,p_plug_name=>'Cancelar una solicitud'
+,p_static_id=>'cancelar-una-solicitud'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103045017Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045017Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Puedes cancelar una solicitud pendiente o confirmada mientras el viaje est&eacute; Programado y falten al menos 2 horas para la salida.</p>'
 );
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10487223196069374828)
-,p_plug_name=>'Cancelar solicitud'
-,p_static_id=>'cancelar-solicitud'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>20
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'ESTADOS_DE_SOLICITUD'
-,p_include_rowid_column=>false
-,p_plug_source_type=>'NATIVE_IG'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_created_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045024Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10487225068865374839)
-,p_name=>'APEX$ROW_ACTION'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_ACTION'
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18280780445309837121)
+,p_name=>'Mis solicitudes y reservas'
+,p_static_id=>'mis-solicitudes-y-reservas'
+,p_template=>4075786578761660127
 ,p_display_sequence=>20
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10487224410462374836)
-,p_name=>'APEX$ROW_SELECTOR'
-,p_session_state_data_type=>'VARCHAR2'
-,p_item_type=>'NATIVE_ROW_SELECTOR'
-,p_display_sequence=>10
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'enable_multi_select', 'Y',
-  'hide_control', 'N',
-  'show_select_all', 'Y')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10487227160954374848)
-,p_name=>'ESTADOS_SOLICITUD_ID_ESTADO_SOLICITUD'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'ESTADOS_SOLICITUD_ID_ESTADO_SOLICITUD'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
-,p_display_sequence=>40
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10487228214492374851)
-,p_name=>'FECHA_ESTADO'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'FECHA_ESTADO'
-,p_data_type=>'TIMESTAMP'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_DATE_PICKER_APEX'
-,p_heading=>'Fecha Estado'
-,p_heading_alignment=>'LEFT'
-,p_display_sequence=>50
-,p_value_alignment=>'LEFT'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'display_as', 'POPUP',
-  'max_date', 'NONE',
-  'min_date', 'NONE',
-  'multiple_months', 'N',
-  'show_time', 'N',
-  'use_defaults', 'Y')).to_clob
-,p_is_required=>true
-,p_enable_filter=>true
-,p_filter_date_ranges=>'ALL'
-,p_filter_lov_type=>'DISTINCT'
-,p_use_as_row_header=>false
-,p_enable_sort_group=>true
-,p_enable_control_break=>true
-,p_enable_hide=>true
-,p_is_primary_key=>false
-,p_duplicate_value=>true
-,p_include_in_export=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_region_column(
- p_id=>wwv_flow_imp.id(10487226031478374844)
-,p_name=>'SOLICITUDES_ID_SOLICITUD'
-,p_source_type=>'DB_COLUMN'
-,p_source_expression=>'SOLICITUDES_ID_SOLICITUD'
-,p_data_type=>'NUMBER'
-,p_session_state_data_type=>'VARCHAR2'
-,p_is_query_only=>false
-,p_item_type=>'NATIVE_HIDDEN'
-,p_display_sequence=>30
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_use_as_row_header=>false
-,p_is_primary_key=>true
-,p_include_in_export=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_interactive_grid(
- p_id=>wwv_flow_imp.id(10487223245386374830)
-,p_internal_uid=>10487223245386374830
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_add_row_if_empty=>true
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_solicitud AS SOLICITUD, estado AS ESTADO, id_viaje AS VIAJE,',
+'       TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA, estado_viaje AS ESTADO_DEL_VIAJE,',
+'       punto_recogida || '' ('' || zona || '')'' AS RECOGIDA, conductor AS CONDUCTOR,',
+'       CASE WHEN id_estado = 2 THEN conductor_celular END AS CELULAR_CONDUCTOR,',
+'       vehiculo || '' - '' || placa AS VEHICULO, costo AS COSTO,',
+'       TO_CHAR(fecha_solicitud, ''YYYY-MM-DD HH24:MI'') AS SOLICITADA',
+'  FROM v_solicitudes_detalle',
+' WHERE pasajero_documento = pkg_wheels.doc_de(:APP_USER)',
+' ORDER BY fecha_hora_salida DESC, id_solicitud DESC'))
+,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_requires_filter=>false
-,p_select_first_row=>true
-,p_fixed_row_height=>true
-,p_pagination_type=>'SCROLL'
-,p_show_total_row_count=>true
-,p_show_toolbar=>true
-,p_enable_save_public_report=>false
-,p_enable_subscriptions=>true
-,p_enable_flashback=>true
-,p_define_chart_view=>true
-,p_enable_download=>true
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>true
-,p_fixed_header=>'PAGE'
-,p_show_icon_view=>false
-,p_show_detail_view=>false
-,p_updated_on=>wwv_flow_imp.dz('20261103045024Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>20
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'Aun no has hecho solicitudes.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
 );
-wwv_flow_imp_page.create_ig_report(
- p_id=>wwv_flow_imp.id(10487223997314374835)
-,p_interactive_grid_id=>wwv_flow_imp.id(10487223245386374830)
-,p_static_id=>'primary'
-,p_type=>'PRIMARY'
-,p_default_view=>'GRID'
-,p_show_row_number=>false
-,p_settings_area_expanded=>true
-,p_updated_on=>wwv_flow_imp.dz('20261103045023Z')
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781235410837122)
+,p_query_column_id=>8
+,p_column_alias=>'CELULAR_CONDUCTOR'
+,p_column_display_sequence=>80
+,p_column_heading=>'Celular Conductor'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_view(
- p_id=>wwv_flow_imp.id(10487224068308374835)
-,p_report_id=>wwv_flow_imp.id(10487223997314374835)
-,p_view_type=>'GRID'
-,p_stretch_columns=>true
-,p_srv_exclude_null_values=>false
-,p_srv_only_display_columns=>true
-,p_edit_mode=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781198201837122)
+,p_query_column_id=>7
+,p_column_alias=>'CONDUCTOR'
+,p_column_display_sequence=>70
+,p_column_heading=>'Conductor'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10487225568289374842)
-,p_view_id=>wwv_flow_imp.id(10487224068308374835)
-,p_display_seq=>0
-,p_column_id=>wwv_flow_imp.id(10487225068865374839)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781433944837122)
+,p_query_column_id=>10
+,p_column_alias=>'COSTO'
+,p_column_display_sequence=>100
+,p_column_heading=>'Costo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10487226628571374846)
-,p_view_id=>wwv_flow_imp.id(10487224068308374835)
-,p_display_seq=>1
-,p_column_id=>wwv_flow_imp.id(10487226031478374844)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280780696868837121)
+,p_query_column_id=>2
+,p_column_alias=>'ESTADO'
+,p_column_display_sequence=>20
+,p_column_heading=>'Estado'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10487227788691374850)
-,p_view_id=>wwv_flow_imp.id(10487224068308374835)
-,p_display_seq=>2
-,p_column_id=>wwv_flow_imp.id(10487227160954374848)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280780972505837122)
+,p_query_column_id=>5
+,p_column_alias=>'ESTADO_DEL_VIAJE'
+,p_column_display_sequence=>50
+,p_column_heading=>'Estado Del Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_ig_report_column(
- p_id=>wwv_flow_imp.id(10487228894138374855)
-,p_view_id=>wwv_flow_imp.id(10487224068308374835)
-,p_display_seq=>3
-,p_column_id=>wwv_flow_imp.id(10487228214492374851)
-,p_is_visible=>true
-,p_is_frozen=>false
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781004151837122)
+,p_query_column_id=>6
+,p_column_alias=>'RECOGIDA'
+,p_column_display_sequence=>60
+,p_column_heading=>'Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280780820036837122)
+,p_query_column_id=>4
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>40
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781501826837122)
+,p_query_column_id=>11
+,p_column_alias=>'SOLICITADA'
+,p_column_display_sequence=>110
+,p_column_heading=>'Solicitada'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280780545933837121)
+,p_query_column_id=>1
+,p_column_alias=>'SOLICITUD'
+,p_column_display_sequence=>10
+,p_column_heading=>'Solicitud'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280781333211837122)
+,p_query_column_id=>9
+,p_column_alias=>'VEHICULO'
+,p_column_display_sequence=>90
+,p_column_heading=>'Vehiculo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280780702192837122)
+,p_query_column_id=>3
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>30
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18280780148359837121)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(18280779939533837120)
+,p_button_name=>'CANCELAR'
+,p_static_id=>'cancelar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Cancelar solicitud'
+,p_button_position=>'BELOW_BOX'
+,p_confirm_message=>'Seguro que quieres cancelar esta solicitud?'
+,p_confirm_style=>'danger'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(18280780363839837121)
+,p_branch_action=>'f?p=&APP_ID.:34:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(18280780148359837121)
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280780042750837120)
+,p_name=>'P34_SOLICITUD'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18280779939533837120)
+,p_prompt=>'Solicitud'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''#'' || id_solicitud || '' - viaje '' || id_viaje || '' ('' || TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'')',
+'       || '') - '' || estado d, id_solicitud r',
+'  FROM v_solicitudes_detalle',
+' WHERE pasajero_documento = pkg_wheels.doc_de(:APP_USER) AND id_estado IN (1, 2) AND id_estado_viaje = 1',
+'   AND fecha_hora_salida >= fn_ahora + INTERVAL ''2'' HOUR',
+' ORDER BY fecha_hora_salida'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10487229265635374857)
+ p_id=>wwv_flow_imp.id(18280780263798837121)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10487223196069374828)
-,p_process_type=>'NATIVE_IG_DML'
-,p_process_name=>'Cancelar solicitud - Save Interactive Grid Data'
-,p_static_id=>'cancelar-solicitud-save-interactive-grid-data'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Cancelar solicitud'
+,p_static_id=>'cancelar-solicitud'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_wheels.cancelar_solicitud(:APP_USER, :P34_SOLICITUD);',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10487229265635374857
-,p_created_on=>wwv_flow_imp.dz('20261103045024Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103045024Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_process_when_button_id=>wwv_flow_imp.id(18280780148359837121)
+,p_process_success_message=>'Solicitud cancelada.'
+,p_internal_uid=>18280780263798837121
 );
 end;
 /
@@ -4414,94 +5189,64 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103034523Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'16'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(20917388695854023311)
+ p_id=>wwv_flow_imp.id(18273382899856451260)
 ,p_plug_name=>'Datos del pasajero'
-,p_static_id=>'registrar-conductor'
+,p_static_id=>'datos-del-pasajero'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'USUARIO'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034523Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Crea tu cuenta para pedir cupos en los viajes. Tu usuario ser&aacute; tu correo institucional.</p>'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10470077433928360353)
+ p_id=>wwv_flow_imp.id(18273383917259451262)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
+,p_button_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_button_name=>'CANCELAR'
+,p_static_id=>'cancelar'
+,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Volver al inicio de sesion'
+,p_button_position=>'BELOW_BOX'
+,p_button_redirect_url=>'f?p=&APP_ID.:LOGIN:&SESSION.'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10470077843749360355)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
+ p_id=>wwv_flow_imp.id(18273383866838451262)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_button_name=>'REGISTRAR'
+,p_static_id=>'registrar'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Registrar'
-,p_button_position=>'CREATE'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Crear cuenta'
+,p_button_position=>'BELOW_BOX'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10470085187113360368)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18273384109511451262)
+,p_branch_action=>'f?p=&APP_ID.:LOGIN:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18273383866838451262)
+,p_branch_sequence=>10
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917392339493023341)
+ p_id=>wwv_flow_imp.id(18273383133557451261)
 ,p_name=>'P40_APELLIDO'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Apellido'
-,p_source=>'APELLIDO'
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Apellidos'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4510,44 +5255,77 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20921884346864666856)
+ p_id=>wwv_flow_imp.id(18273383528907451262)
+,p_name=>'P40_CELULAR'
+,p_is_required=>true
+,p_item_sequence=>70
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Celular'
+,p_placeholder=>'3001234567'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273383626712451262)
 ,p_name=>'P40_CLAVE'
 ,p_is_required=>true
 ,p_item_sequence=>80
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Clave'
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Contrasena'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_PASSWORD'
 ,p_cSize=>30
-,p_field_template=>1612549609962752680
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_inline_help_text=>'Minimo 6 caracteres'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'submit_when_enter_pressed', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+  'submit_when_enter_pressed', 'N')).to_clob
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917393501773023343)
+ p_id=>wwv_flow_imp.id(18273383749788451262)
+,p_name=>'P40_CLAVE2'
+,p_is_required=>true
+,p_item_sequence=>90
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Confirmar contrasena'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_PASSWORD'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'submit_when_enter_pressed', 'N')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18273383453798451261)
 ,p_name=>'P40_CORREO'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Correo'
-,p_source=>'CORREO'
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Correo institucional'
+,p_placeholder=>'nombre@uniandes.edu.co'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4556,50 +5334,36 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917391480709023340)
-,p_name=>'P40_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
+ p_id=>wwv_flow_imp.id(18273382990195451261)
+,p_name=>'P40_DOCUMENTO'
 ,p_is_required=>true
-,p_is_primary_key=>true
 ,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Documento'
-,p_source=>'DOCUMENTO_ID'
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Documento de identidad'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>30
-,p_field_template=>1612549609962752680
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
-,p_protection_level=>'S'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'left',
   'virtual_keyboard', 'decimal')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917391920596023341)
+ p_id=>wwv_flow_imp.id(18273383003993451261)
 ,p_name=>'P40_NOMBRE'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
 ,p_prompt=>'Nombre'
-,p_source=>'NOMBRE'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4608,52 +5372,19 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917393945519023343)
-,p_name=>'P40_NUMERO_CELULAR'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Numero Celular'
-,p_source=>'NUMERO_CELULAR'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917393079594023342)
+ p_id=>wwv_flow_imp.id(18273383367496451261)
 ,p_name=>'P40_PROGRAMA'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_prompt=>'Programa'
-,p_source=>'PROGRAMA'
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_prompt=>'Programa que cursa'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4662,25 +5393,19 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(20917392683427023342)
+ p_id=>wwv_flow_imp.id(18273383245795451261)
 ,p_name=>'P40_UNIVERSIDAD'
-,p_source_data_type=>'VARCHAR2'
 ,p_is_required=>true
 ,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(20917388695854023311)
-,p_item_source_plug_id=>wwv_flow_imp.id(20917388695854023311)
+,p_item_plug_id=>wwv_flow_imp.id(18273382899856451260)
+,p_item_default=>'Universidad de los Andes'
 ,p_prompt=>'Universidad'
-,p_source=>'UNIVERSIDAD'
+,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
+,p_cSize=>30
 ,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
 ,p_field_template=>1612549789555753698
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
@@ -4689,450 +5414,28 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_validation(
- p_id=>wwv_flow_imp.id(10470084281826360365)
-,p_validation_name=>'Validar datos'
-,p_static_id=>'validar-datos'
-,p_validation_sequence=>10
-,p_validation=>':P40_DOCUMENTO_ID > 0 AND REGEXP_LIKE(:P40_NUMERO_CELULAR, ''^3[0-9]{9}$'') AND REGEXP_LIKE(LOWER(:P40_CORREO), ''^[^@]+@[^@]+\.edu\.co$'')'
-,p_validation2=>'PLSQL'
-,p_validation_type=>'EXPRESSION'
-,p_error_message=>'Revisa los datos: el documento debe ser mayor que 0, el correo debe terminar en .edu.co y el celular debe tener 10 digitos y empezar por 3.'
-,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10470084646290360366)
-,p_process_sequence=>20
+ p_id=>wwv_flow_imp.id(18273384008006451262)
+,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
 ,p_process_type=>'NATIVE_PLSQL'
-,p_process_name=>'Crear credenciales'
-,p_static_id=>'crear-credenciales'
-,p_process_sql_clob=>'INSERT INTO Credenciales (Usuario_documento_ID, Username, Contrasena, Rol) VALUES (:P40_DOCUMENTO_ID, :P40_CORREO, RAWTOHEX(STANDARD_HASH(:P40_CLAVE, ''SHA256'')), ''Pasajero'');'
+,p_process_name=>'Registrar pasajero'
+,p_static_id=>'registrar-pasajero'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    IF :P40_CLAVE <> :P40_CLAVE2 THEN',
+'        apex_error.add_error(p_message => ''Las contrasenas no coinciden.'', p_display_location => apex_error.c_inline_in_notification);',
+'        RETURN;',
+'    END IF;',
+'    pkg_wheels.registrar_pasajero(:P40_DOCUMENTO, :P40_NOMBRE, :P40_APELLIDO, :P40_UNIVERSIDAD, :P40_PROGRAMA,',
+'        :P40_CORREO, :P40_CELULAR, :P40_CLAVE);',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
 ,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_process_when_button_id=>wwv_flow_imp.id(10470077843749360355)
-,p_internal_uid=>10470084646290360366
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034451Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10470082990956360361)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(20917388695854023311)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Registrar conductor'
-,p_static_id=>'initialize-form-registrar-conductor'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10470082990956360361
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10470083430183360362)
-,p_process_sequence=>10
-,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(20917388695854023311)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Registrar conductor'
-,p_static_id=>'process-form-registrar-conductor'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
-,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10470083430183360362
-,p_created_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103034405Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-end;
-/
-prompt --application/pages/page_00041
-begin
-wwv_flow_imp_page.create_page(
- p_id=>41
-,p_name=>'Gestion pasajeo'
-,p_alias=>'GESTION-PASAJEO'
-,p_step_title=>'Gestion pasajeo'
-,p_autocomplete_on_off=>'OFF'
-,p_step_template=>4075783602716660119
-,p_page_template_options=>'#DEFAULT#'
-,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103043842Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_last_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10482657820073304701)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103043842Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043842Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10482662790922304900)
-,p_plug_name=>'Gestion pasajeo'
-,p_static_id=>'gestion-pasajeo'
-,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'USUARIO'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10482667900743304907)
-,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10482669251946304909)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Create'
-,p_button_position=>'CREATE'
-,p_button_condition=>'P41_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NULL'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10482668436946304908)
-,p_button_sequence=>20
-,p_button_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_button_name=>'DELETE'
-,p_static_id=>'delete'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Delete'
-,p_button_position=>'DELETE'
-,p_button_execute_validations=>'N'
-,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
-,p_confirm_style=>'danger'
-,p_button_condition=>'P41_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'DELETE'
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10482668895775304909)
-,p_button_sequence=>30
-,p_button_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_button_name=>'SAVE'
-,p_static_id=>'save'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Apply Changes'
-,p_button_position=>'CHANGE'
-,p_button_condition=>'P41_DOCUMENTO_ID'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'UPDATE'
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10482669671419304909)
-,p_branch_action=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
-,p_branch_point=>'AFTER_PROCESSING'
-,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482663826827304902)
-,p_name=>'P41_APELLIDO'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Apellido'
-,p_source=>'APELLIDO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482665038446304904)
-,p_name=>'P41_CORREO'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>60
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Correo'
-,p_source=>'CORREO'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482663035442304901)
-,p_name=>'P41_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_source=>'DOCUMENTO_ID'
-,p_display_as=>'NATIVE_HIDDEN'
-,p_is_persistent=>'N'
-,p_protection_level=>'S'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482663401690304902)
-,p_name=>'P41_NOMBRE'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Nombre'
-,p_source=>'NOMBRE'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482665424346304905)
-,p_name=>'P41_NUMERO_CELULAR'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>70
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Numero Celular'
-,p_source=>'NUMERO_CELULAR'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482664629411304903)
-,p_name=>'P41_PROGRAMA'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Programa'
-,p_source=>'PROGRAMA'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10482664209786304903)
-,p_name=>'P41_UNIVERSIDAD'
-,p_source_data_type=>'VARCHAR2'
-,p_is_required=>true
-,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_item_source_plug_id=>wwv_flow_imp.id(10482662790922304900)
-,p_prompt=>'Universidad'
-,p_source=>'UNIVERSIDAD'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10482670079172304911)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10482662790922304900)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Gestion pasajeo'
-,p_static_id=>'initialize-form-gestion-pasajeo'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10482670079172304911
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10482670421976304911)
-,p_process_sequence=>10
-,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10482662790922304900)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Gestion pasajeo'
-,p_static_id=>'process-form-gestion-pasajeo'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
-,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10482670421976304911
-,p_created_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103043844Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+,p_process_when_button_id=>wwv_flow_imp.id(18273383866838451262)
+,p_process_success_message=>'Cuenta creada. Ya puedes iniciar sesion con tu correo.'
+,p_internal_uid=>18273384008006451262
 );
 end;
 /
@@ -5148,231 +5451,239 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
-,p_page_component_map=>'18'
-,p_created_on=>wwv_flow_imp.dz('20261103035814Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103040711Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'USUARIO1@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10472933785424445209)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
+ p_id=>wwv_flow_imp.id(18280775058648837050)
+,p_plug_name=>'Buscar viajes disponibles'
+,p_static_id=>'buscar-viajes-disponibles'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103035814Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035814Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Consulta los viajes sin iniciar sesi&oacute;n. Para pedir un cupo debes entrar como pasajero.</p>'
 );
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10472935807683445347)
-,p_plug_name=>'Buscar viajes'
-,p_static_id=>'buscar-viajes'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18280776665209837110)
+,p_name=>'Viajes disponibles'
+,p_static_id=>'viajes-disponibles'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
 ,p_query_type=>'SQL'
-,p_plug_source=>'SELECT V.ID_viaje, V.Fecha_hora_salida, V.Direccion_origen, L.Nombre_localidad AS Localidad, Z.Nombre_zona AS Zona_recogida, P.Direccion AS Punto_recogida, V.Costo, V.Cupos_disponibles FROM Viajes V JOIN Localidades L ON L.ID_localidad = V.Localidade'
-||'s_ID_localidad JOIN Paradas_viaje PV ON PV.Viajes_ID_viaje = V.ID_viaje JOIN Paradas P ON P.ID_parada = PV.Paradas_ID_parada JOIN Zonas_parada Z ON Z.ID_zona_parada = P.Zonas_parada_ID_zona_parada WHERE V.Cupos_disponibles > 0 AND V.Fecha_hora_salida'
-||' > SYSTIMESTAMP'
-,p_plug_source_type=>'NATIVE_IR'
-,p_prn_content_disposition=>'ATTACHMENT'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_ai_enabled=>false
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103040711Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'USUARIO1@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet(
- p_id=>wwv_flow_imp.id(10472935983945445347)
-,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
-,p_no_data_found_message=>'No data found.'
-,p_pagination_type=>'ROWS_X_TO_Y'
-,p_pagination_display_pos=>'BOTTOM_RIGHT'
-,p_report_list_mode=>'TABS'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT v.id_viaje AS VIAJE, TO_CHAR(v.fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA,',
+'       v.direccion_origen AS ORIGEN, v.ruta_general AS RUTA, v.localidad AS LOCALIDAD,',
+'       v.puntos_recogida AS PUNTOS_DE_RECOGIDA, v.conductor || '' ('' || v.conductor_programa || '')'' AS CONDUCTOR,',
+'       v.vehiculo || '' - '' || v.placa AS VEHICULO, v.cupos_disponibles AS CUPOS, v.costo AS COSTO,',
+'       ''Solicitar cupo'' AS ACCION',
+'  FROM v_viajes_detalle v',
+' WHERE v.id_estado = 1 AND v.cupos_disponibles > 0',
+'   AND v.fecha_hora_salida >= fn_ahora + INTERVAL ''2'' HOUR',
+'   AND (:P50_FECHA IS NULL OR TRUNC(v.fecha_hora_salida) = TO_DATE(:P50_FECHA, ''YYYY-MM-DD''))',
+'   AND (:P50_ZONA IS NULL OR EXISTS (SELECT 1 FROM Paradas_viaje pv JOIN Paradas p ON p.ID_parada = pv.Paradas_ID_parada',
+'                                      WHERE pv.Viajes_ID_viaje = v.id_viaje AND p.Zonas_parada_ID_zona_parada = :P50_ZONA))',
+' ORDER BY v.fecha_hora_salida'))
+,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_show_detail_link=>'N'
-,p_show_notify=>'Y'
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>'Y'
-,p_internal_uid=>10472935983945445347
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103040711Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'USUARIO1@UNIANDES.EDU.CO'
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>20
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'No hay viajes disponibles con esos filtros.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472939517628445362)
-,p_db_column_name=>'COSTO'
-,p_display_order=>7
-,p_column_identifier=>'G'
-,p_column_label=>'Costo'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472939986700445363)
-,p_db_column_name=>'CUPOS_DISPONIBLES'
-,p_display_order=>8
-,p_column_identifier=>'H'
-,p_column_label=>'Cupos Disponibles'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472937904730445356)
-,p_db_column_name=>'DIRECCION_ORIGEN'
-,p_display_order=>3
-,p_column_identifier=>'C'
-,p_column_label=>'Direccion Origen'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777789785837113)
+,p_query_column_id=>11
+,p_column_alias=>'ACCION'
+,p_column_display_sequence=>110
+,p_column_heading=>'Accion'
+,p_column_link=>'f?p=&APP_ID.:51:&SESSION.::&DEBUG.:51:P51_VIAJE:#VIAJE#'
+,p_column_linktext=>'#ACCION#'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472937557564445354)
-,p_db_column_name=>'FECHA_HORA_SALIDA'
-,p_display_order=>2
-,p_column_identifier=>'B'
-,p_column_label=>'Fecha Hora Salida'
-,p_column_type=>'DATE'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777372672837112)
+,p_query_column_id=>7
+,p_column_alias=>'CONDUCTOR'
+,p_column_display_sequence=>70
+,p_column_heading=>'Conductor'
 ,p_heading_alignment=>'LEFT'
-,p_tz_dependent=>'N'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472937147048445351)
-,p_db_column_name=>'ID_VIAJE'
-,p_display_order=>1
-,p_column_identifier=>'A'
-,p_column_label=>'Id Viaje'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472938335399445357)
-,p_db_column_name=>'LOCALIDAD'
-,p_display_order=>4
-,p_column_identifier=>'D'
-,p_column_label=>'Localidad'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777622306837113)
+,p_query_column_id=>10
+,p_column_alias=>'COSTO'
+,p_column_display_sequence=>100
+,p_column_heading=>'Costo'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472939198213445360)
-,p_db_column_name=>'PUNTO_RECOGIDA'
-,p_display_order=>6
-,p_column_identifier=>'F'
-,p_column_label=>'Punto Recogida'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777562580837112)
+,p_query_column_id=>9
+,p_column_alias=>'CUPOS'
+,p_column_display_sequence=>90
+,p_column_heading=>'Cupos'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10472938716747445359)
-,p_db_column_name=>'ZONA_RECOGIDA'
-,p_display_order=>5
-,p_column_identifier=>'E'
-,p_column_label=>'Zona Recogida'
-,p_column_type=>'STRING'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777181651837111)
+,p_query_column_id=>5
+,p_column_alias=>'LOCALIDAD'
+,p_column_display_sequence=>50
+,p_column_heading=>'Localidad'
 ,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103035815Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
-wwv_flow_imp_page.create_worksheet_rpt(
- p_id=>wwv_flow_imp.id(10474264626356498937)
-,p_application_user=>'APXWS_DEFAULT'
-,p_report_seq=>10
-,p_report_alias=>'primary'
-,p_status=>'PUBLIC'
-,p_is_default=>'Y'
-,p_report_columns=>'ID_VIAJE:FECHA_HORA_SALIDA:DIRECCION_ORIGEN:LOCALIDAD:ZONA_RECOGIDA:PUNTO_RECOGIDA:COSTO:CUPOS_DISPONIBLES'
-,p_created_on=>wwv_flow_imp.dz('20261103040711Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103040711Z')
-,p_created_by=>'USUARIO1@UNIANDES.EDU.CO'
-,p_updated_by=>'USUARIO1@UNIANDES.EDU.CO'
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280776988998837111)
+,p_query_column_id=>3
+,p_column_alias=>'ORIGEN'
+,p_column_display_sequence=>30
+,p_column_heading=>'Origen'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777262872837112)
+,p_query_column_id=>6
+,p_column_alias=>'PUNTOS_DE_RECOGIDA'
+,p_column_display_sequence=>60
+,p_column_heading=>'Puntos De Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777041108837111)
+,p_query_column_id=>4
+,p_column_alias=>'RUTA'
+,p_column_display_sequence=>40
+,p_column_heading=>'Ruta'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280776844145837110)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280777440173837112)
+,p_query_column_id=>8
+,p_column_alias=>'VEHICULO'
+,p_column_display_sequence=>80
+,p_column_heading=>'Vehiculo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280776744022837110)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18280776267397837109)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(18280775058648837050)
+,p_button_name=>'BUSCAR'
+,p_static_id=>'buscar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Buscar'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(18280776357569837110)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(18280775058648837050)
+,p_button_name=>'LIMPIAR'
+,p_static_id=>'limpiar'
+,p_button_action=>'REDIRECT_URL'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Limpiar filtros'
+,p_button_position=>'BELOW_BOX'
+,p_button_redirect_url=>'f?p=&APP_ID.:50:&SESSION.::&DEBUG.:RP,50::'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(18280776460192837110)
+,p_branch_action=>'f?p=&APP_ID.:50:&SESSION.::&DEBUG.:::'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280776095952837109)
+,p_name=>'P50_FECHA'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18280775058648837050)
+,p_prompt=>'Fecha'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280776161884837109)
+,p_name=>'P50_ZONA'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(18280775058648837050)
+,p_prompt=>'Zona de recogida'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'SELECT Nombre_zona d, ID_zona_parada r FROM Zonas_parada ORDER BY 1'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Todas las zonas -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
 );
 end;
 /
@@ -5386,668 +5697,821 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
 ,p_protection_level=>'C'
-,p_page_component_map=>'02'
-,p_created_on=>wwv_flow_imp.dz('20261103044415Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_page_component_map=>'03'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(18280778777207837117)
+,p_name=>'Detalle del viaje'
+,p_static_id=>'detalle-del-viaje'
+,p_template=>4075786578761660127
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT id_viaje AS VIAJE, TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') AS SALIDA,',
+'       direccion_origen AS ORIGEN, ruta_general AS RUTA, conductor AS CONDUCTOR, conductor_programa AS PROGRAMA,',
+'       vehiculo || '' - '' || placa AS VEHICULO, costo AS COSTO, cupos_disponibles AS CUPOS,',
+'       puntos_recogida AS PUNTOS_DE_RECOGIDA',
+'  FROM v_viajes_detalle WHERE id_viaje = :P51_VIAJE'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_no_data_found=>'Elige un viaje para ver su detalle.'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779280755837118)
+,p_query_column_id=>5
+,p_column_alias=>'CONDUCTOR'
+,p_column_display_sequence=>50
+,p_column_heading=>'Conductor'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779557352837118)
+,p_query_column_id=>8
+,p_column_alias=>'COSTO'
+,p_column_display_sequence=>80
+,p_column_heading=>'Costo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779606254837118)
+,p_query_column_id=>9
+,p_column_alias=>'CUPOS'
+,p_column_display_sequence=>90
+,p_column_heading=>'Cupos'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779071333837117)
+,p_query_column_id=>3
+,p_column_alias=>'ORIGEN'
+,p_column_display_sequence=>30
+,p_column_heading=>'Origen'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779309157837118)
+,p_query_column_id=>6
+,p_column_alias=>'PROGRAMA'
+,p_column_display_sequence=>60
+,p_column_heading=>'Programa'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779798810837118)
+,p_query_column_id=>10
+,p_column_alias=>'PUNTOS_DE_RECOGIDA'
+,p_column_display_sequence=>100
+,p_column_heading=>'Puntos De Recogida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779194701837118)
+,p_query_column_id=>4
+,p_column_alias=>'RUTA'
+,p_column_display_sequence=>40
+,p_column_heading=>'Ruta'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280778957778837117)
+,p_query_column_id=>2
+,p_column_alias=>'SALIDA'
+,p_column_display_sequence=>20
+,p_column_heading=>'Salida'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280779416902837118)
+,p_query_column_id=>7
+,p_column_alias=>'VEHICULO'
+,p_column_display_sequence=>70
+,p_column_heading=>'Vehiculo'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(18280778859459837117)
+,p_query_column_id=>1
+,p_column_alias=>'VIAJE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Viaje'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484535184752338015)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044415Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044415Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484538147996338205)
-,p_plug_name=>'Solicitar cupo'
-,p_static_id=>'solicitar-cupo'
+ p_id=>wwv_flow_imp.id(18280778031579837116)
+,p_plug_name=>'Solicitar cupo en un viaje'
+,p_static_id=>'solicitar-cupo-en-un-viaje'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'TABLE'
-,p_query_table=>'SOLICITUDES'
-,p_include_rowid_column=>false
-,p_is_editable=>true
-,p_edit_operations=>'i:u:d'
-,p_lost_update_check_type=>'VALUES'
-,p_plug_source_type=>'NATIVE_FORM'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p>Elige el viaje y tu punto de recogida. El conductor decide si acepta la solicitud.</p>'
 );
 wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10484543265031338213)
+ p_id=>wwv_flow_imp.id(18280778384101837117)
 ,p_button_sequence=>10
-,p_button_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_button_name=>'CANCEL'
-,p_static_id=>'cancel'
-,p_show_as_disabled=>false
-,p_button_action=>'REDIRECT_PAGE'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancel'
-,p_button_position=>'CLOSE'
-,p_button_redirect_url=>'f?p=&APP_ID.:50:&APP_SESSION.::&DEBUG.:::'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10484544534447338215)
-,p_button_sequence=>40
-,p_button_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_button_name=>'CREATE'
-,p_static_id=>'create'
-,p_show_as_disabled=>false
+,p_button_plug_id=>wwv_flow_imp.id(18280778031579837116)
+,p_button_name=>'SOLICITAR'
+,p_static_id=>'solicitar'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Create'
-,p_button_position=>'CREATE'
-,p_button_condition=>'P51_ID_SOLICITUD'
-,p_button_condition_type=>'ITEM_IS_NULL'
-,p_database_action=>'INSERT'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10484543700486338214)
-,p_button_sequence=>20
-,p_button_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_button_name=>'DELETE'
-,p_static_id=>'delete'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Delete'
-,p_button_position=>'DELETE'
-,p_button_execute_validations=>'N'
-,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
-,p_confirm_style=>'danger'
-,p_button_condition=>'P51_ID_SOLICITUD'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'DELETE'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(10484544197854338214)
-,p_button_sequence=>30
-,p_button_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_button_name=>'SAVE'
-,p_static_id=>'save'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Apply Changes'
-,p_button_position=>'CHANGE'
-,p_button_condition=>'P51_ID_SOLICITUD'
-,p_button_condition_type=>'ITEM_IS_NOT_NULL'
-,p_database_action=>'UPDATE'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_button_image_alt=>'Enviar solicitud'
+,p_button_position=>'BELOW_BOX'
 );
 wwv_flow_imp_page.create_page_branch(
- p_id=>wwv_flow_imp.id(10484544948794338215)
-,p_branch_action=>'f?p=&APP_ID.:50:&APP_SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+ p_id=>wwv_flow_imp.id(18280778524366837117)
+,p_branch_action=>'f?p=&APP_ID.:34:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
-,p_branch_sequence=>1
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+,p_branch_when_button_id=>wwv_flow_imp.id(18280778384101837117)
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(18280778673075837117)
+,p_branch_action=>'f?p=&APP_ID.:51:&SESSION.::&DEBUG.:::'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>20
 );
 wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10484538866169338207)
-,p_name=>'P51_FECHA_SOLICITUD'
-,p_source_data_type=>'TIMESTAMP'
-,p_is_required=>true
+ p_id=>wwv_flow_imp.id(18280778260811837116)
+,p_name=>'P51_PARADA'
 ,p_item_sequence=>20
-,p_item_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_item_source_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_prompt=>'Fecha Solicitud'
-,p_source=>'FECHA_SOLICITUD'
-,p_display_as=>'NATIVE_DATE_PICKER_APEX'
-,p_cSize=>32
-,p_cMaxlength=>255
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'display_as', 'POPUP',
-  'max_date', 'NONE',
-  'min_date', 'NONE',
-  'multiple_months', 'N',
-  'show_time', 'N',
-  'use_defaults', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10484538485809338205)
-,p_name=>'P51_ID_SOLICITUD'
-,p_source_data_type=>'NUMBER'
-,p_is_primary_key=>true
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_item_source_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_source=>'ID_SOLICITUD'
-,p_display_as=>'NATIVE_HIDDEN'
-,p_is_persistent=>'N'
-,p_protection_level=>'S'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'value_protected', 'Y')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10484541017851338211)
-,p_name=>'P51_PARADAS_VIAJE_PARADAS_ID_PARADA'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>50
-,p_item_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_item_source_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_prompt=>'Paradas Viaje Paradas Id Parada'
-,p_source=>'PARADAS_VIAJE_PARADAS_ID_PARADA'
-,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'PARADAS_VIAJE.PARADAS_ID_PARADA'
-,p_lov_display_null=>'YES'
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10484540300137338210)
-,p_name=>'P51_PARADAS_VIAJE_VIAJES_ID_VIAJE'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>40
-,p_item_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_item_source_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_prompt=>'Paradas Viaje Viajes Id Viaje'
-,p_source=>'PARADAS_VIAJE_VIAJES_ID_VIAJE'
-,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'PARADAS_VIAJE.VIAJES_ID_VIAJE'
-,p_lov_display_null=>'YES'
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(10484539934503338209)
-,p_name=>'P51_USUARIO_DOCUMENTO_ID'
-,p_source_data_type=>'NUMBER'
-,p_is_required=>true
-,p_item_sequence=>30
-,p_item_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_item_source_plug_id=>wwv_flow_imp.id(10484538147996338205)
-,p_prompt=>'Usuario Documento Id'
-,p_source=>'USUARIO_DOCUMENTO_ID'
-,p_display_as=>'NATIVE_SELECT_LIST'
-,p_named_lov=>'USUARIO.NOMBRE'
-,p_lov_display_null=>'YES'
-,p_label_alignment=>'RIGHT'
-,p_field_template=>1612549789555753698
-,p_item_template_options=>'#DEFAULT#'
-,p_is_persistent=>'N'
-,p_lov_display_extra=>'YES'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_validation(
- p_id=>wwv_flow_imp.id(10484539496908338208)
-,p_validation_name=>'P51_FECHA_SOLICITUD must be timestamp'
-,p_static_id=>'p51-fecha-solicitud-must-be-timestamp'
-,p_validation_sequence=>10
-,p_validation=>'P51_FECHA_SOLICITUD'
-,p_validation_type=>'ITEM_IS_TIMESTAMP'
-,p_error_message=>'#LABEL# must be a valid timestamp.'
-,p_associated_item=>wwv_flow_imp.id(10484538866169338207)
-,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10484545329145338215)
-,p_process_sequence=>10
-,p_process_point=>'BEFORE_HEADER'
-,p_region_id=>wwv_flow_imp.id(10484538147996338205)
-,p_process_type=>'NATIVE_FORM_INIT'
-,p_process_name=>'Initialize form Solicitar cupo'
-,p_static_id=>'initialize-form-solicitar-cupo'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'current_row_total_item', '',
-  'next_primary_key_items', '',
-  'previous_primary_key_items', '')).to_clob
-,p_internal_uid=>10484545329145338215
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(10484545794527338216)
-,p_process_sequence=>10
-,p_process_point=>'AFTER_SUBMIT'
-,p_region_id=>wwv_flow_imp.id(10484538147996338205)
-,p_process_type=>'NATIVE_FORM_DML'
-,p_process_name=>'Process form Solicitar cupo'
-,p_static_id=>'process-form-solicitar-cupo'
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'lock_row', 'Y',
-  'prevent_lost_updates', 'Y',
-  'return_primary_keys_after_insert', 'Y',
-  'target_type', 'REGION_SOURCE')).to_clob
-,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_internal_uid=>10484545794527338216
-,p_created_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044417Z')
-,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
-,p_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
-);
-end;
-/
-prompt --application/pages/page_00052
-begin
-wwv_flow_imp_page.create_page(
- p_id=>52
-,p_name=>'Cancelar solicitud'
-,p_alias=>'CANCELAR-SOLICITUD'
-,p_step_title=>'Cancelar solicitud'
-,p_autocomplete_on_off=>'OFF'
-,p_step_template=>4075783602716660119
-,p_page_template_options=>'#DEFAULT#'
-,p_protection_level=>'C'
-,p_page_component_map=>'16'
-,p_created_on=>wwv_flow_imp.dz('20261103044309Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044842Z')
-,p_created_by=>'SARA'
-,p_last_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10484250749979714705)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
-,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044309Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044309Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(2243635703187449821)
-,p_plug_name=>'Cancelar'
-,p_static_id=>'cancelar'
-,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_plug_template=>4075786578761660127
-,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_location=>null
-,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'expand_shortcuts', 'N',
-  'output_as', 'HTML')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044544Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044544Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_button(
- p_id=>wwv_flow_imp.id(2243635950989449823)
-,p_button_sequence=>20
-,p_button_plug_id=>wwv_flow_imp.id(2243635703187449821)
-,p_button_name=>'GUARDAR'
-,p_static_id=>'guardar'
-,p_show_as_disabled=>false
-,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>4075790603270660137
-,p_button_image_alt=>'Cancelar solicitud'
-,p_grid_new_row=>'Y'
-,p_created_on=>wwv_flow_imp.dz('20261103044632Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044632Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_page_item(
- p_id=>wwv_flow_imp.id(2243635844362449822)
-,p_name=>'P52_SOLICITUD'
-,p_item_sequence=>10
-,p_item_plug_id=>wwv_flow_imp.id(2243635703187449821)
-,p_prompt=>'Solicitud'
+,p_item_plug_id=>wwv_flow_imp.id(18280778031579837116)
+,p_prompt=>'Punto de recogida'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_SELECT_LIST'
 ,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'SELECT ''Solicitud ''||ID_solicitud||'' - Viaje ''||Paradas_viaje_Viajes_ID_viaje AS d,',
-'       ID_solicitud AS r',
-'FROM Solicitudes',
-'WHERE Usuario_Documento_ID =',
-'  (SELECT Documento_ID FROM Usuario WHERE UPPER(Correo) = UPPER(:APP_USER))'))
+'SELECT p.Direccion || '' ('' || z.Nombre_zona || '')'' d, p.ID_parada r',
+'  FROM Paradas_viaje pv JOIN Paradas p ON p.ID_parada = pv.Paradas_ID_parada',
+'  JOIN Zonas_parada z ON z.ID_zona_parada = p.Zonas_parada_ID_zona_parada',
+' WHERE pv.Viajes_ID_viaje = :P51_VIAJE',
+' ORDER BY pv.Numero_parada'))
 ,p_lov_display_null=>'YES'
-,p_cHeight=>1
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
 ,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#'
-,p_lov_display_extra=>'YES'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'page_action_on_selection', 'NONE')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20261103044544Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044544Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(18280778151008837116)
+,p_name=>'P51_VIAJE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(18280778031579837116)
+,p_prompt=>'Viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''Viaje '' || id_viaje || '' - '' || TO_CHAR(fecha_hora_salida, ''YYYY-MM-DD HH24:MI'') || '' - ''',
+'       || localidad || '' - $'' || costo || '' ('' || cupos_disponibles || '' cupos)'' d, id_viaje r',
+'  FROM v_viajes_detalle',
+' WHERE id_estado = 1 AND cupos_disponibles > 0 AND fecha_hora_salida >= fn_ahora + INTERVAL ''2'' HOUR',
+' ORDER BY fecha_hora_salida'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'SUBMIT')).to_clob
 );
 wwv_flow_imp_page.create_page_process(
- p_id=>wwv_flow_imp.id(2243636068514449824)
+ p_id=>wwv_flow_imp.id(18280778412416837117)
 ,p_process_sequence=>10
 ,p_process_point=>'AFTER_SUBMIT'
 ,p_process_type=>'NATIVE_PLSQL'
-,p_process_name=>'Cancelar solicitud'
-,p_static_id=>'cancelar-solicitud'
+,p_process_name=>'Solicitar cupo'
+,p_static_id=>'solicitar-cupo'
 ,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'DECLARE',
-'  v_salida TIMESTAMP;',
-'  v_viaje  NUMBER;',
-'  v_acept  NUMBER;',
+'    v_id NUMBER;',
 'BEGIN',
-'  SELECT v.Fecha_hora_salida, v.ID_viaje INTO v_salida, v_viaje',
-'  FROM Solicitudes s JOIN Viajes v ON v.ID_viaje = s.Paradas_viaje_Viajes_ID_viaje',
-'  WHERE s.ID_solicitud = :P52_SOLICITUD;',
-'',
-'  IF v_salida < SYSTIMESTAMP + INTERVAL ''2'' HOUR THEN',
-'    RAISE_APPLICATION_ERROR(-20008, ''No se puede cancelar con menos de 2 horas de anticipacion'');',
-'  END IF;',
-'',
-'  SELECT COUNT(*) INTO v_acept FROM Estados_de_solicitud',
-'  WHERE Solicitudes_ID_solicitud = :P52_SOLICITUD AND Estados_solicitud_ID_estado_solicitud = 2;',
-'',
-'  INSERT INTO Estados_de_solicitud',
-'    (Solicitudes_ID_solicitud, Estados_solicitud_ID_estado_solicitud, Fecha_estado)',
-'  VALUES (:P52_SOLICITUD, 4, SYSTIMESTAMP);',
-'',
-'  IF v_acept > 0 THEN',
-'    UPDATE Viajes SET Cupos_disponibles = Cupos_disponibles + 1 WHERE ID_viaje = v_viaje;',
-'  END IF;',
-'END;'))
+'    IF :P51_VIAJE IS NULL OR :P51_PARADA IS NULL THEN',
+'        apex_error.add_error(p_message => ''Elige un viaje y un punto de recogida.'', p_display_location => apex_error.c_inline_in_notification);',
+'        RETURN;',
+'    END IF;',
+'    v_id := pkg_wheels.solicitar_cupo(:APP_USER, :P51_VIAJE, :P51_PARADA);',
+'    apex_application.g_print_success_message := ''Solicitud #'' || v_id || '' enviada. Queda Pendiente hasta que el conductor responda.'';',
+'    :P51_VIAJE := NULL;',
+'EXCEPTION WHEN OTHERS THEN ROLLBACK; apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
 ,p_process_clob_language=>'PLSQL'
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
-,p_process_when_button_id=>wwv_flow_imp.id(2243635950989449823)
-,p_internal_uid=>2243636068514449824
-,p_created_on=>wwv_flow_imp.dz('20261103044826Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044842Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+,p_process_when_button_id=>wwv_flow_imp.id(18280778384101837117)
+,p_internal_uid=>18280778412416837117
 );
 end;
 /
-prompt --application/pages/page_00080
+prompt --application/pages/page_00060
 begin
 wwv_flow_imp_page.create_page(
- p_id=>80
-,p_name=>'Historial viaje'
-,p_alias=>'HISTORIAL-VIAJE'
-,p_step_title=>'Historial viaje'
+ p_id=>60
+,p_name=>unistr('Escribir rese\00F1a')
+,p_alias=>'ESCRIBIR-RESENA'
+,p_step_title=>unistr('Escribir rese\00F1a')
 ,p_autocomplete_on_off=>'OFF'
 ,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
 ,p_protection_level=>'C'
-,p_page_component_map=>'18'
-,p_created_on=>wwv_flow_imp.dz('20261103044100Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
+,p_page_component_map=>'16'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19565631239880469588)
+,p_plug_name=>unistr('Escribir rese\00F1a de un viaje')
+,p_static_id=>unistr('escribir-rese\00F1a-de-un-viaje')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>unistr('<p>Califica al conductor de un viaje <b>completado</b> en el que tu solicitud fue <b>aceptada</b>. Solo puedes escribir una rese\00F1a por viaje.</p>')
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565633194521469639)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(19565631239880469588)
+,p_button_name=>'PUBLICAR'
+,p_static_id=>'publicar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>unistr('Publicar rese\00F1a')
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(19565633392661469640)
+,p_branch_action=>'f?p=&APP_ID.:61:&SESSION.::&DEBUG.:60::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(19565633194521469639)
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(19565633409840469640)
+,p_branch_action=>'f?p=&APP_ID.:60:&SESSION.::&DEBUG.:::'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>20
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565632943726469639)
+,p_name=>'P60_CALIFICACION'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19565631239880469588)
+,p_prompt=>unistr('Calificaci\00F3n')
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>unistr('STATIC2:\2605\2605\2605\2605\2605 (5);5,\2605\2605\2605\2605\2606 (4);4,\2605\2605\2605\2606\2606 (3);3,\2605\2605\2606\2606\2606 (2);2,\2605\2606\2606\2606\2606 (1);1')
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Estrellas -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565633092052469639)
+,p_name=>'P60_COMENTARIO'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(19565631239880469588)
+,p_prompt=>'Comentario'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>60
+,p_cMaxlength=>1000
+,p_cHeight=>4
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'Y',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565632856961469638)
+,p_name=>'P60_VIAJE'
+,p_is_required=>true
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19565631239880469588)
+,p_prompt=>'Viaje completado'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT ''Viaje '' || s.id_viaje || '' - '' || TO_CHAR(s.fecha_hora_salida, ''YYYY-MM-DD'') || '' - '' || s.conductor',
+'       || '' ('' || s.localidad || '')'' d, s.id_viaje r',
+'  FROM v_solicitudes_detalle s',
+' WHERE s.pasajero_documento = pkg_wheels.doc_de(:APP_USER) AND s.id_estado = 2 AND s.id_estado_viaje = 3',
+' ORDER BY s.fecha_hora_salida DESC'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565633206846469640)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Crear rese\00F1a (RF1)')
+,p_static_id=>unistr('crear-rese\00F1a-rf')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_resenas.crear(:APP_USER, :P60_VIAJE, :P60_CALIFICACION, :P60_COMENTARIO);',
+unistr('    apex_application.g_print_success_message := ''Rese\00F1a publicada.'';'),
+'EXCEPTION WHEN OTHERS THEN apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(19565633194521469639)
+,p_internal_uid=>19565633206846469640
+);
+end;
+/
+prompt --application/pages/page_00061
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>61
+,p_name=>unistr('Mis rese\00F1as')
+,p_alias=>'MIS-RESENAS'
+,p_step_title=>unistr('Mis rese\00F1as')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19565633631260469641)
+,p_plug_name=>unistr('Historial de mis rese\00F1as')
+,p_static_id=>unistr('historial-de-mis-rese\00F1as')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>'RETURN pkg_resenas.html_historial(:APP_USER, :APP_ID, :APP_SESSION);'
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565633757179469641)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(19565633631260469641)
+,p_button_name=>'NUEVA'
+,p_static_id=>'nueva'
+,p_button_action=>'REDIRECT_URL'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>unistr('Escribir rese\00F1a')
+,p_button_position=>'BELOW_BOX'
+,p_button_redirect_url=>'f?p=&APP_ID.:60:&SESSION.::&DEBUG.:60::'
+);
+end;
+/
+prompt --application/pages/page_00062
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>62
+,p_name=>unistr('Editar rese\00F1a')
+,p_alias=>'EDITAR-RESENA'
+,p_step_title=>unistr('Editar rese\00F1a')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19565633986510469642)
+,p_plug_name=>unistr('Editar o eliminar mi rese\00F1a')
+,p_static_id=>unistr('editar-o-eliminar-mi-rese\00F1a')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>unistr('<p>Puedes cambiar la calificaci\00F3n y el comentario mientras la rese\00F1a no haya sido eliminada. Si la eliminas, sale del perfil del conductor pero sigue en tu historial.</p>')
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565634678855469644)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_button_name=>'ELIMINAR'
+,p_static_id=>'eliminar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>unistr('Eliminar rese\00F1a')
+,p_button_position=>'BELOW_BOX'
+,p_confirm_message=>unistr('\00BFEliminar esta rese\00F1a? Dejar\00E1 de verse en el perfil del conductor.')
+,p_confirm_style=>'danger'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565634570994469644)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_button_name=>'GUARDAR'
+,p_static_id=>'guardar'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Guardar cambios'
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565634770699469644)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_button_name=>'VOLVER'
+,p_static_id=>'volver'
+,p_button_action=>'REDIRECT_URL'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Volver'
+,p_button_position=>'BELOW_BOX'
+,p_button_redirect_url=>'f?p=&APP_ID.:61:&SESSION.::&DEBUG.:::'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(19565635104369469645)
+,p_branch_action=>'f?p=&APP_ID.:61:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(19565634570994469644)
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(19565635275659469645)
+,p_branch_action=>'f?p=&APP_ID.:61:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(19565634678855469644)
+,p_branch_sequence=>20
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565634320662469643)
+,p_name=>'P62_CALIFICACION'
+,p_is_required=>true
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_prompt=>unistr('Calificaci\00F3n')
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>unistr('STATIC2:\2605\2605\2605\2605\2605 (5);5,\2605\2605\2605\2605\2606 (4);4,\2605\2605\2605\2606\2606 (3);3,\2605\2605\2606\2606\2606 (2);2,\2605\2606\2606\2606\2606 (1);1')
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Estrellas -'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565634438319469644)
+,p_name=>'P62_COMENTARIO'
+,p_is_required=>true
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_prompt=>'Comentario'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXTAREA'
+,p_cSize=>60
+,p_cMaxlength=>1000
+,p_cHeight=>4
+,p_field_template=>1612549789555753698
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'auto_height', 'N',
+  'character_counter', 'Y',
+  'resizable', 'Y',
+  'trim_spaces', 'BOTH')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565634238246469643)
+,p_name=>'P62_CONDUCTOR'
+,p_item_sequence=>15
+,p_item_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_prompt=>'Conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DISPLAY_ONLY'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'based_on', 'VALUE',
+  'format', 'PLAIN',
+  'send_on_page_submit', 'Y')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565634032958469642)
+,p_name=>'P62_ID'
+,p_item_sequence=>5
+,p_item_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'N')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565634124199469643)
+,p_name=>'P62_VIAJE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19565633986510469642)
+,p_prompt=>'Viaje'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DISPLAY_ONLY'
+,p_cSize=>30
+,p_cMaxlength=>255
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'based_on', 'VALUE',
+  'format', 'PLAIN',
+  'send_on_page_submit', 'Y')).to_clob
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565634861296469644)
+,p_process_sequence=>10
+,p_process_point=>'BEFORE_HEADER'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Cargar rese\00F1a')
+,p_static_id=>unistr('cargar-rese\00F1a')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE v_estado VARCHAR2(20); v_viaje NUMBER; BEGIN',
+'    pkg_resenas.cargar(:APP_USER, :P62_ID, v_viaje, :P62_CONDUCTOR, :P62_CALIFICACION, :P62_COMENTARIO, v_estado);',
+'    :P62_VIAJE := v_viaje;',
+'EXCEPTION WHEN OTHERS THEN apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
+,p_process_when=>':P62_ID IS NOT NULL AND :REQUEST IS NULL'
+,p_process_when_type=>'EXPRESSION'
+,p_process_when2=>'PLSQL'
+,p_internal_uid=>19565634861296469644
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565634922331469644)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Editar rese\00F1a (RF2)')
+,p_static_id=>unistr('editar-rese\00F1a-rf')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_resenas.editar(:APP_USER, :P62_ID, :P62_CALIFICACION, :P62_COMENTARIO);',
+unistr('    apex_application.g_print_success_message := ''Rese\00F1a actualizada.'';'),
+'EXCEPTION WHEN OTHERS THEN apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(19565634570994469644)
+,p_internal_uid=>19565634922331469644
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565635064874469645)
+,p_process_sequence=>20
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Eliminar rese\00F1a (RF3)')
+,p_static_id=>unistr('eliminar-rese\00F1a-rf')
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BEGIN',
+'    pkg_resenas.eliminar(:APP_USER, :P62_ID);',
+unistr('    apex_application.g_print_success_message := ''Rese\00F1a eliminada. Ya no aparece en el perfil del conductor.'';'),
+'EXCEPTION WHEN OTHERS THEN apex_error.add_error(p_message => pkg_wheels.mensaje_error(SQLCODE, SQLERRM), p_display_location => apex_error.c_inline_in_notification); END;'))
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(19565634678855469644)
+,p_internal_uid=>19565635064874469645
+);
+end;
+/
+prompt --application/pages/page_00063
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>63
+,p_name=>unistr('Rese\00F1as de conductores')
+,p_alias=>'RESENAS-CONDUCTORES'
+,p_step_title=>unistr('Rese\00F1as de conductores')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_last_updated_on=>wwv_flow_imp.dz('20261202030136Z')
 ,p_last_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10483225877759318519)
-,p_plug_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>2534890969069732905
+ p_id=>wwv_flow_imp.id(19565635436804469646)
+,p_plug_name=>unistr('Consultar rese\00F1as de un conductor')
+,p_static_id=>unistr('consultar-rese\00F1as-de-un-conductor')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
-,p_plug_display_point=>'REGION_POSITION_01'
-,p_plug_item_display_point=>'ABOVE'
-,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
-,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>4075790987805660140
-,p_created_on=>wwv_flow_imp.dz('20261103044100Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044100Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>unistr('<p>Cualquier persona, aun sin cuenta, puede ver las rese\00F1as publicadas de un conductor, ordenadas por fecha o por utilidad.</p>')
 );
 wwv_flow_imp_page.create_page_plug(
- p_id=>wwv_flow_imp.id(10483227421867318912)
-,p_plug_name=>'Historial viaje'
-,p_static_id=>'historial-viaje'
-,p_region_template_options=>'#DEFAULT#:t-IRR-region--hideHeader js-addHiddenHeadingRoleDesc'
-,p_plug_template=>2103954283454391425
-,p_plug_display_sequence=>10
-,p_plug_item_display_point=>'ABOVE'
-,p_query_type=>'SQL'
-,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'SELECT v.ID_viaje, v.Fecha_hora_salida, v.Direccion_origen, v.Costo,',
-'  (SELECT en.Nombre_estado',
-'     FROM Estado_viaje ev',
-'     JOIN Estados_viaje en ON en.ID_estado = ev.Estados_viaje_ID_estado',
-'    WHERE ev.Viajes_ID_viaje = v.ID_viaje',
-'    ORDER BY ev.Fecha_estado DESC FETCH FIRST 1 ROW ONLY) AS estado,',
-'  (SELECT COUNT(DISTINCT s.Usuario_Documento_ID)',
-'     FROM Solicitudes s',
-'     JOIN Estados_de_solicitud es ON es.Solicitudes_ID_solicitud = s.ID_solicitud',
-'    WHERE s.Paradas_viaje_Viajes_ID_viaje = v.ID_viaje',
-'      AND es.Estados_solicitud_ID_estado_solicitud = 2) AS pasajeros_confirmados',
-'FROM Viajes v',
-'JOIN Carros c ON c.Placa = v.Carros_placa',
-'JOIN Usuario u ON u.Documento_ID = c.Usuario_documento_ID',
-'WHERE UPPER(u.Correo) = UPPER(:APP_USER)',
-'ORDER BY v.Fecha_hora_salida DESC'))
-,p_plug_source_type=>'NATIVE_IR'
-,p_prn_content_disposition=>'ATTACHMENT'
-,p_prn_units=>'INCHES'
-,p_prn_paper_size=>'LETTER'
-,p_prn_width=>11
-,p_prn_height=>8.5
-,p_prn_orientation=>'HORIZONTAL'
-,p_prn_page_header_font_color=>'#000000'
-,p_prn_page_header_font_family=>'Helvetica'
-,p_prn_page_header_font_weight=>'normal'
-,p_prn_page_header_font_size=>'12'
-,p_prn_page_footer_font_color=>'#000000'
-,p_prn_page_footer_font_family=>'Helvetica'
-,p_prn_page_footer_font_weight=>'normal'
-,p_prn_page_footer_font_size=>'12'
-,p_prn_header_bg_color=>'#EEEEEE'
-,p_prn_header_font_color=>'#000000'
-,p_prn_header_font_family=>'Helvetica'
-,p_prn_header_font_weight=>'bold'
-,p_prn_header_font_size=>'10'
-,p_prn_body_bg_color=>'#FFFFFF'
-,p_prn_body_font_color=>'#000000'
-,p_prn_body_font_family=>'Helvetica'
-,p_prn_body_font_weight=>'normal'
-,p_prn_body_font_size=>'10'
-,p_prn_border_width=>.5
-,p_prn_page_header_alignment=>'CENTER'
-,p_prn_page_footer_alignment=>'CENTER'
-,p_prn_border_color=>'#666666'
-,p_ai_enabled=>false
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
+ p_id=>wwv_flow_imp.id(19565635943335469647)
+,p_plug_name=>unistr('Rese\00F1as publicadas')
+,p_static_id=>unistr('rese\00F1as-publicadas')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>'RETURN pkg_resenas.html_conductor(:P63_CONDUCTOR, NVL(:P63_ORDEN, ''fecha''), NVL(:P63_PAGINA, 1));'
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565636043148469648)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(19565635943335469647)
+,p_button_name=>'ANTERIOR'
+,p_static_id=>'anterior'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>unistr('P\00E1gina anterior')
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19565636192826469648)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(19565635943335469647)
+,p_button_name=>'SIGUIENTE'
+,p_static_id=>'siguiente'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>unistr('P\00E1gina siguiente')
+,p_button_position=>'BELOW_BOX'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(19565636409737469648)
+,p_branch_action=>'f?p=&APP_ID.:63:&SESSION.::&DEBUG.:::'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_sequence=>10
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565635587010469646)
+,p_name=>'P63_CONDUCTOR'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19565635436804469646)
+,p_prompt=>'Conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT u.Nombre || '' '' || u.Apellido d, u.Documento_ID r',
+'  FROM Usuario u JOIN Credenciales c ON c.Usuario_documento_ID = u.Documento_ID',
+' WHERE UPPER(c.Rol) = ''CONDUCTOR'' ORDER BY 1'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'- Seleccione -'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'execute_validations', 'Y',
+  'page_action_on_selection', 'SUBMIT')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261202023612Z')
 ,p_updated_by=>'SARA'
 );
-wwv_flow_imp_page.create_worksheet(
- p_id=>wwv_flow_imp.id(10483227583171318912)
-,p_max_row_count_message=>'The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.'
-,p_no_data_found_message=>'No data found.'
-,p_pagination_type=>'ROWS_X_TO_Y'
-,p_pagination_display_pos=>'BOTTOM_RIGHT'
-,p_report_list_mode=>'TABS'
-,p_lazy_loading=>false
-,p_show_detail_link=>'N'
-,p_show_notify=>'Y'
-,p_download_formats=>'CSV:HTML:XLSX:PDF'
-,p_enable_mail_download=>'Y'
-,p_internal_uid=>10483227583171318912
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565635683103469647)
+,p_name=>'P63_ORDEN'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19565635436804469646)
+,p_item_default=>'fecha'
+,p_prompt=>'Ordenar por'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>unistr('STATIC2:Fecha (m\00E1s recientes);fecha,Utilidad (m\00E1s votos \00FAtiles);utilidad')
+,p_lov_display_null=>'YES'
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'execute_validations', 'Y',
+  'page_action_on_selection', 'SUBMIT')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261202030136Z')
 ,p_updated_by=>'SARA'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483229999516318923)
-,p_db_column_name=>'COSTO'
-,p_display_order=>4
-,p_column_identifier=>'D'
-,p_column_label=>'Costo'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19565635751827469647)
+,p_name=>'P63_PAGINA'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(19565635436804469646)
+,p_item_default=>'1'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'N')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261202025913Z')
 ,p_updated_by=>'SARA'
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483229541998318921)
-,p_db_column_name=>'DIRECCION_ORIGEN'
-,p_display_order=>3
-,p_column_identifier=>'C'
-,p_column_label=>'Direccion Origen'
-,p_column_type=>'STRING'
-,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565636284743469648)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('P\00E1gina anterior')
+,p_static_id=>unistr('p\00E1gina-anterior')
+,p_process_sql_clob=>':P63_PAGINA := GREATEST(NVL(:P63_PAGINA, 1) - 1, 1);'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(19565636043148469648)
+,p_internal_uid=>19565636284743469648
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483230396232318924)
-,p_db_column_name=>'ESTADO'
-,p_display_order=>5
-,p_column_identifier=>'E'
-,p_column_label=>'Estado'
-,p_column_type=>'STRING'
-,p_heading_alignment=>'LEFT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565636394351469648)
+,p_process_sequence=>20
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('P\00E1gina siguiente')
+,p_static_id=>unistr('p\00E1gina-siguiente')
+,p_process_sql_clob=>':P63_PAGINA := LEAST(NVL(:P63_PAGINA, 1) + 1, pkg_resenas.total_paginas(:P63_CONDUCTOR));'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(19565636192826469648)
+,p_internal_uid=>19565636394351469648
 );
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483229104002318920)
-,p_db_column_name=>'FECHA_HORA_SALIDA'
-,p_display_order=>2
-,p_column_identifier=>'B'
-,p_column_label=>'Fecha Hora Salida'
-,p_column_type=>'DATE'
-,p_heading_alignment=>'LEFT'
-,p_tz_dependent=>'N'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483228752942318917)
-,p_db_column_name=>'ID_VIAJE'
-,p_display_order=>1
-,p_column_identifier=>'A'
-,p_column_label=>'Id Viaje'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
-);
-wwv_flow_imp_page.create_worksheet_column(
- p_id=>wwv_flow_imp.id(10483230712622318925)
-,p_db_column_name=>'PASAJEROS_CONFIRMADOS'
-,p_display_order=>6
-,p_column_identifier=>'F'
-,p_column_label=>'Pasajeros Confirmados'
-,p_column_type=>'NUMBER'
-,p_heading_alignment=>'RIGHT'
-,p_column_alignment=>'RIGHT'
-,p_use_as_row_header=>'N'
-,p_available_clientside=>'N'
-,p_created_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103044104Z')
-,p_created_by=>'SARA'
-,p_updated_by=>'SARA'
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(19565635828996469647)
+,p_process_sequence=>5
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>unistr('Reiniciar p\00E1gina')
+,p_static_id=>unistr('reiniciar-p\00E1gina')
+,p_process_sql_clob=>':P63_PAGINA := 1;'
+,p_process_clob_language=>'PLSQL'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when=>'P63_CONDUCTOR,P63_ORDEN'
+,p_process_when_type=>'REQUEST_IN_CONDITION'
+,p_internal_uid=>19565635828996469647
 );
 end;
 /
@@ -6847,9 +7311,9 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20261103021253Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103034654Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202044147Z')
 ,p_created_by=>'IVAN'
-,p_last_updated_by=>'IVAN'
+,p_last_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(10454519040896429772)
@@ -6999,6 +7463,25 @@ wwv_flow_imp_page.create_report_columns(
 ,p_updated_on=>wwv_flow_imp.dz('20261103021815Z')
 ,p_updated_by=>'IVAN'
 );
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19559000888802228413)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(10425883248079788633)
+,p_button_name=>'MI_REPUTACION'
+,p_static_id=>'mi-reputacion'
+,p_show_as_disabled=>false
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Mi Reputacion'
+,p_button_redirect_url=>'f?p=&APP_ID.:153:&SESSION.::&DEBUG.:::'
+,p_warn_on_unsaved_changes=>null
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202044147Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202044147Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
 end;
 /
 prompt --application/pages/page_00140
@@ -7013,11 +7496,11 @@ wwv_flow_imp_page.create_page(
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(10470537806069365370)
 ,p_protection_level=>'C'
-,p_page_component_map=>'03'
+,p_page_component_map=>'25'
 ,p_created_on=>wwv_flow_imp.dz('20261103022930Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261103034723Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202014720Z')
 ,p_created_by=>'IVAN'
-,p_last_updated_by=>'IVAN'
+,p_last_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(10459402509496529541)
@@ -7036,6 +7519,24 @@ wwv_flow_imp_page.create_page_plug(
 ,p_updated_on=>wwv_flow_imp.dz('20261103022931Z')
 ,p_created_by=>'IVAN'
 ,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19559000228664228407)
+,p_plug_name=>unistr('Filtrar reputaci\00F3n por fechas')
+,p_static_id=>unistr('filtrar-reputaci\00F3n-por-fechas')
+,p_title=>unistr('Filtrar reputaci\00F3n por fechas')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>40
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202014424Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202014424Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
 );
 wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(10425884115291788642)
@@ -7147,6 +7648,93 @@ wwv_flow_imp_page.create_report_columns(
 ,p_updated_on=>wwv_flow_imp.dz('20261103023340Z')
 ,p_updated_by=>'IVAN'
 );
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19559000692900228411)
+,p_plug_name=>unistr('Reputaci\00F3n del pasajero')
+,p_static_id=>unistr('reputaci\00F3n-del-pasajero')
+,p_title=>unistr('Reputaci\00F3n del pasajero')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>50
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_pasajero NUMBER;',
+'  l_desde    VARCHAR2(30) := TRIM(:P140_DESDE);',
+'  l_hasta    VARCHAR2(30) := TRIM(:P140_HASTA);',
+'  l_url      VARCHAR2(1000);',
+'  l_json     CLOB;',
+'  l_total    NUMBER;',
+'  l_otorgado NUMBER;',
+'  l_con_resp NUMBER;',
+'  l_recibido NUMBER;',
+'BEGIN',
+'  SELECT usuario_documento_id',
+'    INTO l_pasajero',
+'    FROM credenciales',
+'   WHERE UPPER(username) = UPPER(:APP_USER)',
+'     AND UPPER(rol) = ''PASAJERO'';',
+'',
+'  IF (l_desde IS NOT NULL AND NOT REGEXP_LIKE(l_desde, ''^[0-9]{4}-[0-9]{2}-[0-9]{2}$''))',
+'     OR (l_hasta IS NOT NULL AND NOT REGEXP_LIKE(l_hasta, ''^[0-9]{4}-[0-9]{2}-[0-9]{2}$'')) THEN',
+'    RETURN ''<p>Usa el formato AAAA-MM-DD para las fechas.</p>'';',
+'  END IF;',
+'',
+'  IF l_desde > l_hasta THEN',
+'    RETURN ''<p>La fecha Desde debe ser anterior o igual a Hasta.</p>'';',
+'  END IF;',
+'',
+'  l_url := ''https://entrega3-49qj.onrender.com/tablero/pasajero?id_pasajero=''',
+'           || TO_CHAR(l_pasajero);',
+'',
+'  IF l_desde IS NOT NULL THEN',
+'    l_url := l_url || ''&desde='' || l_desde;',
+'  END IF;',
+'',
+'  IF l_hasta IS NOT NULL THEN',
+'    l_url := l_url || ''&hasta='' || l_hasta;',
+'  END IF;',
+'',
+'  l_json := apex_web_service.make_rest_request(',
+'    p_url                  => l_url,',
+'    p_http_method          => ''GET'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90',
+'  );',
+'',
+'  IF apex_web_service.g_status_code = 400 THEN',
+unistr('    RETURN ''<p>Revisa el rango de fechas e int\00E9ntalo de nuevo.</p>'';'),
+'  ELSIF NVL(apex_web_service.g_status_code, 0) <> 200 THEN',
+unistr('    RETURN ''<p>No se pudo cargar la reputaci\00F3n del pasajero.</p>'';'),
+'  END IF;',
+'',
+'  SELECT JSON_VALUE(l_json, ''$.resenas_escritas'' RETURNING NUMBER),',
+'         JSON_VALUE(l_json, ''$.promedio_otorgado'' RETURNING NUMBER),',
+'         JSON_VALUE(l_json, ''$.resenas_con_respuesta'' RETURNING NUMBER),',
+'         JSON_VALUE(l_json, ''$.promedio_recibido'' RETURNING NUMBER)',
+'    INTO l_total, l_otorgado, l_con_resp, l_recibido',
+'    FROM dual;',
+'',
+'  RETURN TO_CLOB(''<dl>'')',
+unistr('    || ''<dt>Rese\00F1as escritas</dt><dd>'' || TO_CHAR(l_total) || ''</dd>'''),
+'    || ''<dt>Promedio de estrellas otorgadas</dt><dd>''',
+'    || NVL(TO_CHAR(ROUND(l_otorgado, 2)), ''Sin datos'') || ''</dd>''',
+unistr('    || ''<dt>Rese\00F1as con respuesta</dt><dd>'' || TO_CHAR(l_con_resp) || ''</dd>'''),
+'    || ''<dt>Promedio de estrellas recibidas</dt><dd>''',
+'    || NVL(TO_CHAR(ROUND(l_recibido, 2)), ''Sin datos'') || ''</dd></dl>'';',
+'EXCEPTION',
+'  WHEN NO_DATA_FOUND THEN',
+unistr('    RETURN ''<p>Inicia sesi\00F3n como pasajero para ver tu reputaci\00F3n.</p>'';'),
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_created_on=>wwv_flow_imp.dz('20261202014720Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202014720Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
 wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(10425884665440788647)
 ,p_name=>unistr('Zona donde m\00E1s pido viajes')
@@ -7211,6 +7799,1422 @@ wwv_flow_imp_page.create_report_columns(
 ,p_updated_on=>wwv_flow_imp.dz('20261103023520Z')
 ,p_updated_by=>'IVAN'
 );
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19559000511156228410)
+,p_button_sequence=>30
+,p_button_plug_id=>wwv_flow_imp.id(19559000228664228407)
+,p_button_name=>'FILTRAR_REPUTACION'
+,p_static_id=>'filtrar-reputacion'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Aplicar filtro'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202014634Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202014634Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19559000359412228408)
+,p_name=>'P140_DESDE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19559000228664228407)
+,p_prompt=>'Desde'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202014517Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202014517Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19559000405346228409)
+,p_name=>'P140_HASTA'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19559000228664228407)
+,p_prompt=>'Hasta'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202014549Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202014549Z')
+,p_created_by=>'SARA'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00150
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>150
+,p_name=>'rfc1-top-conductores'
+,p_alias=>'RFC1-TOP-CONDUCTORES'
+,p_step_title=>'rfc1-top-conductores'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19547258668436852471)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202000731Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(894143339841165718)
+,p_plug_name=>'filtros_de_busqueda'
+,p_static_id=>'filtros-de-busqueda'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_new_grid_row=>false
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(894143846689165723)
+,p_plug_name=>unistr('Top 10 Conductores por Calificaci\00F3n')
+,p_static_id=>unistr('top-10-conductores-por-calificaci\00F3n')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>30
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    l_inicio VARCHAR2(30) := TRIM(:P150_FECHA_INICIO);',
+'    l_fin    VARCHAR2(30) := TRIM(:P150_FECHA_FIN);',
+'    l_zona   VARCHAR2(200) := UPPER(TRIM(:P150_ZONA_ORIGEN));',
+'    l_json   CLOB;',
+'    l_html   CLOB;',
+'    l_filas  PLS_INTEGER := 0;',
+'BEGIN',
+'    IF l_inicio IS NULL OR l_fin IS NULL THEN',
+'        RETURN ''<p>Selecciona las dos fechas y pulsa Consultar.</p>'';',
+'    END IF;',
+'',
+'    IF l_inicio > l_fin THEN',
+'        RETURN ''<p>La fecha de inicio debe ser anterior o igual a la final.</p>'';',
+'    END IF;',
+'',
+'    l_json := APEX_WEB_SERVICE.MAKE_REST_REQUEST(',
+'        p_url => ''https://entrega3-49qj.onrender.com/consultas/top-conductores''',
+'                 || ''?por_viaje=1&desde='' || UTL_URL.ESCAPE(l_inicio, TRUE, ''UTF-8'')',
+'                 || ''&hasta='' || UTL_URL.ESCAPE(l_fin, TRUE, ''UTF-8''),',
+'        p_http_method => ''GET'',',
+'        p_credential_static_id => ''WHEELS_API''',
+'    );',
+'',
+'    IF NVL(APEX_WEB_SERVICE.G_STATUS_CODE, 0) <> 200 THEN',
+'        RETURN ''<p>No se pudo consultar el ranking (HTTP '' ||',
+'               NVL(TO_CHAR(APEX_WEB_SERVICE.G_STATUS_CODE), ''sin respuesta'') ||',
+'               '').</p>'';',
+'    END IF;',
+'',
+'    l_html := TO_CLOB(',
+'        ''<table class="t-Report-report" cellpadding="6"><thead><tr>'' ||',
+unistr('        ''<th>Posici\00F3n</th><th>Conductor</th><th>Zona de origen</th>'' ||'),
+unistr('        ''<th>Promedio</th><th>Rese\00F1as</th><th>Viajes completados</th>'' ||'),
+'        ''</tr></thead><tbody>''',
+'    );',
+'',
+'    FOR r IN (',
+'        WITH zonas AS (',
+'            SELECT pv.viajes_id_viaje AS id_viaje, MIN(z.nombre_zona) AS zona',
+'            FROM paradas_viaje pv',
+'            JOIN paradas p ON p.id_parada = pv.paradas_id_parada',
+'            JOIN zonas_parada z ON z.id_zona_parada = p.zonas_parada_id_zona_parada',
+'            WHERE pv.numero_parada = 1',
+'            GROUP BY pv.viajes_id_viaje',
+'            HAVING COUNT(DISTINCT z.id_zona_parada) = 1',
+'        ),',
+'        ranking AS (',
+'            SELECT j.id_conductor,',
+'                   SUM(j.puntos) / SUM(j.total) AS promedio,',
+'                   SUM(j.total) AS total,',
+'                   LISTAGG(DISTINCT z.zona, '', '')',
+'                       WITHIN GROUP (ORDER BY z.zona) AS zonas',
+'            FROM JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'                id_viaje NUMBER PATH ''$.id_viaje'',',
+'                id_conductor NUMBER PATH ''$.id_conductor'',',
+'                puntos NUMBER PATH ''$.puntos'',',
+'                total NUMBER PATH ''$.total''',
+'            )) j',
+'            LEFT JOIN zonas z ON z.id_viaje = j.id_viaje',
+'            WHERE j.total > 0',
+'              AND (l_zona IS NULL OR UPPER(TRIM(z.zona)) = l_zona)',
+'            GROUP BY j.id_conductor',
+'            ORDER BY promedio DESC, total DESC, j.id_conductor',
+'            FETCH FIRST 10 ROWS ONLY',
+'        ),',
+'        completados AS (',
+'            SELECT c.usuario_documento_id AS id_conductor,',
+'                   COUNT(DISTINCT v.id_viaje) AS total',
+'            FROM viajes v',
+'            JOIN carros c ON c.placa = v.carros_placa',
+'            JOIN estado_viaje e ON e.viajes_id_viaje = v.id_viaje',
+'            LEFT JOIN zonas z ON z.id_viaje = v.id_viaje',
+'            WHERE e.estados_viaje_id_estado = 3',
+'              AND e.fecha_estado >= TO_DATE(l_inicio, ''YYYY-MM-DD'')',
+'              AND e.fecha_estado < TO_DATE(l_fin, ''YYYY-MM-DD'') + 1',
+'              AND (l_zona IS NULL OR UPPER(TRIM(z.zona)) = l_zona)',
+'            GROUP BY c.usuario_documento_id',
+'        )',
+'        SELECT u.nombre || '' '' || u.apellido AS conductor,',
+'               r.zonas, r.promedio, r.total, NVL(c.total, 0) AS viajes',
+'        FROM ranking r',
+'        JOIN usuario u ON u.documento_id = r.id_conductor',
+'        LEFT JOIN completados c ON c.id_conductor = r.id_conductor',
+'        ORDER BY r.promedio DESC, r.total DESC, r.id_conductor',
+'    ) LOOP',
+'        l_filas := l_filas + 1;',
+'        l_html := l_html || ''<tr><td>'' || l_filas ||',
+'            ''</td><td>'' || APEX_ESCAPE.HTML(r.conductor) ||',
+'            ''</td><td>'' || APEX_ESCAPE.HTML(NVL(r.zonas, ''Sin zona registrada'')) ||',
+'            ''</td><td>'' || TO_CHAR(ROUND(r.promedio, 2)) ||',
+'            ''</td><td>'' || TO_CHAR(r.total) ||',
+'            ''</td><td>'' || TO_CHAR(r.viajes) || ''</td></tr>'';',
+'    END LOOP;',
+'',
+'    IF l_filas = 0 THEN',
+unistr('        RETURN ''<p>No hay rese\00F1as para los filtros elegidos.</p>'';'),
+'    END IF;',
+'',
+'    RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_ajax_items_to_submit=>'P150_FECHA_INICIO,P150_FECHA_FIN,P150_ZONA_ORIGEN'
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(894143708608165722)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(894143339841165718)
+,p_button_name=>'BTN_CONSULTAR'
+,p_static_id=>'btn-consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar '
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894143512472165720)
+,p_name=>'P150_FECHA_FIN'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(894143339841165718)
+,p_prompt=>'Fecha Fin'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894143425716165719)
+,p_name=>'P150_FECHA_INICIO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(894143339841165718)
+,p_prompt=>'Fecha Inicio'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894143637736165721)
+,p_name=>'P150_ZONA_ORIGEN'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(894143339841165718)
+,p_prompt=>'Zona Tarifaria de Origen'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202005859Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202045324Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00151
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>151
+,p_name=>'rfc2-evolucion-conductor'
+,p_alias=>'RFC2-EVOLUCION-CONDUCTOR'
+,p_step_title=>'rfc2-evolucion-conductor'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202010203Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202031940Z')
+,p_created_by=>'IVAN'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19555369371513179691)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202010204Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010204Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(894146378009165748)
+,p_plug_name=>unistr('Evoluci\00F3n Mensual del Conductor')
+,p_static_id=>unistr('evoluci\00F3n-mensual-del-conductor')
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_new_grid_row=>false
+,p_plug_new_grid_column=>false
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'  l_id   VARCHAR2(100) := TRIM(:P151_ID_CONDUCTOR);',
+'  l_anio VARCHAR2(30)  := TRIM(:P151_ANIO);',
+'  l_zona VARCHAR2(400) := TRIM(:P151_ZONA_ORIGEN);',
+'  l_url  VARCHAR2(2000);',
+'  l_json CLOB;',
+'  l_html CLOB;',
+'BEGIN',
+'  IF l_id IS NULL OR l_anio IS NULL THEN',
+unistr('    RETURN ''<p>Ingresa el ID del conductor y el a\00F1o. Luego pulsa Consultar.</p>'';'),
+'  END IF;',
+'',
+'  IF NOT REGEXP_LIKE(l_id, ''^[1-9][0-9]{0,15}$'')',
+'     OR NOT REGEXP_LIKE(l_anio, ''^[0-9]{4}$'') THEN',
+unistr('    RETURN ''<p>Revisa el ID del conductor y el a\00F1o.</p>'';'),
+'  END IF;',
+'',
+'  l_url := ''https://entrega3-49qj.onrender.com/consultas/evolucion-conductor''',
+'           || ''?id_conductor='' || l_id || ''&anio='' || l_anio;',
+'',
+'  IF l_zona IS NOT NULL THEN',
+'    l_url := l_url || ''&zona='' || UTL_URL.ESCAPE(l_zona, TRUE, ''UTF-8'');',
+'  END IF;',
+'',
+'  l_json := apex_web_service.make_rest_request(',
+'    p_url                  => l_url,',
+'    p_http_method          => ''GET'',',
+'    p_credential_static_id => ''WHEELS_API'',',
+'    p_transfer_timeout     => 90',
+'  );',
+'',
+'  IF NVL(apex_web_service.g_status_code, 0) <> 200 THEN',
+unistr('    RETURN ''<p>No se pudo consultar la evoluci\00F3n mensual. HTTP '''),
+unistr('      || NVL(TO_CHAR(apex_web_service.g_status_code), ''sin c\00F3digo'') || ''.</p>'';'),
+'  END IF;',
+'',
+'  l_html := TO_CLOB(',
+'    ''<table class="t-Report-report"><thead><tr>'' ||',
+'    ''<th class="t-Report-colHead" scope="col">Mes</th>'' ||',
+'    ''<th class="t-Report-colHead" scope="col">Promedio de estrellas</th>'' ||',
+unistr('    ''<th class="t-Report-colHead" scope="col">Rese\00F1as</th>'' ||'),
+'    ''</tr></thead><tbody>''',
+'  );',
+'',
+'  FOR r IN (',
+'    SELECT j.mes, j.promedio, j.total_resenas',
+'    FROM JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'      mes           NUMBER PATH ''$.mes'',',
+'      promedio      NUMBER PATH ''$.promedio'',',
+'      total_resenas NUMBER PATH ''$.total_resenas''',
+'    )) j',
+'    ORDER BY j.mes',
+'  ) LOOP',
+'    l_html := l_html',
+'      || ''<tr><td class="t-Report-cell">'' || LPAD(TO_CHAR(r.mes), 2, ''0'')',
+'      || ''/'' || l_anio',
+'      || ''</td><td class="t-Report-cell">''',
+'      || NVL(TO_CHAR(r.promedio), ''Sin datos'')',
+'      || ''</td><td class="t-Report-cell">'' || TO_CHAR(r.total_resenas)',
+'      || ''</td></tr>'';',
+'  END LOOP;',
+'',
+'  RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_ajax_items_to_submit=>'P151_ID_CONDUCTOR,P151_ANIO,P151_ZONA_ORIGEN'
+,p_created_on=>wwv_flow_imp.dz('20261202010723Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031740Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(894145831037165743)
+,p_plug_name=>'Filtros busqueda'
+,p_static_id=>'filtros-de-busqueda'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031940Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(894146271684165747)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(894145831037165743)
+,p_button_name=>'BTN_CONSULTAR'
+,p_static_id=>'btn-consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031721Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894146182714165746)
+,p_name=>'P151_ANIO'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(894145831037165743)
+,p_prompt=>'Anio'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894145915081165744)
+,p_name=>'P151_ID_CONDUCTOR'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(894145831037165743)
+,p_prompt=>'ID Conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202031826Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(894146067200165745)
+,p_name=>'P151_ZONA_ORIGEN'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(894145831037165743)
+,p_prompt=>'Zona Tarifaria (Opcional)'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010558Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+end;
+/
+prompt --application/pages/page_00152
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>152
+,p_name=>'rfc3-comparativo-universidad'
+,p_alias=>'RFC3-COMPARATIVO-UNIVERSIDAD'
+,p_step_title=>'rfc3-comparativo-universidad'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202010851Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202044526Z')
+,p_created_by=>'IVAN'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19556635509291914828)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202010851Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202010851Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19555979847251900922)
+,p_plug_name=>'Comparativo de Conductores por Universidad'
+,p_static_id=>'comparativo-de-conductores-por-universidad'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    l_json  CLOB;',
+'    l_html  CLOB;',
+'    l_filas PLS_INTEGER := 0;',
+'BEGIN',
+'    l_json := APEX_WEB_SERVICE.MAKE_REST_REQUEST(',
+'        p_url                  => ''https://entrega3-49qj.onrender.com/consultas/comparativo-universidad'',',
+'        p_http_method          => ''GET'',',
+'        p_credential_static_id => ''WHEELS_API''',
+'    );',
+'',
+'    IF NVL(APEX_WEB_SERVICE.G_STATUS_CODE, 0) <> 200 THEN',
+'        RETURN ''<p>No se pudo consultar el comparativo (HTTP '' ||',
+'               NVL(TO_CHAR(APEX_WEB_SERVICE.G_STATUS_CODE), ''sin respuesta'') ||',
+'               '').</p>'';',
+'    END IF;',
+'',
+'    l_html := TO_CLOB(',
+'        ''<table class="t-Report-report" cellpadding="6"><thead><tr>'' ||',
+'        ''<th>Conductor</th><th>Universidad</th><th>Zona de origen</th>'' ||',
+'        ''<th>Promedio</th><th>Promedio zonal</th>'' ||',
+unistr('        ''<th>Por debajo del promedio zonal</th><th>Rese\00F1as</th>'' ||'),
+'        ''<th>Con respuesta</th></tr></thead><tbody>''',
+'    );',
+'',
+'    FOR r IN (',
+'        SELECT u.nombre || '' '' || u.apellido AS nombre,',
+'               u.universidad,',
+'               j.zona,',
+'               j.promedio,',
+'               j.promedio_zonal,',
+'               j.por_debajo,',
+'               j.total,',
+'               j.porcentaje',
+'        FROM usuario u',
+'        LEFT JOIN JSON_TABLE(l_json, ''$.items[*]'' COLUMNS (',
+'            id_conductor   NUMBER        PATH ''$.id_conductor'',',
+'            zona           VARCHAR2(200) PATH ''$.zona_origen'',',
+'            promedio       NUMBER        PATH ''$.calificacion_promedio'',',
+'            promedio_zonal NUMBER        PATH ''$.promedio_zonal'',',
+'            por_debajo     VARCHAR2(10)  PATH ''$.por_debajo_promedio_zonal'',',
+'            total          NUMBER        PATH ''$.total_resenas'',',
+'            porcentaje     NUMBER        PATH ''$.porcentaje_respuesta''',
+'        )) j ON j.id_conductor = u.documento_id',
+'        WHERE EXISTS (',
+'            SELECT 1',
+'            FROM credenciales cr',
+'            WHERE cr.usuario_documento_id = u.documento_id',
+'              AND UPPER(TRIM(cr.rol)) = ''CONDUCTOR''',
+'        )',
+'          AND (TRIM(:P152_UNIVERSIDAD) IS NULL',
+'               OR UPPER(TRIM(u.universidad)) = UPPER(TRIM(:P152_UNIVERSIDAD)))',
+'        ORDER BY j.promedio DESC NULLS LAST, u.nombre, u.apellido, j.zona',
+'    ) LOOP',
+'        l_filas := l_filas + 1;',
+'',
+'        l_html := l_html ||',
+'            ''<tr><td>'' || APEX_ESCAPE.HTML(r.nombre) ||',
+'            ''</td><td>'' || APEX_ESCAPE.HTML(NVL(r.universidad, ''Sin universidad registrada'')) ||',
+unistr('            ''</td><td>'' || APEX_ESCAPE.HTML(NVL(r.zona, ''\2014'')) ||'),
+'            ''</td><td>'' || NVL(TO_CHAR(r.promedio), ''Sin datos'') ||',
+'            ''</td><td>'' || NVL(TO_CHAR(r.promedio_zonal), ''Sin datos'') ||',
+unistr('            ''</td><td>'' || APEX_ESCAPE.HTML(NVL(r.por_debajo, ''\2014'')) ||'),
+'            ''</td><td>'' || TO_CHAR(NVL(r.total, 0)) ||',
+'            ''</td><td>'' ||',
+'            CASE WHEN r.porcentaje IS NULL THEN ''Sin datos''',
+'                 ELSE TO_CHAR(r.porcentaje) || ''%''',
+'            END || ''</td></tr>'';',
+'    END LOOP;',
+'',
+'    IF l_filas = 0 THEN',
+'        RETURN ''<p>No se encontraron conductores para la universidad indicada.</p>'';',
+'    END IF;',
+'',
+'    RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_ajax_items_to_submit=>'P152_UNIVERSIDAD'
+,p_created_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202044526Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19555979549887900919)
+,p_plug_name=>'filtros_de_busqueda'
+,p_static_id=>'filtros-de-busqueda'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_new_grid_row=>false
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19555979735470900921)
+,p_button_sequence=>20
+,p_button_plug_id=>wwv_flow_imp.id(19555979549887900919)
+,p_button_name=>'BTN_CONSULTAR'
+,p_static_id=>'btn-consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'N'
+,p_grid_new_column=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202032126Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19555979663386900920)
+,p_name=>'P152_UNIVERSIDAD'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19555979549887900919)
+,p_prompt=>'Universidad'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011118Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+end;
+/
+prompt --application/pages/page_00153
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>153
+,p_name=>'rfa1-tablero-conductor'
+,p_alias=>'RFA1-TABLERO-CONDUCTOR'
+,p_step_title=>'rfa1-tablero-conductor'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470092785493360891)
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202011226Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202034641Z')
+,p_created_by=>'IVAN'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19559605327303241927)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202011226Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202011226Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(19557025680157953720)
+,p_name=>unistr('Evoluci\00F3n Mensual de Calificaci\00F3n')
+,p_static_id=>unistr('evoluci\00F3n-mensual-de-calificaci\00F3n')
+,p_template=>4075786578761660127
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT 2026 AS anio,',
+'       10 AS mes,',
+'       4.65 AS calificacion_promedio,',
+'       10 AS total_resenas',
+'  FROM dual'))
+,p_display_condition_type=>'NEVER'
+,p_ajax_enabled=>'Y'
+,p_ajax_items_to_submit=>'P153_ID_CONDUCTOR,P153_FECHA_INICIO,P153_FECHA_FIN'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'Y'
+,p_prn_format=>'PDF'
+,p_prn_output_link_text=>'Print'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width_units=>'PERCENTAGE'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261202011717Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034204Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19557026375690953727)
+,p_query_column_id=>1
+,p_column_alias=>'ANIO'
+,p_column_display_sequence=>10
+,p_column_heading=>'Anio'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202011717Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19557026506315953729)
+,p_query_column_id=>3
+,p_column_alias=>'CALIFICACION_PROMEDIO'
+,p_column_display_sequence=>30
+,p_column_heading=>'Calificacion Promedio'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202011717Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19557026481400953728)
+,p_query_column_id=>2
+,p_column_alias=>'MES'
+,p_column_display_sequence=>20
+,p_column_heading=>'Mes'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202011717Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19557026680498953730)
+,p_query_column_id=>4
+,p_column_alias=>'TOTAL_RESENAS'
+,p_column_display_sequence=>40
+,p_column_heading=>'Total Resenas'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202011717Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19555982115914900945)
+,p_plug_name=>'Filtros busqueda'
+,p_static_id=>'filtros-de-busqueda'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_new_grid_row=>false
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202033840Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19555982626964900950)
+,p_plug_name=>'Indicadores Generales del Conductor'
+,p_static_id=>'indicadores-generales-del-conductor'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    l_conductor NUMBER := pkg_wheels.doc_de(:APP_USER);',
+'    l_inicio    VARCHAR2(30) := TRIM(:P153_FECHA_INICIO);',
+'    l_fin       VARCHAR2(30) := TRIM(:P153_FECHA_FIN);',
+'    l_url       VARCHAR2(4000);',
+'    l_json      CLOB;',
+'    l_html      CLOB;',
+'    l_filas     PLS_INTEGER := 0;',
+'BEGIN',
+'    IF l_conductor IS NULL THEN',
+unistr('        RETURN ''<p>No se encontr\00F3 el conductor de esta sesi\00F3n.</p>'';'),
+'    END IF;',
+'',
+'        BEGIN',
+'        IF INSTR(l_inicio, ''/'') > 0 THEN',
+'            l_inicio := TO_CHAR(TO_DATE(l_inicio, ''MM/DD/YYYY''), ''YYYY-MM-DD'');',
+'        END IF;',
+'',
+'        IF INSTR(l_fin, ''/'') > 0 THEN',
+'            l_fin := TO_CHAR(TO_DATE(l_fin, ''MM/DD/YYYY''), ''YYYY-MM-DD'');',
+'        END IF;',
+'    EXCEPTION',
+'        WHEN OTHERS THEN',
+unistr('            RETURN ''<p>Selecciona fechas v\00E1lidas en el calendario.</p>'';'),
+'    END;',
+'',
+'    IF l_inicio > l_fin THEN',
+'        RETURN ''<p>La fecha de inicio debe ser anterior o igual a la fecha fin.</p>'';',
+'    END IF;',
+'',
+'    l_url := ''https://entrega3-49qj.onrender.com/consultas/tablero-conductor''',
+'        || ''?id_conductor='' || TO_CHAR(l_conductor);',
+'',
+'    IF l_inicio IS NOT NULL THEN',
+'        l_url := l_url || ''&fecha_inicio='' || UTL_URL.ESCAPE(l_inicio, TRUE, ''UTF-8'');',
+'    END IF;',
+'',
+'    IF l_fin IS NOT NULL THEN',
+'        l_url := l_url || ''&fecha_fin='' || UTL_URL.ESCAPE(l_fin, TRUE, ''UTF-8'');',
+'    END IF;',
+'',
+'    l_json := APEX_WEB_SERVICE.MAKE_REST_REQUEST(',
+'        p_url                  => l_url,',
+'        p_http_method          => ''GET'',',
+'        p_credential_static_id => ''WHEELS_API''',
+'    );',
+'',
+'    IF NVL(APEX_WEB_SERVICE.G_STATUS_CODE, 0) <> 200 THEN',
+'        RETURN ''<p>No se pudo consultar el tablero (HTTP ''',
+'            || NVL(TO_CHAR(APEX_WEB_SERVICE.G_STATUS_CODE), ''sin respuesta'')',
+'            || '').</p>'';',
+'    END IF;',
+'',
+'    l_html := TO_CLOB(',
+'        ''<ul><li>Promedio de estrellas: '' ||',
+'        NVL(TO_CHAR(JSON_VALUE(l_json, ''$.indicadores.promedio'' RETURNING NUMBER)), ''Sin datos'') ||',
+unistr('        ''</li><li>Rese\00F1as activas: '' ||'),
+'        TO_CHAR(JSON_VALUE(l_json, ''$.indicadores.total_resenas'' RETURNING NUMBER)) ||',
+unistr('        ''</li><li>Rese\00F1as con respuesta: '' ||'),
+'        TO_CHAR(JSON_VALUE(l_json, ''$.indicadores.porcentaje_respuesta'' RETURNING NUMBER)) ||',
+unistr('        ''%</li><li>Rese\00F1as eliminadas: '' ||'),
+'        TO_CHAR(JSON_VALUE(l_json, ''$.eliminadas'' RETURNING NUMBER)) ||',
+unistr('        ''</li></ul><h3>Evoluci\00F3n mensual de calificaci\00F3n</h3>'''),
+'    );',
+'',
+'    l_html := l_html ||',
+'        ''<table class="t-Report-report" cellpadding="6"><thead><tr>'' ||',
+unistr('        ''<th>Mes</th><th>Promedio de estrellas</th><th>Rese\00F1as</th>'' ||'),
+'        ''</tr></thead><tbody>'';',
+'',
+'    FOR r IN (',
+'        SELECT j.mes, j.promedio, j.total',
+'        FROM JSON_TABLE(l_json, ''$.meses[*]'' COLUMNS (',
+'            mes      VARCHAR2(7) PATH ''$.mes'',',
+'            promedio NUMBER      PATH ''$.promedio'',',
+'            total    NUMBER      PATH ''$.total_resenas''',
+'        )) j',
+'        ORDER BY j.mes',
+'    ) LOOP',
+'        l_filas := l_filas + 1;',
+'        l_html := l_html || ''<tr><td>'' || APEX_ESCAPE.HTML(r.mes) ||',
+'            ''</td><td>'' || TO_CHAR(r.promedio) ||',
+'            ''</td><td>'' || TO_CHAR(r.total) || ''</td></tr>'';',
+'    END LOOP;',
+'',
+'    IF l_filas = 0 THEN',
+'        l_html := l_html ||',
+unistr('            ''<tr><td colspan="3">No hay rese\00F1as activas en el rango elegido.</td></tr>'';'),
+'    END IF;',
+'',
+'    RETURN l_html || ''</tbody></table>'';',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_ajax_items_to_submit=>'P153_ID_CONDUCTOR,P153_FECHA_INICIO,P153_FECHA_FIN'
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034446Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19555982554672900949)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(19555982115914900945)
+,p_button_name=>'BTN_CONSULTAR'
+,p_static_id=>'btn-consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034304Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19555982297161900946)
+,p_name=>'P153_FECHA_FIN'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(19555982115914900945)
+,p_prompt=>'Fecha Fin'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034641Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19555982315005900947)
+,p_name=>'P153_FECHA_INICIO'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19555982115914900945)
+,p_prompt=>'Fecha Inicio'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034633Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19555982403589900948)
+,p_name=>'P153_ID_CONDUCTOR'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19555982115914900945)
+,p_prompt=>'ID conductor'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_display_when_type=>'NEVER'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202011609Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202034139Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+end;
+/
+prompt --application/pages/page_00154
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>154
+,p_name=>'rfa2-tablero-pasajero'
+,p_alias=>'RFA2-TABLERO-PASAJERO'
+,p_step_title=>'rfa2-tablero-pasajero'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4075783602716660119
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(10470537806069365370)
+,p_protection_level=>'C'
+,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261202040925Z')
+,p_created_by=>'IVAN'
+,p_last_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19585265773841910068)
+,p_plug_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
+,p_component_template_options=>'#DEFAULT#'
+,p_plug_template=>2534890969069732905
+,p_plug_display_sequence=>10
+,p_plug_display_point=>'REGION_POSITION_01'
+,p_plug_item_display_point=>'ABOVE'
+,p_menu_id=>wwv_flow_imp.id(10096210831807611924)
+,p_plug_source_type=>'NATIVE_BREADCRUMB'
+,p_menu_template_id=>4075790987805660140
+,p_created_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202030347Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(19557028627291953750)
+,p_name=>unistr('Distribuci\00F3n de Calificaciones Recibidas')
+,p_static_id=>unistr('distribuci\00F3n-de-calificaciones-recibidas')
+,p_template=>4075786578761660127
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>'SELECT 5 AS estrellas, 8 AS cantidad FROM dual UNION ALL SELECT 4, 4 FROM dual'
+,p_display_condition_type=>'NEVER'
+,p_ajax_enabled=>'Y'
+,p_ajax_items_to_submit=>'P154_ID_PASAJERO,P154_FECHA_INICIO,P154_FECHA_FIN'
+,p_lazy_loading=>false
+,p_query_row_template=>2542081983073888486
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'Y'
+,p_prn_format=>'PDF'
+,p_prn_output_link_text=>'Print'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width_units=>'PERCENTAGE'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261202031020Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040855Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19586539243525633119)
+,p_query_column_id=>2
+,p_column_alias=>'CANTIDAD'
+,p_column_display_sequence=>20
+,p_column_heading=>'Cantidad'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202031020Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(19586539181086633118)
+,p_query_column_id=>1
+,p_column_alias=>'ESTRELLAS'
+,p_column_display_sequence=>10
+,p_column_heading=>'Estrellas'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261202031020Z')
+,p_updated_by=>'IVAN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19557026703204953731)
+,p_plug_name=>'Filtros busqueda'
+,p_static_id=>'filtros-de-busqueda'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202030813Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040925Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(19557027275707953736)
+,p_plug_name=>'Indicadores Generales del Pasajero'
+,p_static_id=>'indicadores-generales-del-pasajero'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_function_body_language=>'PLSQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    l_pasajero NUMBER := pkg_wheels.doc_de(:APP_USER);',
+'    l_inicio   VARCHAR2(30) := TRIM(:P154_FECHA_INICIO);',
+'    l_fin      VARCHAR2(30) := TRIM(:P154_FECHA_FIN);',
+'    l_url      VARCHAR2(4000);',
+'    l_json     CLOB;',
+'BEGIN',
+'    IF l_pasajero IS NULL THEN',
+unistr('        RETURN ''<p>No se encontr\00F3 el pasajero de esta sesi\00F3n.</p>'';'),
+'    END IF;',
+'',
+'    IF l_inicio > l_fin THEN',
+'        RETURN ''<p>La fecha de inicio debe ser anterior o igual a la fecha fin.</p>'';',
+'    END IF;',
+'',
+'    l_url := ''https://entrega3-49qj.onrender.com/tablero/pasajero''',
+'          || ''?id_pasajero='' || TO_CHAR(l_pasajero);',
+'',
+'    IF l_inicio IS NOT NULL THEN',
+'        l_url := l_url || ''&desde='' || UTL_URL.ESCAPE(l_inicio, TRUE, ''UTF-8'');',
+'    END IF;',
+'',
+'    IF l_fin IS NOT NULL THEN',
+'        l_url := l_url || ''&hasta='' || UTL_URL.ESCAPE(l_fin, TRUE, ''UTF-8'');',
+'    END IF;',
+'',
+'    l_json := APEX_WEB_SERVICE.MAKE_REST_REQUEST(',
+'        p_url                  => l_url,',
+'        p_http_method          => ''GET'',',
+'        p_credential_static_id => ''WHEELS_API''',
+'    );',
+'',
+'    IF NVL(APEX_WEB_SERVICE.G_STATUS_CODE, 0) <> 200 THEN',
+'        RETURN ''<p>No se pudo consultar el tablero (HTTP '' ||',
+'            NVL(TO_CHAR(APEX_WEB_SERVICE.G_STATUS_CODE), ''sin respuesta'') ||',
+'            '').</p>'';',
+'    END IF;',
+'',
+'    RETURN TO_CLOB(',
+unistr('        ''<ul><li>Rese\00F1as escritas: '' ||'),
+'        TO_CHAR(JSON_VALUE(l_json, ''$.resenas_escritas'' RETURNING NUMBER)) ||',
+'        ''</li><li>Promedio otorgado: '' ||',
+'        NVL(TO_CHAR(ROUND(JSON_VALUE(l_json, ''$.promedio_otorgado'' RETURNING NUMBER), 2)), ''Sin datos'') ||',
+unistr('        ''</li><li>Rese\00F1as con respuesta: '' ||'),
+'        TO_CHAR(JSON_VALUE(l_json, ''$.resenas_con_respuesta'' RETURNING NUMBER)) ||',
+'        ''</li><li>Promedio recibido: '' ||',
+'        NVL(TO_CHAR(ROUND(JSON_VALUE(l_json, ''$.promedio_recibido'' RETURNING NUMBER), 2)), ''Sin datos'') ||',
+'        ''</li></ul>''',
+'    );',
+'END;'))
+,p_lazy_loading=>false
+,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_ajax_items_to_submit=>'P154_ID_PASAJERO,P154_FECHA_INICIO,P154_FECHA_FIN'
+,p_created_on=>wwv_flow_imp.dz('20261202031020Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040719Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(19557027152860953735)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(19557026703204953731)
+,p_button_name=>'BTN_CONSULTAR'
+,p_static_id=>'btn-consultar'
+,p_show_as_disabled=>false
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4075790603270660137
+,p_button_image_alt=>'Consultar'
+,p_grid_new_row=>'N'
+,p_grid_new_column=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261202030813Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040912Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19557026965683953733)
+,p_name=>'P154_FECHA_FIN'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(19557026703204953731)
+,p_prompt=>'Fecha fin'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_begin_on_new_field=>'N'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202030813Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040815Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19557026835382953732)
+,p_name=>'P154_FECHA_INICIO'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(19557026703204953731)
+,p_prompt=>'Fecha Inicio'
+,p_format_mask=>'YYYY-MM-DD'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202030813Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040807Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(19557027069268953734)
+,p_name=>'P154_ID_PASAJERO'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(19557026703204953731)
+,p_prompt=>'ID pasajero'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_begin_on_new_line=>'N'
+,p_begin_on_new_field=>'N'
+,p_display_when_type=>'NEVER'
+,p_field_template=>1612549609962752680
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261202030813Z')
+,p_updated_on=>wwv_flow_imp.dz('20261202040841Z')
+,p_created_by=>'IVAN'
+,p_updated_by=>'SARA'
+);
 end;
 /
 prompt --application/pages/page_09999
@@ -7232,6 +9236,16 @@ wwv_flow_imp_page.create_page(
 ,p_last_updated_on=>wwv_flow_imp.dz('20261102061242Z')
 ,p_created_by=>'S.MORAN@UNIANDES.EDU.CO'
 ,p_last_updated_by=>'S.MORAN@UNIANDES.EDU.CO'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(18273207456097446747)
+,p_plug_name=>'No tienes cuenta?'
+,p_static_id=>'no-tienes-cuenta'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'BELOW'
+,p_plug_source=>'<p><a href="f?p=&APP_ID.:10:&SESSION.">Registrarme como conductor</a> &middot; <a href="f?p=&APP_ID.:40:&SESSION.">Crear cuenta de pasajero</a></p><p><a href="f?p=&APP_ID.:50:&SESSION.">Ver viajes disponibles sin iniciar sesion</a></p>'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(10096216649715611938)
