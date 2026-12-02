@@ -1,0 +1,79 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "Resena de pasajero a conductor",
+    "required": [
+      "id_viaje",
+      "id_pasajero",
+      "nombre_pasajero",
+      "id_conductor",
+      "nombre_conductor",
+      "calificacion",
+      "comentario",
+      "estado",
+      "fecha_creacion",
+      "votos_utiles"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": { "bsonType": "objectId" },
+      "id_viaje": {
+        "bsonType": ["int", "long"],
+        "minimum": 1,
+        "description": "VIAJES.ID_viaje en Oracle"
+      },
+      "id_pasajero": {
+        "bsonType": ["int", "long"],
+        "minimum": 1,
+        "description": "USUARIO.Documento_ID del pasajero"
+      },
+      "nombre_pasajero": { "bsonType": "string", "minLength": 1 },
+      "id_conductor": {
+        "bsonType": ["int", "long"],
+        "minimum": 1,
+        "description": "USUARIO.Documento_ID del conductor"
+      },
+      "nombre_conductor": { "bsonType": "string", "minLength": 1 },
+      "zona_origen": {
+        "bsonType": "string",
+        "description": "Localidad de origen del viaje (para RFC1)"
+      },
+      "universidad_conductor": { "bsonType": "string" },
+      "calificacion": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Estrellas de 1 a 5"
+      },
+      "comentario": { "bsonType": "string", "minLength": 1, "maxLength": 1000 },
+      "estado": { "enum": ["publicada", "eliminada", "destacada"] },
+      "fecha_creacion": { "bsonType": "date" },
+      "fecha_edicion": { "bsonType": ["date", "null"] },
+      "votos_utiles": {
+        "bsonType": "int",
+        "minimum": 0,
+        "description": "Para ordenar por utilidad (RF4)"
+      },
+      "eliminacion": {
+        "bsonType": ["object", "null"],
+        "required": ["por", "fecha"],
+        "additionalProperties": false,
+        "properties": {
+          "por": { "enum": ["pasajero", "conductor"] },
+          "fecha": { "bsonType": "date" },
+          "motivo": { "bsonType": "string" }
+        }
+      },
+      "respuesta": {
+        "bsonType": ["object", "null"],
+        "required": ["texto", "fecha"],
+        "additionalProperties": false,
+        "properties": {
+          "texto": { "bsonType": "string", "minLength": 1, "maxLength": 1000 },
+          "fecha": { "bsonType": "date" },
+          "fecha_edicion": { "bsonType": ["date", "null"] }
+        }
+      }
+    }
+  }
+}
