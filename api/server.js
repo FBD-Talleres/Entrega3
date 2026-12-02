@@ -154,6 +154,65 @@ app.get("/resenas/publicas", async (req, res) => {
   res.json({ items });
 });
 
+app.get("/tablero/pasajero", async (req, res) => {
+  const pasajero = Number(req.query.id_pasajero);
+  const { desde, hasta } = req.query;
+
+  function fechaValida(valor) {
+    if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+      return false;
+    }
+    const fecha = new Date(`${valor}T00:00:00Z`);
+    return !Number.isNaN(fecha.getTime()) &&
+      fecha.toISOString().slice(0, 10) === valor;
+  }
+
+  if (!idValido(pasajero) ||
+      (desde !== undefined && !fechaValida(desde)) ||
+      (hasta !== undefined && !fechaValida(hasta)) ||
+      (desde && hasta && desde > hasta)) {
+    return res.status(400).json({ error: "Pasajero o rango de fechas inválido." });
+  }
+
+  const filtro = { id_pasajero: Long.fromNumber(pasajero) };
+  if (desde || hasta) {
+    filtro.fecha_creacion = {};
+    if (desde) filtro.fecha_creacion.$gte = new Date(`${desde}T00:00:00Z`);
+    if (hasta) {
+      const fin = new Date(`${hasta}T00:00:00Z`);
+      fin.setUTCDate(fin.getUTCDate() + 1);
+      filtro.fecha_creacion.$lt = fin;
+    }
+  }
+
+  const [[escritas], [recibidas]] = await Promise.all([
+    resenas.aggregate([
+      { $match: filtro },
+      {
+        $group: {
+          _id: null,
+          total: { $sum: 1 },
+          promedio: { $avg: "$calificacion" },
+          con_respuesta: {
+            $sum: { $cond: [{ $ifNull: ["$respuesta.texto", false] }, 1, 0] }
+          }
+        }
+      }
+    ]).toArray(),
+    db.collection("calificaciones_pasajero").aggregate([
+      { $match: filtro },
+      { $group: { _id: null, promedio: { $avg: "$calificacion" } } }
+    ]).toArray()
+  ]);
+
+  res.json({
+    resenas_escritas: escritas?.total ?? 0,
+    promedio_otorgado: escritas?.promedio ?? null,
+    resenas_con_respuesta: escritas?.con_respuesta ?? 0,
+    promedio_recibido: recibidas?.promedio ?? null
+  });
+});
+
 app.use((error, _req, res, _next) => {
   if (error.code === 11000) {
     return res.status(409).json({ error: "Ya calificaste a este pasajero en ese viaje." });
